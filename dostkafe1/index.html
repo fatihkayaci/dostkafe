@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DostKafe</title>
+<link rel="icon" type="image/png" href="uploads/logo-7d284a14.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0C0A09; font-family:'Poppins', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:#C89B6A; text-decoration:none; }
+  a:hover { color:#E7C79B; }
+  ::selection { background:#C89B6A; color:#0C0A09; }
+  nav { flex-wrap: wrap; }
+  .navCta:hover { background:#E7C79B; }
+  .btnSolid:hover { background:#E7C79B; }
+  .btnOutline:hover { border-color:#C89B6A; color:#C89B6A; }
+  .hizmetCard:hover { border-color:rgba(200,155,106,.55); background:rgba(200,155,106,.06); }
+  .projeCard:hover { opacity:.86; }
+  .footerLink:hover { color:#C89B6A; }
+</style>
+</head>
+<body>
+
+<div style="background:#0C0A09; color:#F6F1EA; overflow-x:hidden">
+
+  <header style="position:absolute; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:32px; padding:28px clamp(24px,5vw,80px)">
+    <img src="uploads/logo-7d284a14.png" alt="DostKafe" style="height:38px; width:auto; display:block" />
+    <nav style="display:flex; align-items:center; gap:clamp(18px,2.4vw,38px)">
+      <a href="#" style="color:#F6F1EA; font-size:14px; font-weight:500; letter-spacing:.01em">Ana Sayfa</a>
+      <a href="#hakkimizda" style="color:#B4ABA1; font-size:14px; font-weight:400">Hakkımızda</a>
+      <a href="#hizmetler" style="color:#B4ABA1; font-size:14px; font-weight:400">Hizmetlerimiz</a>
+      <a href="internet-kafe.html" style="color:#B4ABA1; font-size:14px; font-weight:400">İnternet Kafe</a>
+      <a href="yazilim.html" style="color:#B4ABA1; font-size:14px; font-weight:400">Yazılım</a>
+      <a href="#projeler" style="color:#B4ABA1; font-size:14px; font-weight:400">Projelerimiz</a>
+      <a href="#iletisim" style="color:#B4ABA1; font-size:14px; font-weight:400">İletişim</a>
+      <a href="#iletisim" class="navCta" style="margin-left:8px; background:#C89B6A; color:#17110C; font-size:14px; font-weight:600; padding:12px 24px; border-radius:999px">İletişime Geç</a>
+    </nav>
+  </header>
+
+  <section style="position:relative; min-height:96vh; display:flex; align-items:flex-end; padding:clamp(120px,14vw,160px) clamp(24px,5vw,80px) clamp(56px,7vw,96px)">
+    <div style="position:absolute; inset:0; overflow:hidden">
+      <video autoplay muted loop playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover">
+        <source src="assets/img/dostCafe.mp4" type="video/mp4">
+        Tarayıcınız video etiketini desteklemiyor.
+      </video>
+    </div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,10,9,.72) 0%, rgba(12,10,9,.35) 38%, rgba(12,10,9,.92) 100%)"></div>
+    <div style="position:relative; width:100%; max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:48px">
+      <div style="max-width:760px">
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:28px">
+          <span style="width:26px; height:1px; background:#C89B6A; display:block"></span>2003'ten beri
+        </div>
+        <h1 style="margin:0; font-size:clamp(46px,7.4vw,104px); line-height:.96; letter-spacing:-.035em; font-weight:600; color:#FFFCF8; text-wrap:balance">Kahve ile ilham,<br /><span style="color:#8C8177; font-weight:300">kod ile</span> <span style="color:#C89B6A">gelecek.</span></h1>
+        <p style="margin:32px 0 0; font-size:17px; line-height:1.75; color:#B4ABA1; font-weight:300; max-width:430px">İyi kahve, güçlü internet ve yazılım gücü bir arada.</p>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; padding-bottom:6px">
+        <a href="#kafe" class="btnSolid" style="background:#C89B6A; color:#17110C; font-size:15px; font-weight:600; padding:18px 34px; border-radius:999px">Kafemize Bekleriz</a>
+        <a href="#hizmetler" class="btnOutline" style="border:1px solid rgba(246,241,234,.22); color:#F6F1EA; font-size:15px; font-weight:500; padding:18px 34px; border-radius:999px">Hizmetleri Keşfet</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1280px; margin:0 auto; padding:clamp(40px,5vw,64px) clamp(24px,5vw,80px); display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:clamp(24px,3vw,48px); border-bottom:1px solid rgba(246,241,234,.07)">
+    <div style="display:flex; flex-direction:column; gap:6px">
+      <div style="font-size:clamp(26px,2.6vw,36px); font-weight:500; color:#C89B6A; letter-spacing:-.02em">1 Gbps</div>
+      <div style="font-size:13px; color:#8C8177; font-weight:300; letter-spacing:.02em">Hızlı & stabil internet</div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px">
+      <div style="font-size:clamp(26px,2.6vw,36px); font-weight:500; color:#C89B6A; letter-spacing:-.02em">7/24</div>
+      <div style="font-size:13px; color:#8C8177; font-weight:300; letter-spacing:.02em">Açık ve güvenli ortam</div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px">
+      <div style="font-size:clamp(26px,2.6vw,36px); font-weight:500; color:#C89B6A; letter-spacing:-.02em">40+</div>
+      <div style="font-size:13px; color:#8C8177; font-weight:300; letter-spacing:.02em">Gaming & çalışma alanı</div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px">
+      <div style="font-size:clamp(26px,2.6vw,36px); font-weight:500; color:#C89B6A; letter-spacing:-.02em">20 yıl</div>
+      <div style="font-size:13px; color:#8C8177; font-weight:300; letter-spacing:.02em">Kafe ve yazılım tecrübesi</div>
+    </div>
+  </section>
+
+  <section id="hizmetler" style="max-width:1280px; margin:0 auto; padding:clamp(80px,10vw,150px) clamp(24px,5vw,80px)">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:32px; margin-bottom:clamp(48px,6vw,80px)">
+      <div style="max-width:720px">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">Yazılım Hizmetlerimiz</div>
+        <h2 style="margin:0; font-size:clamp(36px,5.2vw,72px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Fikirlerinizi dijitale <span style="color:#8C8177; font-weight:300">dönüştürüyoruz.</span></h2>
+      </div>
+      <p style="margin:0; font-size:15px; line-height:1.8; color:#8C8177; font-weight:300; max-width:290px">Markanıza özel, ölçeklenebilir çözümler.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:clamp(12px,1.4vw,20px)">
+      <a href="#" class="hizmetCard" style="display:flex; flex-direction:column; justify-content:space-between; gap:56px; min-height:260px; padding:32px 28px; border:1px solid rgba(246,241,234,.09); border-radius:20px; background:rgba(246,241,234,.02)">
+        <div style="font-size:30px; line-height:1; color:#C89B6A; font-weight:300">01</div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:21px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">Web Yazılım</h3>
+          <p style="margin:0; font-size:13.5px; line-height:1.7; color:#8C8177; font-weight:300">Modern, hızlı ve güvenli web uygulamaları.</p>
+        </div>
+      </a>
+      <a href="#" class="hizmetCard" style="display:flex; flex-direction:column; justify-content:space-between; gap:56px; min-height:260px; padding:32px 28px; border:1px solid rgba(246,241,234,.09); border-radius:20px; background:rgba(246,241,234,.02)">
+        <div style="font-size:30px; line-height:1; color:#C89B6A; font-weight:300">02</div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:21px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">Mobil Uygulama</h3>
+          <p style="margin:0; font-size:13.5px; line-height:1.7; color:#8C8177; font-weight:300">iOS ve Android için kullanıcı dostu uygulamalar.</p>
+        </div>
+      </a>
+      <a href="#" class="hizmetCard" style="display:flex; flex-direction:column; justify-content:space-between; gap:56px; min-height:260px; padding:32px 28px; border:1px solid rgba(246,241,234,.09); border-radius:20px; background:rgba(246,241,234,.02)">
+        <div style="font-size:30px; line-height:1; color:#C89B6A; font-weight:300">03</div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:21px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">Bulut Çözümleri</h3>
+          <p style="margin:0; font-size:13.5px; line-height:1.7; color:#8C8177; font-weight:300">Ölçeklenebilir ve güvenli altyapılar.</p>
+        </div>
+      </a>
+      <a href="#" class="hizmetCard" style="display:flex; flex-direction:column; justify-content:space-between; gap:56px; min-height:260px; padding:32px 28px; border:1px solid rgba(246,241,234,.09); border-radius:20px; background:rgba(246,241,234,.02)">
+        <div style="font-size:30px; line-height:1; color:#C89B6A; font-weight:300">04</div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:21px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">Sistem Entegrasyonu</h3>
+          <p style="margin:0; font-size:13.5px; line-height:1.7; color:#8C8177; font-weight:300">Mevcut sistemleriniz tek akışta buluşsun.</p>
+        </div>
+      </a>
+      <a href="#" class="hizmetCard" style="display:flex; flex-direction:column; justify-content:space-between; gap:56px; min-height:260px; padding:32px 28px; border:1px solid rgba(246,241,234,.09); border-radius:20px; background:rgba(246,241,234,.02)">
+        <div style="font-size:30px; line-height:1; color:#C89B6A; font-weight:300">05</div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:21px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">Danışmanlık</h3>
+          <p style="margin:0; font-size:13.5px; line-height:1.7; color:#8C8177; font-weight:300">Teknoloji yolculuğunuzda stratejik rehberlik.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="kafe" style="position:relative">
+    <div style="max-width:1280px; margin:0 auto; padding:0 clamp(24px,5vw,80px); display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:clamp(40px,6vw,90px); align-items:center">
+      <div style="max-width:460px">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">İnternet Kafe Deneyimi</div>
+        <h2 style="margin:0 0 28px; font-size:clamp(36px,4.8vw,66px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Yüksek performans, <span style="color:#8C8177; font-weight:300">konforlu ortam.</span></h2>
+        <p style="margin:0 0 36px; font-size:16px; line-height:1.8; color:#B4ABA1; font-weight:300">Güçlü donanım, hızlı fiber ve rahat alanlar — ister oyna ister çalış.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:44px">
+          <span style="font-size:13px; font-weight:400; color:#D9D2C9; border:1px solid rgba(246,241,234,.14); border-radius:999px; padding:9px 18px">Fiber internet</span>
+          <span style="font-size:13px; font-weight:400; color:#D9D2C9; border:1px solid rgba(246,241,234,.14); border-radius:999px; padding:9px 18px">Gaming bilgisayarlar</span>
+          <span style="font-size:13px; font-weight:400; color:#D9D2C9; border:1px solid rgba(246,241,234,.14); border-radius:999px; padding:9px 18px">Ergonomik alanlar</span>
+          <span style="font-size:13px; font-weight:400; color:#D9D2C9; border:1px solid rgba(246,241,234,.14); border-radius:999px; padding:9px 18px">7/24 destek</span>
+          <span style="font-size:13px; font-weight:400; color:#D9D2C9; border:1px solid rgba(246,241,234,.14); border-radius:999px; padding:9px 18px">Kahve & atıştırmalık</span>
+        </div>
+        <a href="#iletisim" class="btnSolid" style="display:inline-block; background:#C89B6A; color:#17110C; font-size:15px; font-weight:600; padding:17px 32px; border-radius:999px">Kafemizi Keşfet</a>
+      </div>
+      <div style="position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/3.4; min-height:340px">
+        <img src="uploads/03_internet_cafe_gaming.png" alt="" style="position:absolute; left:-12.4%; top:0; width:124.5%; height:139%; object-fit:cover; display:block" />
+      </div>
+    </div>
+  </section>
+
+  <section id="projeler" style="max-width:1280px; margin:0 auto; padding:clamp(80px,10vw,150px) clamp(24px,5vw,80px)">
+    <div style="margin-bottom:clamp(40px,5vw,72px)">
+      <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">Projelerimiz</div>
+      <h2 style="margin:0; font-size:clamp(36px,5.2vw,72px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8; max-width:900px">Hayata geçirdiğimiz <span style="color:#8C8177; font-weight:300">bazı işler.</span></h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(14px,1.6vw,24px)">
+      <a href="#" class="projeCard" style="display:block">
+        <div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#17140F 0 10px,#1D1913 10px 20px); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px">
+          <div style="width:100%; padding-top:78%"></div>
+          <span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#6B6259; text-transform:uppercase">restoran arayüzü görseli</span>
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-top:18px">
+          <h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">RestoranYönet</h3>
+          <span style="font-size:12px; color:#C89B6A; font-weight:400; white-space:nowrap">SaaS</span>
+        </div>
+        <p style="margin:6px 0 0; font-size:13.5px; line-height:1.6; color:#8C8177; font-weight:300">Sipariş ve masa yönetimi.</p>
+      </a>
+      <a href="#" class="projeCard" style="display:block">
+        <div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#17140F 0 10px,#1D1913 10px 20px); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px">
+          <div style="width:100%; padding-top:78%"></div>
+          <span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#6B6259; text-transform:uppercase">panel ekran görüntüsü</span>
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-top:18px">
+          <h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">EduVision</h3>
+          <span style="font-size:12px; color:#C89B6A; font-weight:400; white-space:nowrap">Eğitim</span>
+        </div>
+        <p style="margin:6px 0 0; font-size:13.5px; line-height:1.6; color:#8C8177; font-weight:300">Okullar için öğrenci takibi.</p>
+      </a>
+      <a href="#" class="projeCard" style="display:block">
+        <div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#17140F 0 10px,#1D1913 10px 20px); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px">
+          <div style="width:100%; padding-top:78%"></div>
+          <span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#6B6259; text-transform:uppercase">proje panosu görseli</span>
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-top:18px">
+          <h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">ProjeTakip</h3>
+          <span style="font-size:12px; color:#C89B6A; font-weight:400; white-space:nowrap">Verimlilik</span>
+        </div>
+        <p style="margin:6px 0 0; font-size:13.5px; line-height:1.6; color:#8C8177; font-weight:300">Takımlar için görev yönetimi.</p>
+      </a>
+      <a href="#" class="projeCard" style="display:block">
+        <div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#17140F 0 10px,#1D1913 10px 20px); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px">
+          <div style="width:100%; padding-top:78%"></div>
+          <span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#6B6259; text-transform:uppercase">mobil mağaza görseli</span>
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-top:18px">
+          <h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">E-Ticaret Altyapısı</h3>
+          <span style="font-size:12px; color:#C89B6A; font-weight:400; white-space:nowrap">API</span>
+        </div>
+        <p style="margin:6px 0 0; font-size:13.5px; line-height:1.6; color:#8C8177; font-weight:300">Özel ihtiyaçlara uygun altyapı.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="hakkimizda" style="position:relative; min-height:78vh; display:flex; align-items:center; padding:clamp(72px,9vw,120px) clamp(24px,5vw,80px)">
+    <img src="uploads/06_software_services_hero.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:92% 55%" />
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(12,10,9,1) 0%, rgba(12,10,9,.995) 48%, rgba(12,10,9,.985) 62%, rgba(12,10,9,.82) 80%, rgba(12,10,9,.55) 100%)"></div>
+    <div style="position:relative; width:100%; max-width:1280px; margin:0 auto">
+      <div style="max-width:520px; margin-bottom:clamp(48px,6vw,80px)">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">Neden DostKafe?</div>
+        <h2 style="margin:0 0 24px; font-size:clamp(36px,5vw,68px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Teknoloji ve dostluk <span style="color:#8C8177; font-weight:300">aynı masada.</span></h2>
+        <p style="margin:0; font-size:16px; line-height:1.8; color:#B4ABA1; font-weight:300">20 yılı aşkın kafe deneyimi, yazılım tecrübesiyle yan yana.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:clamp(24px,3vw,48px); border-top:1px solid rgba(246,241,234,.12); padding-top:clamp(32px,4vw,48px)">
+        <div>
+          <div style="font-size:clamp(40px,4.6vw,64px); line-height:1; font-weight:500; letter-spacing:-.04em; color:#FFFCF8">20+</div>
+          <div style="margin-top:12px; font-size:13px; color:#C89B6A; font-weight:400; letter-spacing:.04em">Yıllık tecrübe</div>
+        </div>
+        <div>
+          <div style="font-size:clamp(40px,4.6vw,64px); line-height:1; font-weight:500; letter-spacing:-.04em; color:#FFFCF8">150+</div>
+          <div style="margin-top:12px; font-size:13px; color:#C89B6A; font-weight:400; letter-spacing:.04em">Tamamlanan proje</div>
+        </div>
+        <div>
+          <div style="font-size:clamp(40px,4.6vw,64px); line-height:1; font-weight:500; letter-spacing:-.04em; color:#FFFCF8">1000+</div>
+          <div style="margin-top:12px; font-size:13px; color:#C89B6A; font-weight:400; letter-spacing:.04em">Mutlu müşteri</div>
+        </div>
+        <div>
+          <div style="font-size:clamp(40px,4.6vw,64px); line-height:1; font-weight:500; letter-spacing:-.04em; color:#FFFCF8">7/24</div>
+          <div style="margin-top:12px; font-size:13px; color:#C89B6A; font-weight:400; letter-spacing:.04em">Destek hizmeti</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" style="max-width:1280px; margin:0 auto; padding:clamp(80px,10vw,150px) clamp(24px,5vw,80px)">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:clamp(40px,6vw,90px); align-items:center">
+      <div>
+        <h2 style="margin:0 0 28px; font-size:clamp(36px,5vw,68px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Bir kahve içelim, <span style="color:#C89B6A; font-weight:300">fikrinizi konuşalım.</span></h2>
+        <a href="#" class="btnSolid" style="display:inline-block; background:#C89B6A; color:#17110C; font-size:15px; font-weight:600; padding:18px 34px; border-radius:999px">İletişime Geç</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:32px 24px">
+        <div>
+          <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:10px">Adres</div>
+          <div style="font-size:15px; line-height:1.7; color:#D9D2C9; font-weight:300">Merkez Mah. Dost Sk. No:1, İstanbul</div>
+        </div>
+        <div>
+          <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:10px">Telefon</div>
+          <div style="font-size:15px; line-height:1.7; color:#D9D2C9; font-weight:300">+90 212 123 45 67</div>
+        </div>
+        <div>
+          <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:10px">E-posta</div>
+          <div style="font-size:15px; line-height:1.7; color:#D9D2C9; font-weight:300">info@dostkafe.com</div>
+        </div>
+        <div>
+          <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:10px">Çalışma Saatleri</div>
+          <div style="font-size:15px; line-height:1.7; color:#D9D2C9; font-weight:300">7/24 açığız</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid rgba(246,241,234,.08)">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(56px,6vw,88px) clamp(24px,5vw,80px)">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:clamp(32px,4vw,56px)">
+        <div style="max-width:280px">
+          <img src="uploads/logo-7d284a14.png" alt="DostKafe" style="height:34px; width:auto; display:block; margin-bottom:18px" />
+          <p style="margin:0; font-size:14px; line-height:1.7; color:#8C8177; font-weight:300">Kahve, teknoloji ve dostluk.</p>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:500; color:#F6F1EA; margin-bottom:18px; letter-spacing:.01em">Hızlı Linkler</div>
+          <div style="display:flex; flex-direction:column; gap:11px">
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Ana Sayfa</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Hakkımızda</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Hizmetlerimiz</a>
+            <a href="internet-kafe.html" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">İnternet Kafe</a>
+            <a href="yazilim.html" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Yazılım</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Projelerimiz</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:500; color:#F6F1EA; margin-bottom:18px; letter-spacing:.01em">Hizmetlerimiz</div>
+          <div style="display:flex; flex-direction:column; gap:11px">
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Web Yazılım</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Mobil Uygulama</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Bulut Çözümleri</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Entegrasyon</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Danışmanlık</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:500; color:#F6F1EA; margin-bottom:18px; letter-spacing:.01em">Kafemiz</div>
+          <div style="display:flex; flex-direction:column; gap:11px">
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">İnternet Kafe</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Fiyat Listesi</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Üyelikler</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Etkinlikler</a>
+            <a href="#" class="footerLink" style="font-size:13.5px; color:#8C8177; font-weight:300">Kurallar</a>
+          </div>
+        </div>
+        <div style="max-width:280px">
+          <div style="font-size:13px; font-weight:500; color:#F6F1EA; margin-bottom:18px">Bülten</div>
+          <div style="display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(246,241,234,.16); padding-bottom:10px">
+            <input type="email" placeholder="E-posta adresiniz" style="flex:1; min-width:0; background:transparent; border:none; outline:none; color:#F6F1EA; font-family:inherit; font-size:14px; font-weight:300" />
+            <span style="color:#C89B6A; font-size:16px">→</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; margin-top:clamp(48px,5vw,72px); padding-top:28px; border-top:1px solid rgba(246,241,234,.07)">
+        <span style="font-size:12.5px; color:#6B6259; font-weight:300">© 2003 – 2025 DostKafe. Tüm hakları saklıdır.</span>
+        <div style="display:flex; gap:24px">
+          <a href="#" class="footerLink" style="font-size:12.5px; color:#6B6259; font-weight:300">Gizlilik Politikası</a>
+          <a href="#" class="footerLink" style="font-size:12.5px; color:#6B6259; font-weight:300">Kullanım Şartları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  body { margin:0; background:#0C0A09; font-family:'Poppins', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:#C89B6A; text-decoration:none; }
+  a:hover { color:#E7C79B; }
+  ::selection { background:#C89B6A; color:#0C0A09; }
+</style>
+</helmet>
+
+<div style="background:#0C0A09; color:#F6F1EA; overflow-x:hidden">
+
+  <header style="position:absolute; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:32px; padding:28px clamp(24px,5vw,80px)">
+    <img src="uploads/logo-7d284a14.png" alt="DostKafe" style="height:38px; width:auto; display:block" />
+    <nav style="display:flex; align-items:center; gap:clamp(18px,2.4vw,38px)">
+      <a href="#" style="color:#F6F1EA; font-size:14px; font-weight:500; letter-spacing:.01em">Ana Sayfa</a>
+      <a href="#hakkimizda" style="color:#B4ABA1; font-size:14px; font-weight:400">Hakkımızda</a>
+      <a href="#hizmetler" style="color:#B4ABA1; font-size:14px; font-weight:400">Hizmetlerimiz</a>
+      <a href="#projeler" style="color:#B4ABA1; font-size:14px; font-weight:400">Projelerimiz</a>
+      <a href="#iletisim" style="color:#B4ABA1; font-size:14px; font-weight:400">İletişim</a>
+      <a href="#iletisim" style="margin-left:8px; background:#C89B6A; color:#17110C; font-size:14px; font-weight:600; padding:12px 24px; border-radius:999px" style-hover="background:#E7C79B">İletişime Geç</a>
+    </nav>
+  </header>
+
+  <section data-screen-label="Hero" style="position:relative; min-height:96vh; display:flex; align-items:flex-end; padding:0 clamp(24px,5vw,80px) clamp(56px,7vw,96px)">
+    <div style="position:absolute; inset:0; overflow:hidden"><img src="uploads/hero.png" alt="" style="position:absolute; left:-56.5%; top:-47%; width:257%; height:189%; object-fit:cover" /></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,10,9,.72) 0%, rgba(12,10,9,.35) 38%, rgba(12,10,9,.92) 100%)"></div>
+    <div style="position:relative; width:100%; max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:48px">
+      <div style="max-width:760px">
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:28px">
+          <span style="width:26px; height:1px; background:#C89B6A; display:block"></span>2003'ten beri
+        </div>
+        <h1 style="margin:0; font-size:clamp(46px,7.4vw,104px); line-height:.96; letter-spacing:-.035em; font-weight:600; color:#FFFCF8; text-wrap:balance">Kahve ile ilham,<br /><span style="color:#8C8177; font-weight:300">kod ile</span> <span style="color:#C89B6A">gelecek.</span></h1>
+        <p style="margin:32px 0 0; font-size:17px; line-height:1.75; color:#B4ABA1; font-weight:300; max-width:430px">İyi kahve, güçlü internet ve yazılım gücü bir arada.</p>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; padding-bottom:6px">
+        <a href="#kafe" style="background:#C89B6A; color:#17110C; font-size:15px; font-weight:600; padding:18px 34px; border-radius:999px" style-hover="background:#E7C79B">Kafemize Bekleriz</a>
+        <a href="#hizmetler" style="border:1px solid rgba(246,241,234,.22); color:#F6F1EA; font-size:15px; font-weight:500; padding:18px 34px; border-radius:999px" style-hover="border-color:#C89B6A; color:#C89B6A">Hizmetleri Keşfet</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1280px; margin:0 auto; padding:clamp(40px,5vw,64px) clamp(24px,5vw,80px); display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:clamp(24px,3vw,48px); border-bottom:1px solid rgba(246,241,234,.07)">
+    <sc-for list="{{ hizli }}" as="h" hint-placeholder-count="4">
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <div style="font-size:clamp(26px,2.6vw,36px); font-weight:500; color:#C89B6A; letter-spacing:-.02em">{{ h.k }}</div>
+        <div style="font-size:13px; color:#8C8177; font-weight:300; letter-spacing:.02em">{{ h.v }}</div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section id="hizmetler" data-screen-label="Hizmetler" style="max-width:1280px; margin:0 auto; padding:clamp(80px,10vw,150px) clamp(24px,5vw,80px)">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:32px; margin-bottom:clamp(48px,6vw,80px)">
+      <div style="max-width:720px">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">Yazılım Hizmetlerimiz</div>
+        <h2 style="margin:0; font-size:clamp(36px,5.2vw,72px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Fikirlerinizi dijitale <span style="color:#8C8177; font-weight:300">dönüştürüyoruz.</span></h2>
+      </div>
+      <p style="margin:0; font-size:15px; line-height:1.8; color:#8C8177; font-weight:300; max-width:290px">Markanıza özel, ölçeklenebilir çözümler.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:clamp(12px,1.4vw,20px)">
+      <sc-for list="{{ hizmetler }}" as="s" hint-placeholder-count="5">
+        <a href="#" style="display:flex; flex-direction:column; justify-content:space-between; gap:56px; min-height:260px; padding:32px 28px; border:1px solid rgba(246,241,234,.09); border-radius:20px; background:rgba(246,241,234,.02)" style-hover="border-color:rgba(200,155,106,.55); background:rgba(200,155,106,.06)">
+          <div style="font-size:30px; line-height:1; color:#C89B6A; font-weight:300">{{ s.no }}</div>
+          <div>
+            <h3 style="margin:0 0 10px; font-size:21px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">{{ s.t }}</h3>
+            <p style="margin:0; font-size:13.5px; line-height:1.7; color:#8C8177; font-weight:300">{{ s.d }}</p>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="kafe" data-screen-label="Internet Kafe" style="position:relative">
+    <div style="max-width:1280px; margin:0 auto; padding:0 clamp(24px,5vw,80px); display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:clamp(40px,6vw,90px); align-items:center">
+      <div style="max-width:460px">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">İnternet Kafe Deneyimi</div>
+        <h2 style="margin:0 0 28px; font-size:clamp(36px,4.8vw,66px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Yüksek performans, <span style="color:#8C8177; font-weight:300">konforlu ortam.</span></h2>
+        <p style="margin:0 0 36px; font-size:16px; line-height:1.8; color:#B4ABA1; font-weight:300">Güçlü donanım, hızlı fiber ve rahat alanlar — ister oyna ister çalış.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:44px">
+          <sc-for list="{{ kafeEtiket }}" as="e" hint-placeholder-count="5">
+            <span style="font-size:13px; font-weight:400; color:#D9D2C9; border:1px solid rgba(246,241,234,.14); border-radius:999px; padding:9px 18px">{{ e }}</span>
+          </sc-for>
+        </div>
+        <a href="#iletisim" style="display:inline-block; background:#C89B6A; color:#17110C; font-size:15px; font-weight:600; padding:17px 32px; border-radius:999px" style-hover="background:#E7C79B">Kafemizi Keşfet</a>
+      </div>
+      <div style="position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/3.4; min-height:340px">
+        <img src="uploads/03_internet_cafe_gaming.png" alt="" style="position:absolute; left:-12.4%; top:0; width:124.5%; height:139%; object-fit:cover; display:block" />
+      </div>
+    </div>
+  </section>
+
+  <section id="projeler" data-screen-label="Projeler" style="max-width:1280px; margin:0 auto; padding:clamp(80px,10vw,150px) clamp(24px,5vw,80px)">
+    <div style="margin-bottom:clamp(40px,5vw,72px)">
+      <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">Projelerimiz</div>
+      <h2 style="margin:0; font-size:clamp(36px,5.2vw,72px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8; max-width:900px">Hayata geçirdiğimiz <span style="color:#8C8177; font-weight:300">bazı işler.</span></h2>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(14px,1.6vw,24px)">
+      <sc-for list="{{ projeler }}" as="p" hint-placeholder-count="4">
+        <a href="#" style="display:block">
+          <div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#17140F 0 10px,#1D1913 10px 20px); display:flex; align-items:center; justify-content:center; text-align:center; padding:20px" style-hover="opacity:.86">
+            <div style="width:100%; padding-top:{{ p.oran }}"></div>
+            <span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#6B6259; text-transform:uppercase">{{ p.slot }}</span>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-top:18px">
+            <h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFCF8">{{ p.t }}</h3>
+            <span style="font-size:12px; color:#C89B6A; font-weight:400; white-space:nowrap">{{ p.tag }}</span>
+          </div>
+          <p style="margin:6px 0 0; font-size:13.5px; line-height:1.6; color:#8C8177; font-weight:300">{{ p.d }}</p>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="hakkimizda" data-screen-label="Neden DostKafe" style="position:relative; min-height:78vh; display:flex; align-items:center; padding:clamp(72px,9vw,120px) clamp(24px,5vw,80px)">
+    <img src="uploads/06_software_services_hero.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:92% 55%" />
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(12,10,9,1) 0%, rgba(12,10,9,.995) 48%, rgba(12,10,9,.985) 62%, rgba(12,10,9,.82) 80%, rgba(12,10,9,.55) 100%)"></div>
+    <div style="position:relative; width:100%; max-width:1280px; margin:0 auto">
+      <div style="max-width:520px; margin-bottom:clamp(48px,6vw,80px)">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:22px">Neden DostKafe?</div>
+        <h2 style="margin:0 0 24px; font-size:clamp(36px,5vw,68px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Teknoloji ve dostluk <span style="color:#8C8177; font-weight:300">aynı masada.</span></h2>
+        <p style="margin:0; font-size:16px; line-height:1.8; color:#B4ABA1; font-weight:300">20 yılı aşkın kafe deneyimi, yazılım tecrübesiyle yan yana.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:clamp(24px,3vw,48px); border-top:1px solid rgba(246,241,234,.12); padding-top:clamp(32px,4vw,48px)">
+        <sc-for list="{{ istatistik }}" as="i" hint-placeholder-count="4">
+          <div>
+            <div style="font-size:clamp(40px,4.6vw,64px); line-height:1; font-weight:500; letter-spacing:-.04em; color:#FFFCF8">{{ i.k }}</div>
+            <div style="margin-top:12px; font-size:13px; color:#C89B6A; font-weight:400; letter-spacing:.04em">{{ i.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" data-screen-label="Iletisim" style="max-width:1280px; margin:0 auto; padding:clamp(80px,10vw,150px) clamp(24px,5vw,80px)">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:clamp(40px,6vw,90px); align-items:center">
+      <div>
+        <h2 style="margin:0 0 28px; font-size:clamp(36px,5vw,68px); line-height:1.02; letter-spacing:-.035em; font-weight:600; color:#FFFCF8">Bir kahve içelim, <span style="color:#C89B6A; font-weight:300">fikrinizi konuşalım.</span></h2>
+        <a href="#" style="display:inline-block; background:#C89B6A; color:#17110C; font-size:15px; font-weight:600; padding:18px 34px; border-radius:999px" style-hover="background:#E7C79B">İletişime Geç</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:32px 24px">
+        <sc-for list="{{ iletisim }}" as="c" hint-placeholder-count="4">
+          <div>
+            <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#C89B6A; font-weight:500; margin-bottom:10px">{{ c.t }}</div>
+            <div style="font-size:15px; line-height:1.7; color:#D9D2C9; font-weight:300">{{ c.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid rgba(246,241,234,.08)">
+    <div style="max-width:1280px; margin:0 auto; padding:clamp(56px,6vw,88px) clamp(24px,5vw,80px)">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:clamp(32px,4vw,56px)">
+        <div style="max-width:280px">
+          <img src="uploads/logo-7d284a14.png" alt="DostKafe" style="height:34px; width:auto; display:block; margin-bottom:18px" />
+          <p style="margin:0; font-size:14px; line-height:1.7; color:#8C8177; font-weight:300">Kahve, teknoloji ve dostluk.</p>
+        </div>
+        <sc-for list="{{ footer }}" as="f" hint-placeholder-count="3">
+          <div>
+            <div style="font-size:13px; font-weight:500; color:#F6F1EA; margin-bottom:18px; letter-spacing:.01em">{{ f.t }}</div>
+            <div style="display:flex; flex-direction:column; gap:11px">
+              <sc-for list="{{ f.l }}" as="l" hint-placeholder-count="4">
+                <a href="#" style="font-size:13.5px; color:#8C8177; font-weight:300" style-hover="color:#C89B6A">{{ l }}</a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <div style="max-width:280px">
+          <div style="font-size:13px; font-weight:500; color:#F6F1EA; margin-bottom:18px">Bülten</div>
+          <div style="display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(246,241,234,.16); padding-bottom:10px">
+            <input type="email" placeholder="E-posta adresiniz" style="flex:1; min-width:0; background:transparent; border:none; outline:none; color:#F6F1EA; font-family:inherit; font-size:14px; font-weight:300" />
+            <span style="color:#C89B6A; font-size:16px">→</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; margin-top:clamp(48px,5vw,72px); padding-top:28px; border-top:1px solid rgba(246,241,234,.07)">
+        <span style="font-size:12.5px; color:#6B6259; font-weight:300">© 2003 – 2025 DostKafe. Tüm hakları saklıdır.</span>
+        <div style="display:flex; gap:24px">
+          <a href="#" style="font-size:12.5px; color:#6B6259; font-weight:300" style-hover="color:#C89B6A">Gizlilik Politikası</a>
+          <a href="#" style="font-size:12.5px; color:#6B6259; font-weight:300" style-hover="color:#C89B6A">Kullanım Şartları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      hizli: [
+        { k: "1 Gbps", v: "Hızlı & stabil internet" },
+        { k: "7/24", v: "Açık ve güvenli ortam" },
+        { k: "40+", v: "Gaming & çalışma alanı" },
+        { k: "20 yıl", v: "Kafe ve yazılım tecrübesi" }
+      ],
+      hizmetler: [
+        { no: "01", t: "Web Yazılım", d: "Modern, hızlı ve güvenli web uygulamaları." },
+        { no: "02", t: "Mobil Uygulama", d: "iOS ve Android için kullanıcı dostu uygulamalar." },
+        { no: "03", t: "Bulut Çözümleri", d: "Ölçeklenebilir ve güvenli altyapılar." },
+        { no: "04", t: "Sistem Entegrasyonu", d: "Mevcut sistemleriniz tek akışta buluşsun." },
+        { no: "05", t: "Danışmanlık", d: "Teknoloji yolculuğunuzda stratejik rehberlik." }
+      ],
+      kafeEtiket: ["Fiber internet", "Gaming bilgisayarlar", "Ergonomik alanlar", "7/24 destek", "Kahve & atıştırmalık"],
+      projeler: [
+        { t: "RestoranYönet", tag: "SaaS", d: "Sipariş ve masa yönetimi.", slot: "restoran arayüzü görseli", oran: "78%" },
+        { t: "EduVision", tag: "Eğitim", d: "Okullar için öğrenci takibi.", slot: "panel ekran görüntüsü", oran: "78%" },
+        { t: "ProjeTakip", tag: "Verimlilik", d: "Takımlar için görev yönetimi.", slot: "proje panosu görseli", oran: "78%" },
+        { t: "E-Ticaret Altyapısı", tag: "API", d: "Özel ihtiyaçlara uygun altyapı.", slot: "mobil mağaza görseli", oran: "78%" }
+      ],
+      istatistik: [
+        { k: "20+", v: "Yıllık tecrübe" },
+        { k: "150+", v: "Tamamlanan proje" },
+        { k: "1000+", v: "Mutlu müşteri" },
+        { k: "7/24", v: "Destek hizmeti" }
+      ],
+      iletisim: [
+        { t: "Adres", v: "Merkez Mah. Dost Sk. No:1, İstanbul" },
+        { t: "Telefon", v: "+90 212 123 45 67" },
+        { t: "E-posta", v: "info@dostkafe.com" },
+        { t: "Çalışma Saatleri", v: "7/24 açığız" }
+      ],
+      footer: [
+        { t: "Hızlı Linkler", l: ["Ana Sayfa", "Hakkımızda", "Hizmetlerimiz", "Projelerimiz", "Blog"] },
+        { t: "Hizmetlerimiz", l: ["Web Yazılım", "Mobil Uygulama", "Bulut Çözümleri", "Entegrasyon", "Danışmanlık"] },
+        { t: "Kafemiz", l: ["İnternet Kafe", "Fiyat Listesi", "Üyelikler", "Etkinlikler", "Kurallar"] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

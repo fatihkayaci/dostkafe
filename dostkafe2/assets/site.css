@@ -1,0 +1,118 @@
+/* DOST Oyun Merkezi — shared site styles (no build step, no runtime dependency) */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0B0B0C;
+  font-family: 'Poppins', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: #F58220; text-decoration: none; }
+a:hover { color: #FFA24D; }
+::selection { background: #F58220; color: #0B0B0C; }
+img { max-width: 100%; }
+input, textarea, select { font-family: 'Poppins', system-ui, sans-serif; }
+
+/* ---- hover utilities (replace the old dc "style-hover" attribute) ---- */
+.hov-orange:hover { color: #F58220 !important; }
+.hov-amber:hover { background: #FFA24D !important; }
+.hov-outline:hover { border-color: #F58220 !important; color: #F58220 !important; }
+.hov-card:hover { border-color: rgba(245,130,32,.5) !important; }
+.hov-fade:hover { opacity: .85; }
+.hov-invert:hover { background: #F58220 !important; color: #131313 !important; }
+.hov-tech:hover { border-color: rgba(245,130,32,.4) !important; background: rgba(255,255,255,.04) !important; }
+.hov-white:hover { background: #FFFFFF !important; color: #131313 !important; }
+
+/* ---- header / nav ---- */
+.site-header { position: relative; z-index: 30; background: #0B0B0C; }
+.site-header-inner {
+  max-width: 1480px; margin: 0 auto; display: flex; align-items: center;
+  justify-content: space-between; gap: 32px; padding: 26px clamp(20px,4vw,64px);
+}
+.nav-desktop { display: flex; align-items: center; gap: clamp(14px,1.9vw,30px); }
+.nav-link { font-size: 13px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: #C9C6C1; }
+.nav-link.active { color: #F58220; font-weight: 600; }
+.nav-cta {
+  margin-left: 8px; background: #F58220; color: #131313; font-size: 13px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; padding: 14px 24px; border-radius: 10px;
+}
+.nav-toggle {
+  display: none; align-items: center; justify-content: center; width: 44px; height: 44px;
+  flex-shrink: 0; border: 1px solid rgba(255,255,255,.18); border-radius: 10px;
+  background: transparent; cursor: pointer; padding: 0;
+}
+.nav-toggle-bars { display: block; width: 18px; height: 12px; position: relative; }
+.nav-toggle-bars span { position: absolute; left: 0; width: 100%; height: 2px; background: #FFFFFF; border-radius: 1px; }
+.nav-toggle-bars span:nth-child(1) { top: 0; }
+.nav-toggle-bars span:nth-child(2) { top: 5px; }
+.nav-toggle-bars span:nth-child(3) { top: 10px; }
+.nav-mobile {
+  display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+  z-index: 29; background: #0B0B0C; border-top: 1px solid rgba(255,255,255,.08);
+  padding: 8px clamp(20px,4vw,64px) 28px; box-shadow: 0 24px 48px rgba(0,0,0,.35);
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 15px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: #C9C6C1; }
+.nav-mobile a.active { color: #F58220; font-weight: 600; }
+.nav-mobile .nav-cta { margin-top: 14px; text-align: center; border-bottom: none; }
+
+@media (max-width: 880px) {
+  .nav-desktop { display: none; }
+  .nav-toggle { display: flex; }
+}
+
+/* ---- homepage marquee ---- */
+@keyframes dost-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.dost-marquee-track { animation: dost-marquee 38s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .dost-marquee-track { animation-play-state: paused; } }
+
+/* ---- yazilim.html: çalışma süreci (connected step circles) ---- */
+.surec-row { display: flex; align-items: flex-start; }
+.surec-step { display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1 1 160px; min-width: 140px; padding: 0 10px; }
+.surec-connector { flex: 0 0 auto; width: clamp(16px,3.5vw,56px); height: 88px; display: flex; align-items: center; justify-content: center; position: relative; }
+.surec-connector .line { width: 100%; border-top: 2px dashed rgba(245,130,32,.45); }
+.surec-connector .arrow { position: absolute; right: -3px; top: 50%; transform: translateY(-50%); color: #F58220; font-size: 13px; line-height: 1; }
+.step-circle {
+  width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(245,130,32,.1); border: 1px solid rgba(245,130,32,.3);
+}
+@media (max-width: 900px) {
+  .surec-row { flex-wrap: wrap; row-gap: 32px; }
+  .surec-connector { display: none; }
+  .surec-step { flex: 1 1 220px; }
+}
+
+/* ---- yazilim.html: teknoloji rozetleri ---- */
+.tech-badge {
+  width: 100px; height: 100px; border-radius: 22px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+}
+
+/* ---- footer ---- */
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1.3fr; gap: clamp(28px,3.5vw,48px); }
+.footer-col-title { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #FFFFFF; margin-bottom: 20px; }
+.footer-link { display: block; font-size: 13.5px; color: #8F8B86; font-weight: 300; }
+.footer-link:hover { color: #F58220; }
+.social-btn {
+  width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.03); color: #C9C6C1; flex-shrink: 0;
+}
+.social-btn:hover { border-color: #F58220; color: #F58220; }
+.footer-map { display: block; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+.footer-map-cta { padding: 13px 16px; background: #131313; color: #FFFFFF; font-size: 13px; font-weight: 600; text-align: center; }
+@media (max-width: 1100px) {
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- projeler.html category filter ---- */
+.filter-btn {
+  font-size: 13.5px; font-weight: 400; color: #D9D6D1; background: transparent;
+  border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 11px 22px;
+  cursor: pointer; font-family: inherit;
+}
+.filter-btn.active { font-weight: 600; color: #131313; background: #F58220; border-color: #F58220; }
