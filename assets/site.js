@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var updateHeaderBg = function () {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    updateHeaderBg();
+    window.addEventListener('scroll', updateHeaderBg, { passive: true });
+  }
+
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.querySelector('.nav-mobile');
   if (toggle && mobileNav) {

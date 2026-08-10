@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proje Detay — DOST Oyun Merkezi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .om-rail::-webkit-scrollbar { display:none; }
+</style>
+</head>
+<body>
+<div style="background:#0B0B0C; color:#FFFFFF; overflow-x:hidden">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html"><img src="assets/logo-mark.png" alt="DOST" style="height:46px; width:auto; display:block" /></a>
+      <nav class="nav-desktop">
+        <a href="index.html" class="nav-link hov-orange">Ana Sayfa</a>
+        <a href="kafe.html" class="nav-link hov-orange">Kafe</a>
+        <a href="yazilim.html" class="nav-link hov-orange">Yazılım</a>
+        <a href="projeler.html" class="nav-link hov-orange active">Projeler</a>
+        <a href="hakkimizda.html" class="nav-link hov-orange">Hakkımızda</a>
+        <a href="blog.html" class="nav-link hov-orange">Blog</a>
+        <a href="iletisim.html" class="nav-cta hov-amber">İletişim</a>
+      </nav>
+      <button type="button" class="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span class="nav-toggle-bars"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <nav class="nav-mobile">
+      <a href="index.html" class="hov-orange">Ana Sayfa</a>
+      <a href="kafe.html" class="hov-orange">Kafe</a>
+      <a href="yazilim.html" class="hov-orange">Yazılım</a>
+      <a href="projeler.html" class="hov-orange active">Projeler</a>
+      <a href="hakkimizda.html" class="hov-orange">Hakkımızda</a>
+      <a href="blog.html" class="hov-orange">Blog</a>
+      <a href="iletisim.html" class="nav-cta hov-amber">İletişim</a>
+    </nav>
+  </header>
+
+  <div style="max-width:1320px; margin:0 auto; padding:22px clamp(20px,4vw,64px) 0; display:flex; align-items:center; gap:10px; font-size:13px; color:#6E6A65; font-weight:300">
+    <a href="index.html" class="hov-orange" style="color:#6E6A65">Ana Sayfa</a>
+    <span>/</span>
+    <a href="projeler.html" class="hov-orange" style="color:#6E6A65">Projeler</a>
+    <span>/</span>
+    <span id="bcTitle" style="color:#C9C6C1"></span>
+  </div>
+
+  <section style="position:relative; max-width:1320px; margin:0 auto; padding:clamp(32px,4vw,56px) clamp(20px,4vw,64px) clamp(40px,5vw,72px); display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:clamp(32px,4vw,64px); align-items:center">
+    <div>
+      <div id="heroKicker" style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:#F58220; font-weight:600; margin-bottom:18px"></div>
+      <h1 id="heroTitle" style="margin:0 0 20px; font-size:clamp(44px,6.4vw,88px); line-height:1.0; letter-spacing:-.04em; font-weight:700; text-wrap:balance"></h1>
+      <p id="heroOzet" style="margin:0 0 36px; max-width:470px; font-size:16.5px; line-height:1.8; color:#A9A5A0; font-weight:300"></p>
+
+      <div id="kunyeGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:0; margin-bottom:38px; border-top:1px solid rgba(255,255,255,.09); border-bottom:1px solid rgba(255,255,255,.09)"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px">
+        <a href="yazilim.html#teklif" class="hov-amber" style="background:#F58220; color:#131313; font-size:15px; font-weight:600; padding:17px 32px; border-radius:12px">Benzerini İstiyorum</a>
+        <a href="iletisim.html" class="hov-outline" style="border:1px solid rgba(255,255,255,.22); color:#FFFFFF; font-size:15px; font-weight:500; padding:17px 32px; border-radius:12px">Detay Sor</a>
+        <a id="demoLink" href="#" target="_blank" rel="noopener" class="hov-outline" style="display:none; border:1px solid rgba(245,130,32,.4); color:#F58220; font-size:15px; font-weight:500; padding:17px 32px; border-radius:12px">Canlı Demoyu Gör →</a>
+      </div>
+    </div>
+
+    <div style="position:relative; border-radius:24px; overflow:hidden; min-height:clamp(300px,38vw,480px); background:radial-gradient(120% 90% at 70% 40%, rgba(245,130,32,.22) 0%, rgba(11,11,12,0) 62%), repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); display:flex; align-items:center; justify-content:center; padding:24px; text-align:center">
+      <span id="heroSlot" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#807A72; text-transform:uppercase"></span>
+    </div>
+  </section>
+
+  <section style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,64px) clamp(20px,2.4vw,28px)">
+    <div style="background:#111112; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:clamp(28px,3.4vw,48px)">
+      <h2 style="margin:0 0 18px; font-size:clamp(24px,2.6vw,34px); font-weight:600; letter-spacing:-.025em">Proje Hakkında</h2>
+      <p id="hakkindaText" style="margin:0 0 34px; max-width:900px; font-size:15.5px; line-height:1.85; color:#8F8B86; font-weight:300"></p>
+      <div id="maddelerGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px 32px"></div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,64px) clamp(20px,2.4vw,28px)">
+    <div style="background:#111112; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:clamp(28px,3.4vw,48px)">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; margin-bottom:30px">
+        <h2 style="margin:0; font-size:clamp(24px,2.6vw,34px); font-weight:600; letter-spacing:-.025em">Kullandığımız Teknolojiler</h2>
+        <span id="teknoSayi" style="font-size:13px; color:#8F8B86; font-weight:300; border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:11px 20px"></span>
+      </div>
+      <div id="teknolojiGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px"></div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,64px) clamp(20px,2.4vw,28px)">
+    <div style="position:relative; background:#111112; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:clamp(28px,3.4vw,48px)">
+      <h2 style="margin:0 0 30px; font-size:clamp(24px,2.6vw,34px); font-weight:600; letter-spacing:-.025em">Ekran Görüntüleri</h2>
+      <div id="ekranRail" class="om-rail" style="display:flex; gap:18px; overflow-x:auto; scroll-behavior:smooth; scrollbar-width:none; padding-bottom:4px"></div>
+      <button type="button" id="btnGeri" style="position:absolute; left:-18px; top:58%; width:44px; height:44px; border-radius:50%; background:#1A1A1C; border:1px solid rgba(255,255,255,.14); color:#FFFFFF; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit">‹</button>
+      <button type="button" id="btnIleri" style="position:absolute; right:-18px; top:58%; width:44px; height:44px; border-radius:50%; background:#1A1A1C; border:1px solid rgba(255,255,255,.14); color:#FFFFFF; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit">›</button>
+    </div>
+  </section>
+
+  <section style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,64px) clamp(20px,2.4vw,28px)">
+    <div style="background:#111112; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:clamp(28px,3.4vw,48px)">
+      <h2 style="margin:0 0 36px; font-size:clamp(24px,2.6vw,34px); font-weight:600; letter-spacing:-.025em">Neler Yaptık?</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:clamp(18px,2.4vw,36px)">
+        <div style="text-align:center">
+          <div style="width:56px; height:56px; margin:0 auto 18px; border:1.5px solid rgba(245,130,32,.55); border-radius:14px; color:#F58220; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center">01</div>
+          <h3 style="margin:0 0 8px; font-size:16px; font-weight:600; letter-spacing:-.01em; color:#FFFFFF">Analiz</h3>
+          <p style="margin:0; font-size:13px; line-height:1.65; color:#7E7973; font-weight:300">İhtiyaç analizi ve planlama süreci</p>
+        </div>
+        <div style="text-align:center">
+          <div style="width:56px; height:56px; margin:0 auto 18px; border:1.5px solid rgba(245,130,32,.55); border-radius:14px; color:#F58220; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center">02</div>
+          <h3 style="margin:0 0 8px; font-size:16px; font-weight:600; letter-spacing:-.01em; color:#FFFFFF">Tasarım</h3>
+          <p style="margin:0; font-size:13px; line-height:1.65; color:#7E7973; font-weight:300">UI/UX tasarımı ve prototipleme</p>
+        </div>
+        <div style="text-align:center">
+          <div style="width:56px; height:56px; margin:0 auto 18px; border:1.5px solid rgba(245,130,32,.55); border-radius:14px; color:#F58220; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center">03</div>
+          <h3 style="margin:0 0 8px; font-size:16px; font-weight:600; letter-spacing:-.01em; color:#FFFFFF">Geliştirme</h3>
+          <p style="margin:0; font-size:13px; line-height:1.65; color:#7E7973; font-weight:300">Backend ve frontend geliştirme</p>
+        </div>
+        <div style="text-align:center">
+          <div style="width:56px; height:56px; margin:0 auto 18px; border:1.5px solid rgba(245,130,32,.55); border-radius:14px; color:#F58220; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center">04</div>
+          <h3 style="margin:0 0 8px; font-size:16px; font-weight:600; letter-spacing:-.01em; color:#FFFFFF">Test</h3>
+          <p style="margin:0; font-size:13px; line-height:1.65; color:#7E7973; font-weight:300">Test süreçleri ve hata giderme</p>
+        </div>
+        <div style="text-align:center">
+          <div style="width:56px; height:56px; margin:0 auto 18px; border:1.5px solid rgba(245,130,32,.55); border-radius:14px; color:#F58220; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center">05</div>
+          <h3 style="margin:0 0 8px; font-size:16px; font-weight:600; letter-spacing:-.01em; color:#FFFFFF">Yayınlama</h3>
+          <p style="margin:0; font-size:13px; line-height:1.65; color:#7E7973; font-weight:300">Canlıya alma ve destek süreci</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,64px) clamp(20px,2.4vw,28px)">
+    <div style="background:#111112; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:clamp(28px,3.4vw,48px); display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:clamp(28px,3.4vw,56px); align-items:center">
+      <div>
+        <h2 style="margin:0 0 12px; font-size:clamp(24px,2.6vw,34px); font-weight:600; letter-spacing:-.025em">Sonuç</h2>
+        <p id="sonucNot" style="margin:0; max-width:300px; font-size:14.5px; line-height:1.75; color:#8F8B86; font-weight:300"></p>
+      </div>
+      <div id="sonucGrid" style="display:contents"></div>
+    </div>
+  </section>
+
+  <section style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,64px) clamp(24px,3vw,36px)">
+    <div style="background:#111112; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:clamp(28px,3.4vw,44px); display:flex; flex-wrap:wrap; align-items:center; gap:clamp(20px,3vw,40px)">
+      <span style="flex:0 0 auto; width:74px; height:74px; border-radius:18px; background:rgba(245,130,32,.13); border:1px solid rgba(245,130,32,.35); color:#F58220; font-size:24px; font-weight:600; display:flex; align-items:center; justify-content:center">&lt;/&gt;</span>
+      <div style="flex:1 1 300px">
+        <h2 style="margin:0 0 10px; font-size:clamp(21px,2.3vw,30px); font-weight:600; letter-spacing:-.025em">Benzer bir projeyi birlikte hayata geçirelim</h2>
+        <p style="margin:0; max-width:560px; font-size:14.5px; line-height:1.75; color:#8F8B86; font-weight:300">İhtiyacınıza özel yazılım çözümleri için bize yazın. Fikriniz varsa, gerisini birlikte planlayalım.</p>
+      </div>
+      <a href="yazilim.html#teklif" class="hov-amber" style="background:#F58220; color:#131313; font-size:15px; font-weight:600; padding:18px 34px; border-radius:12px; white-space:nowrap">Teklif Alın →</a>
+    </div>
+  </section>
+
+  <section style="max-width:1320px; margin:0 auto; padding:clamp(40px,5vw,72px) clamp(20px,4vw,64px) clamp(64px,8vw,110px)">
+    <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:clamp(26px,3vw,40px)">
+      <h2 style="margin:0; font-size:clamp(26px,3.2vw,44px); line-height:1.06; letter-spacing:-.03em; font-weight:600">Diğer <span style="color:#6E6A65; font-weight:300">projeler.</span></h2>
+      <a href="projeler.html" class="hov-outline" style="border:1px solid rgba(255,255,255,.22); color:#FFFFFF; font-size:14px; font-weight:500; padding:14px 26px; border-radius:12px">Tümü →</a>
+    </div>
+    <div id="digerleriGrid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(14px,1.8vw,24px)"></div>
+  </section>
+
+  <footer style="background:#0B0B0C; border-top:1px solid rgba(255,255,255,.08); font-family:'Poppins', system-ui, sans-serif">
+    <div style="max-width:1480px; margin:0 auto; padding:clamp(56px,6vw,88px) clamp(20px,4vw,64px)">
+      <div class="footer-grid">
+        <div style="max-width:280px">
+          <a href="index.html" style="display:inline-flex; align-items:center; margin-bottom:16px">
+            <img src="assets/logo-mark.png" alt="DOST" style="height:44px; width:auto; display:block" />
+          </a>
+          <div style="font-size:13px; color:#F58220; font-weight:500; margin-bottom:14px">Kahve, Teknoloji ve Dostluk.</div>
+          <p style="margin:0 0 22px; font-size:13.5px; line-height:1.75; color:#8F8B86; font-weight:300">2003'ten beri insanları bir araya getiren mekanımızda, teknolojiyi üretmeye devam ediyoruz.</p>
+          <div style="display:flex; gap:10px">
+            <a href="#" class="social-btn" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.7" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" class="social-btn" aria-label="Discord"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9c-1.7 0-3 1.6-3 3.6 0 2.6 1.1 5.4 2.4 5.4.9 0 1.4-.9 2.1-1.8.6-.8 1.2-1.2 2.5-1.2h4c1.3 0 1.9.4 2.5 1.2.7.9 1.2 1.8 2.1 1.8 1.3 0 2.4-2.8 2.4-5.4C21 10.6 19.7 9 18 9"/><path d="M8.5 9V6.8c0-.9.8-1.8 2-1.8h3c1.2 0 2 .9 2 1.8V9"/><circle cx="9.3" cy="13.2" r="0.7" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13.2" r="0.7" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="7.5" y1="10" x2="7.5" y2="16.5"/><circle cx="7.5" cy="7" r="0.9" fill="currentColor" stroke="none"/><path d="M11.5 16.5v-4c0-1.4 1-2.4 2.3-2.4s2.2 1 2.2 2.4v4"/><line x1="11.5" y1="10" x2="11.5" y2="16.5"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Kurumsal</div>
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <a href="hakkimizda.html" class="footer-link">Hakkımızda</a>
+            <a href="hakkimizda.html" class="footer-link">Misyon & Vizyon</a>
+            <a href="hakkimizda.html" class="footer-link">Ekibimiz</a>
+            <a href="hakkimizda.html" class="footer-link">Kariyer</a>
+            <a href="iletisim.html" class="footer-link">İletişim</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Yazılım Hizmetleri</div>
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <a href="yazilim.html#hizmetler" class="footer-link">Web Yazılım</a>
+            <a href="yazilim.html#hizmetler" class="footer-link">Mobil Uygulama</a>
+            <a href="yazilim.html#hizmetler" class="footer-link">E-Ticaret Çözümleri</a>
+            <a href="yazilim.html#hizmetler" class="footer-link">Özel Yazılım Geliştirme</a>
+            <a href="yazilim.html#hizmetler" class="footer-link">Danışmanlık</a>
+            <a href="yazilim.html#hizmetler" class="footer-link">Tüm Hizmetler</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">İnternet Kafe</div>
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <a href="kafe.html" class="footer-link">Kafe Hakkında</a>
+            <a href="kafe.html#bilgisayar" class="footer-link">Sistemlerimiz</a>
+            <a href="kafe.html#fiyat" class="footer-link">Paketler & Fiyatlar</a>
+            <a href="kafe.html#menu" class="footer-link">Yiyecek & İçecek</a>
+            <a href="kafe.html#galeri" class="footer-link">Galeri</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">İletişim</div>
+          <div style="display:flex; flex-direction:column; gap:15px">
+            <div style="display:flex; gap:10px; align-items:flex-start">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="1.8" style="flex-shrink:0; margin-top:2px"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+              <span style="font-size:13.5px; color:#8F8B86; font-weight:300; line-height:1.6">Çıra Sk. 26/a<br />Tarabya, Sarıyer/İstanbul</span>
+            </div>
+            <a href="tel:05302090732" class="footer-link" style="display:flex; gap:10px; align-items:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="1.8" style="flex-shrink:0"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 006 6l1.5-2 4 1.5v3a2 2 0 01-2.2 2C10.5 18.6 5.4 13.5 4.5 6.2A2 2 0 016.5 3z"/></svg>
+              0530 209 07 32
+            </a>
+            <a href="mailto:info@dostkafe.com" class="footer-link" style="display:flex; gap:10px; align-items:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="1.8" style="flex-shrink:0"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 6.5l8 6 8-6"/></svg>
+              info@dostkafe.com
+            </a>
+            <div style="display:flex; gap:10px; align-items:center; font-size:13.5px; color:#8F8B86; font-weight:300">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="1.8" style="flex-shrink:0"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              Her gün 11.00 – 02.00
+            </div>
+          </div>
+        </div>
+        <div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Tarabya,+%C3%87%C4%B1ra+Sk.+26/a,+34457+Sar%C4%B1yer/%C4%B0stanbul" class="footer-map hov-card">
+            <div style="position:relative; height:120px; background-color:#151516; background-image:radial-gradient(rgba(245,130,32,.22) 1.5px, transparent 1.5px); background-size:16px 16px; display:flex; align-items:center; justify-content:center">
+              <span style="position:absolute; width:46px; height:46px; border-radius:50%; background:rgba(245,130,32,.16)"></span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="2" style="position:relative"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.2"/></svg>
+              <div style="position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:6px; background:rgba(11,11,12,.85); padding:6px 12px; border-radius:999px">
+                <span style="font-size:12px; color:#FFFFFF; font-weight:500">DostKafe</span>
+              </div>
+            </div>
+            <div class="footer-map-cta hov-invert">Yol Tarifi Al →</div>
+          </a>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; margin-top:clamp(48px,5vw,72px); padding-top:28px; border-top:1px solid rgba(255,255,255,.07)">
+        <span style="font-size:12.5px; color:#6E6A65; font-weight:300">© 2003 – 2026 DOST Oyun Merkezi. Tüm hakları saklıdır.</span>
+        <div style="display:flex; gap:24px">
+          <a href="#" class="hov-orange" style="font-size:12.5px; color:#6E6A65; font-weight:300">Gizlilik Politikası</a>
+          <a href="#" class="hov-orange" style="font-size:12.5px; color:#6E6A65; font-weight:300">Kullanım Şartları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="assets/site.js"></script>
+<script>
+  var PROJELER = {
+    "restaurant-bill": {
+      t: "RestaurantBill", k: "Web Uygulaması",
+      ozet: "Restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemi; SignalR ile gerçek zamanlı senkronizasyon, k6 ile doğrulanmış performans.",
+      slot: "POS & mutfak ekranı — canlı demo görseli",
+      demo: "https://bill.fatihkayaci.com",
+      kunye: [
+        { t: "Durum", v: "Canlı · Geliştirme devam ediyor" },
+        { t: "Kategori", v: "Web Uygulaması" },
+        { t: "Teknoloji", v: ".NET 9 / React 19" },
+        { t: "Rolümüz", v: "Uçtan Uca Geliştirme" }
+      ],
+      hakkinda: "RestaurantBill, restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemidir. Siparişler SignalR üzerinden mutfak, garson ve kasa ekranları arasında gerçek zamanlı senkronize edilir. k6 ile kurguladığım smoke, load ve stress test senaryolarıyla sistemi 100 eşzamanlı kullanıcıda %0 hata oranıyla doğruladım; kaynak darboğazlarını tespit edip 2 vCPU / 4 GB'a taşıyarak p(95) süresini 2.95 saniyeden 1.46 saniyeye indirdim.",
+      maddeler: [
+        "Gerçek Zamanlı Senkronizasyon (SignalR)", "JWT Rol Bazlı Yetkilendirme (Admin, Garson, Mutfak, Kasa)",
+        "CQRS / MediatR Mimarisi", "FluentValidation + Pipeline Behavior",
+        "Result Pattern ile Hata Yönetimi", "Docker Compose ile Containerization",
+        "GitHub Actions CI/CD", "xUnit & Moq ile Domain Testleri"
+      ],
+      teknoloji: [
+        { i: ".NET", t: ".NET 9", d: "Uygulama çatısı" },
+        { i: "CQ", t: "CQRS/MediatR", d: "Mimari desen" },
+        { i: "SR", t: "SignalR", d: "Gerçek zamanlı iletişim" },
+        { i: "PG", t: "PostgreSQL", d: "Veritabanı" },
+        { i: "RE", t: "React 19", d: "Arayüz" },
+        { i: "DK", t: "Docker", d: "Dağıtım" }
+      ],
+      ekranlar: [
+        { slot: "POS ekranı görseli", a: "Kasa / POS Ekranı" },
+        { slot: "mutfak ekranı görseli", a: "Mutfak Ekranı (KDS)" },
+        { slot: "garson paneli görseli", a: "Garson Paneli" },
+        { slot: "k6 test sonucu görseli", a: "k6 Test Sonuçları" }
+      ],
+      sonucNot: "k6 yük testleriyle doğrulanmış, canlı ortamda kullanılan bir sistem.",
+      sonuc: [
+        { k: "%0", v: "Hata oranı (100 eşzamanlı kullanıcı)" },
+        { k: "%50", v: "p(95) süresinde iyileşme" },
+        { k: "4", v: "Rol bazlı yetkilendirme" }
+      ]
+    },
+    "eduvision": {
+      t: "EduVision", k: "Web Uygulaması",
+      ozet: "Okullar için öğrenci takip ve yönetim sistemi. Şu an aktif geliştirme aşamasında.",
+      slot: "öğrenci takip paneli — geliştirme aşaması",
+      kunye: [
+        { t: "Durum", v: "Yapım Aşamasında" },
+        { t: "Kategori", v: "Web Uygulaması" },
+        { t: "Teknoloji", v: ".NET / React" },
+        { t: "Rolümüz", v: "Uçtan Uca Geliştirme" }
+      ],
+      hakkinda: "EduVision, okulların öğrenci devamsızlık, not ve gelişim takibini tek panelden yönetmesini sağlayan bir web uygulamasıdır. .NET tabanlı bir API ile React arayüzü üzerinde geliştiriliyor. Proje şu an aktif geliştirme aşamasında; tamamlandığında canlı demoyla birlikte burada paylaşılacak.",
+      maddeler: [
+        "Öğrenci Profili ve Devamsızlık Takibi", "Not ve Gelişim Raporları",
+        "Veli Bilgilendirme Paneli", "Rol Bazlı Yetkilendirme (Yönetici, Öğretmen, Veli)",
+        "Duyuru ve Bildirim Sistemi", "Raporlama ve Dışa Aktarma"
+      ],
+      teknoloji: [
+        { i: ".NET", t: ".NET", d: "Backend API" },
+        { i: "RE", t: "React", d: "Arayüz" },
+        { i: "PG", t: "PostgreSQL", d: "Veritabanı" },
+        { i: "JWT", t: "JWT", d: "Kimlik doğrulama" }
+      ],
+      ekranlar: [
+        { slot: "wireframe görseli", a: "Tasarım / Wireframe" },
+        { slot: "panel taslağı görseli", a: "Panel Taslağı" }
+      ],
+      sonucNot: "Proje aktif geliştirme aşamasında; sonuçlar yayınlandıkça güncellenecek.",
+      sonuc: [
+        { k: "Devam", v: "Geliştirme durumu" },
+        { k: "3", v: "Kullanıcı rolü" },
+        { k: "2026", v: "Hedeflenen yayın" }
+      ]
+    },
+    "eticaret-platformu": {
+      t: "E-Ticaret Platformu", k: "Web Uygulaması",
+      ozet: "Bir müşteri için uçtan uca tasarladığım e-ticaret platformu; ürün kataloğu, sipariş akışı ve yönetim paneli. Şu an geliştirme aşamasında.",
+      slot: "e-ticaret paneli — geliştirme aşaması",
+      kunye: [
+        { t: "Durum", v: "Yapım Aşamasında" },
+        { t: "Kategori", v: "Web Uygulaması" },
+        { t: "Teknoloji", v: ".NET / Next.js" },
+        { t: "Rolümüz", v: "Backend Mimarisi & Geliştirme" }
+      ],
+      hakkinda: "Bir müşteri için e-ticaret platformunun backend mimarisini ve veri modelini sıfırdan tasarlıyorum. Ürün kataloğu, sipariş akışı ve yönetim paneli gereksinimlerini uçtan uca kurguladığım proje, .NET tabanlı bir API ve Next.js arayüzüyle geliştiriliyor.",
+      maddeler: [
+        "Ürün Kataloğu ve Varyant Yönetimi", "Sipariş ve Ödeme Akışı",
+        "Yönetim Paneli", "Stok Takibi",
+        "Müşteri Hesap Yönetimi", "Arama ve Filtreleme"
+      ],
+      teknoloji: [
+        { i: ".NET", t: ".NET", d: "Backend API" },
+        { i: "NX", t: "Next.js", d: "Arayüz" },
+        { i: "PG", t: "PostgreSQL", d: "Veritabanı" },
+        { i: "API", t: "REST API", d: "Entegrasyon" }
+      ],
+      ekranlar: [
+        { slot: "wireframe görseli", a: "Tasarım / Wireframe" },
+        { slot: "panel taslağı görseli", a: "Panel Taslağı" }
+      ],
+      sonucNot: "Proje aktif geliştirme aşamasında; canlıya alındığında burada paylaşılacak.",
+      sonuc: [
+        { k: "Devam", v: "Geliştirme durumu" },
+        { k: "1", v: "Müşteriye özel entegrasyon" },
+        { k: "2026", v: "Hedeflenen yayın" }
+      ]
+    },
+    "marka-kimligi": {
+      t: "Marka Kimliği", k: "Tasarım Projesi",
+      ozet: "Logo, renk paleti, tipografi ve uygulama örneklerinden oluşan kurumsal kimlik seti.",
+      slot: "kimlik sunumu — mockup",
+      kunye: [
+        { t: "Tamamlanma", v: "2026" },
+        { t: "Kategori", v: "Tasarım Projesi" },
+        { t: "Teslim", v: "Logo · Kılavuz · Şablon" },
+        { t: "Rolümüz", v: "Marka Tasarımı" }
+      ],
+      hakkinda: "2003'ten kalma kimlikle 2018 sonrası kullanılan görseller birbirini tutmuyordu. Turuncu vurgulu tek bir işaret ve onun etrafında kurulan renk-tipografi sistemiyle tabeladan menüye kadar tüm uygulamaları aynı kurala bağladık.",
+      maddeler: [
+        "Yatay ve Dikey Logo", "Tek Renk Kullanımlar", "Renk Paleti", "Tipografi Ölçeği",
+        "Kullanım Kılavuzu", "Sosyal Medya Şablonları", "Menü Şablonu", "Tabela Uygulaması"
+      ],
+      teknoloji: [
+        { i: "AI", t: "Illustrator", d: "Vektör tasarım" },
+        { i: "PS", t: "Photoshop", d: "Görsel düzenleme" },
+        { i: "FG", t: "Figma", d: "Sunum ve kılavuz" },
+        { i: "ID", t: "InDesign", d: "Baskı dosyaları" },
+        { i: "TY", t: "Poppins", d: "Kurumsal tipografi" },
+        { i: "CL", t: "Renk Sistemi", d: "Turuncu ana vurgu" }
+      ],
+      ekranlar: [
+        { slot: "logo sunum görseli", a: "Logo Kullanımları" },
+        { slot: "renk paleti görseli", a: "Renk ve Tipografi" },
+        { slot: "tabela görseli", a: "Tabela Uygulaması" },
+        { slot: "sosyal medya görseli", a: "Sosyal Medya" }
+      ],
+      sonucNot: "23 yıllık markanın görsel dili tek sisteme bağlandı.",
+      sonuc: [
+        { k: "1", v: "Tek görsel dil" },
+        { k: "12", v: "Hazır şablon" },
+        { k: "3 hafta", v: "Teslim süresi" }
+      ]
+    },
+    "menu-afis": {
+      t: "Menü & Afiş Tasarımı", k: "Tasarım Projesi",
+      ozet: "Basılı menü, duvar afişleri ve sosyal medya paylaşımlarından oluşan görsel set.",
+      slot: "menü tasarımı — baskı mockup",
+      kunye: [
+        { t: "Tamamlanma", v: "2026" },
+        { t: "Kategori", v: "Tasarım Projesi" },
+        { t: "Teslim", v: "Baskıya Hazır Dosyalar" },
+        { t: "Rolümüz", v: "Grafik Tasarım" }
+      ],
+      hakkinda: "Ürünler zamanla eklendikçe menü kalabalıklaşmış, fiyat güncellemeleri elle yapıştırılan etiketlerle yürütülür olmuştu. Menüyü üç gruba indirdik, fiyat sütununu ayırdık ve aynı sistemi duvar afişleriyle sosyal medyaya taşıdık.",
+      maddeler: [
+        "Üç Gruplu Menü", "Ayrı Fiyat Sütunu", "Kolay Güncellenen Şablon", "Duvar Afişi Serisi",
+        "Turnuva Duyuru Afişleri", "Sosyal Medya Postları", "Hikâye Şablonları", "Baskıya Hazır Çıktılar"
+      ],
+      teknoloji: [
+        { i: "ID", t: "InDesign", d: "Baskı düzeni" },
+        { i: "AI", t: "Illustrator", d: "Vektör tasarım" },
+        { i: "PS", t: "Photoshop", d: "Görsel düzenleme" },
+        { i: "FG", t: "Figma", d: "Şablon sistemi" },
+        { i: "TY", t: "Poppins", d: "Tipografi" },
+        { i: "PR", t: "CMYK Baskı", d: "Matbaa standardı" }
+      ],
+      ekranlar: [
+        { slot: "menü baskı görseli", a: "Basılı Menü" },
+        { slot: "afiş görseli", a: "Duvar Afişi" },
+        { slot: "sosyal medya görseli", a: "Sosyal Medya" },
+        { slot: "şablon görseli", a: "Şablon Seti" }
+      ],
+      sonucNot: "Fiyat güncellemesi artık beş dakika sürüyor.",
+      sonuc: [
+        { k: "3", v: "Menü grubu" },
+        { k: "12", v: "Afiş ve şablon" },
+        { k: "5 dk", v: "Fiyat güncelleme" }
+      ]
+    }
+  };
+
+  function render() {
+    var params = new URLSearchParams(window.location.search);
+    var slug = params.get("p");
+    if (!slug || !PROJELER[slug]) slug = "restaurant-bill";
+    var p = PROJELER[slug];
+
+    document.title = p.t + " — DOST Oyun Merkezi";
+    document.getElementById("bcTitle").textContent = p.t;
+    document.getElementById("heroKicker").textContent = p.k;
+    document.getElementById("heroTitle").textContent = p.t;
+    document.getElementById("heroOzet").textContent = p.ozet;
+    document.getElementById("heroSlot").textContent = p.slot;
+    document.getElementById("hakkindaText").textContent = p.hakkinda;
+    document.getElementById("sonucNot").textContent = p.sonucNot;
+
+    var demoLink = document.getElementById("demoLink");
+    if (p.demo) {
+      demoLink.href = p.demo;
+      demoLink.style.display = "inline-block";
+    } else {
+      demoLink.style.display = "none";
+    }
+
+    var kunyeGrid = document.getElementById("kunyeGrid");
+    kunyeGrid.innerHTML = "";
+    p.kunye.forEach(function (k) {
+      var div = document.createElement("div");
+      div.style.padding = "22px 22px 22px 0";
+      div.innerHTML = '<div style="font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#F58220; font-weight:600; margin-bottom:10px">' + k.t + '</div><div style="font-size:14.5px; line-height:1.55; color:#FFFFFF; font-weight:400">' + k.v + '</div>';
+      kunyeGrid.appendChild(div);
+    });
+
+    var maddelerGrid = document.getElementById("maddelerGrid");
+    maddelerGrid.innerHTML = "";
+    p.maddeler.forEach(function (m) {
+      var div = document.createElement("div");
+      div.style.cssText = "display:flex; align-items:flex-start; gap:12px";
+      div.innerHTML = '<span style="flex:0 0 auto; width:19px; height:19px; margin-top:2px; border:1.5px solid #F58220; border-radius:50%; color:#F58220; font-size:11px; line-height:16px; text-align:center; font-weight:700">✓</span><span style="font-size:14.5px; line-height:1.5; color:#D9D6D1; font-weight:300">' + m + '</span>';
+      maddelerGrid.appendChild(div);
+    });
+
+    document.getElementById("teknoSayi").textContent = p.teknoloji.length + " teknoloji";
+    var teknolojiGrid = document.getElementById("teknolojiGrid");
+    teknolojiGrid.innerHTML = "";
+    p.teknoloji.forEach(function (t) {
+      var div = document.createElement("div");
+      div.style.cssText = "display:flex; align-items:center; gap:14px; background:#0E0E0F; border:1px solid rgba(255,255,255,.09); border-radius:14px; padding:16px 18px";
+      div.innerHTML = '<span style="flex:0 0 auto; width:38px; height:38px; border-radius:10px; background:rgba(245,130,32,.14); color:#F58220; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center">' + t.i + '</span><span><span style="display:block; font-size:14.5px; font-weight:500; color:#FFFFFF; letter-spacing:-.01em">' + t.t + '</span><span style="display:block; font-size:12.5px; color:#7E7973; font-weight:300; margin-top:2px">' + t.d + '</span></span>';
+      teknolojiGrid.appendChild(div);
+    });
+
+    var ekranRail = document.getElementById("ekranRail");
+    ekranRail.innerHTML = "";
+    p.ekranlar.forEach(function (e) {
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "flex:0 0 clamp(240px,28%,330px)";
+      wrap.innerHTML = '<div style="position:relative; border-radius:14px; overflow:hidden; background:repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); border:1px solid rgba(255,255,255,.07); display:flex; align-items:center; justify-content:center; padding:16px; text-align:center"><div style="width:100%; padding-top:66%"></div><span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; letter-spacing:.12em; color:#6E6A65; text-transform:uppercase">' + e.slot + '</span></div><div style="margin-top:14px; text-align:center; font-size:13.5px; color:#8F8B86; font-weight:300">' + e.a + '</div>';
+      ekranRail.appendChild(wrap);
+    });
+
+    var sonucGrid = document.getElementById("sonucGrid");
+    sonucGrid.innerHTML = "";
+    p.sonuc.forEach(function (s) {
+      var div = document.createElement("div");
+      div.innerHTML = '<div style="font-size:clamp(34px,3.8vw,52px); line-height:1; font-weight:700; letter-spacing:-.045em; color:#F58220">' + s.k + '</div><div style="margin-top:10px; font-size:12.5px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:#8F8B86">' + s.v + '</div>';
+      sonucGrid.appendChild(div);
+    });
+
+    var digerleriGrid = document.getElementById("digerleriGrid");
+    digerleriGrid.innerHTML = "";
+    Object.keys(PROJELER).filter(function (k) { return k !== slug; }).slice(0, 3).forEach(function (k) {
+      var d = PROJELER[k];
+      var a = document.createElement("a");
+      a.href = "projeDetay.html?p=" + k;
+      a.className = "hov-fade";
+      a.style.display = "block";
+      a.innerHTML = '<div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); display:flex; align-items:center; justify-content:center; padding:18px; text-align:center"><div style="width:100%; padding-top:62%"></div><span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:.12em; color:#6E6A65; text-transform:uppercase">' + d.slot + '</span></div><div style="display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin-top:16px"><h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFFFF">' + d.t + '</h3><span style="font-size:12px; color:#F58220; font-weight:500; white-space:nowrap">' + d.k + '</span></div>';
+      digerleriGrid.appendChild(a);
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    render();
+    var rail = document.getElementById("ekranRail");
+    var kaydir = function (yon) {
+      if (rail) rail.scrollBy({ left: yon * Math.max(280, rail.clientWidth * 0.7), behavior: "smooth" });
+    };
+    document.getElementById("btnGeri").addEventListener("click", function () { kaydir(-1); });
+    document.getElementById("btnIleri").addEventListener("click", function () { kaydir(1); });
+  });
+</script>
+</body>
+</html>

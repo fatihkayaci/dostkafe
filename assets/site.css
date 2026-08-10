@@ -7,6 +7,7 @@ body {
   background: #0B0B0C;
   font-family: 'Poppins', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 a { color: #F58220; text-decoration: none; }
@@ -26,7 +27,17 @@ input, textarea, select { font-family: 'Poppins', system-ui, sans-serif; }
 .hov-white:hover { background: #FFFFFF !important; color: #131313 !important; }
 
 /* ---- header / nav ---- */
-.site-header { position: relative; z-index: 30; background: #0B0B0C; }
+.site-header {
+  position: sticky; top: 0; z-index: 30; background: #0B0B0C;
+  box-shadow: 0 1px 0 rgba(255,255,255,.08);
+  transition: background-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
+}
+.site-header.scrolled {
+  background: rgba(11,11,12,.55);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 .site-header-inner {
   max-width: 1480px; margin: 0 auto; display: flex; align-items: center;
   justify-content: space-between; gap: 32px; padding: 26px clamp(20px,4vw,64px);
