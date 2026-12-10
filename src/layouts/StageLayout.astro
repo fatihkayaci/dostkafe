@@ -1,0 +1,47 @@
+---
+// Tam ekran "kavisli ekran" sayfaları için iskelet: giriş, kafe, yazılım ve teknik destek.
+// Sayfa kendi .stage işaretlemesini ve stilini getirir; burada yalnızca head ve ortak taban var.
+import SeoHead from '../components/SeoHead.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** game: Chakra Petch + IBM Plex Sans (giriş, kafe) · studio: Plus Jakarta Sans (yazılım, teknik) */
+  fonts?: 'game' | 'studio';
+  bg?: string;
+}
+
+const { title, description, image, fonts = 'game', bg = '#040507' } = Astro.props;
+const fontHref =
+  fonts === 'game'
+    ? 'https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap';
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <SeoHead title={title} description={description} image={image} themeColor={bg} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontHref} />
+    <noscript><style>.rv,.om{opacity:1 !important;transform:none !important;filter:none !important}</style></noscript>
+  </head>
+  <body style={`background:${bg}`}>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  body { margin: 0; overflow: hidden; }
+  *, *::before, *::after { box-sizing: border-box; }
+  .stage { height: 100vh; height: 100dvh; }
+  .stage :focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+  /* dokunmatik cihazlarda özel imleç yok */
+  @media (hover: none) {
+    html .stage .cur { display: none; }
+    html .stage, html .stage * { cursor: auto !important; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+</style>

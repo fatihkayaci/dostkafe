@@ -1,0 +1,84 @@
+---
+import { SITE, whatsappLink } from '../data/site';
+
+const socials = [
+  { key: 'instagram', label: 'Instagram', url: SITE.social.instagram },
+  { key: 'youtube', label: 'YouTube', url: SITE.social.youtube },
+  { key: 'github', label: 'GitHub', url: SITE.social.github },
+  { key: 'linkedin', label: 'LinkedIn', url: SITE.social.linkedin },
+].filter((s) => s.url);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <img src="/assets/logo-mark.svg" alt="" width="44" height="44" />
+          <span class="mono muted">kafe &amp; yazılım</span>
+        </a>
+        <p class="muted">
+          {SITE.since}'ten beri Tarabya'da oyunun merkezi. Bugün aynı çatı altında yazılım da üretiyoruz.
+        </p>
+        <div class="socials">
+          <a href={whatsappLink()} target="_blank" rel="noopener" class="social">WhatsApp</a>
+          {socials.map((s) => <a href={s.url} target="_blank" rel="noopener" class="social">{s.label}</a>)}
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-title">// kafe</p>
+        <a class="footer-link" href="/kafe#hizmetler">Hizmetler</a>
+        <a class="footer-link" href="/kafe#donanim">Masalar</a>
+        <a class="footer-link" href="/kafe#oyunlar">Oyunlar</a>
+        <a class="footer-link" href="/teknik">Teknik destek</a>
+      </div>
+
+      <div>
+        <p class="footer-title footer-title--code">// yazılım</p>
+        <a class="footer-link" href="/yazilim#hizmetler">Hizmetler</a>
+        <a class="footer-link" href="/yazilim#surec">Çalışma süreci</a>
+        <a class="footer-link" href="/projeler">Projeler</a>
+        <a class="footer-link" href="/yazilim#teklif">Teklif al</a>
+      </div>
+
+      <div>
+        <p class="footer-title">// iletişim</p>
+        <a class="footer-link" href={SITE.phoneHref}>{SITE.phone}</a>
+        <a class="footer-link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a class="footer-link" href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.full}</a>
+        <span class="footer-link">{SITE.hours.label}</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {SITE.name}</span>
+      <span class="mono">built with ♥ in Tarabya</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); padding: clamp(56px, 7vw, 88px) 0 28px; background: #09090A; }
+  .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: clamp(28px, 4vw, 56px); }
+  .footer-brand p { margin-top: 18px; font-size: 14px; max-width: 34ch; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); }
+  .brand img { height: 40px; width: auto; }
+  .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .social {
+    font-size: 12.5px; font-family: var(--mono); color: var(--text-2); padding: 8px 14px;
+    border: 1px solid var(--line-strong); border-radius: 999px;
+  }
+  .social:hover { color: var(--orange); border-color: var(--orange); }
+  .footer-title { font-family: var(--mono); font-size: 12.5px; color: var(--orange); margin-bottom: 16px; }
+  .footer-title--code { color: var(--code); }
+  .footer-link { display: block; font-size: 14px; color: var(--text-3); padding: 5px 0; }
+  a.footer-link:hover { color: var(--text); }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--line); font-size: 12.5px; color: var(--text-4);
+  }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>

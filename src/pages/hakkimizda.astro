@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Photo from '../components/Photo.astro';
+import { SITE, yearsOpen } from '../data/site';
+
+const timeline = [
+  { y: '2003', t: 'Dost İnternet Cafe', d: '1 Mart\'ta kapılarımızı açtık.', tone: 'orange' },
+  { y: '2018', t: 'Dost Oyun Merkezi', d: '6 Temmuz\'da isim ve konsept yenilendi; turnuvalar ve etkinlikler başladı.', tone: 'orange' },
+  { y: '2024', t: 'Yazılım ekibi', d: '.NET üzerinde Clean Architecture ve mikroservis mimarileriyle backend geliştirmeye başladık.', tone: 'code' },
+  { y: '2026', t: 'Dost Kafe & Yazılım', d: 'Kafe, yazılım ve tasarım tek çatı altında.', tone: 'code' },
+];
+
+const stats = [
+  { n: `${yearsOpen()} yıl`, l: 'Kesintisiz hizmet' },
+  { n: '130+', l: 'Kurulu oyun' },
+  { n: '2', l: 'Sınıf gaming sistemi' },
+  { n: '1', l: 'Canlıda çalışan yazılım ürünü' },
+];
+
+const values = [
+  { t: 'Süreklilik', d: `${yearsOpen()} yıldır aynı yerde, aynı ekiple. Bugün açık olan yarın da açık.` },
+  { t: 'Donanımda taviz yok', d: 'Sistemleri düzenli yeniliyor, bakımlarını kendimiz yapıyoruz.' },
+  { t: 'Kendi mutfağımız', d: 'Tost ve atıştırmalıklar dışarıdan değil; ekmeği de baharatı da bizim.' },
+  { t: 'Test edilmiş kod', d: 'Yazdığımız yazılımı yük altında test edip, ölçülmüş sonuçlarla teslim ediyoruz.' },
+];
+---
+
+<BaseLayout title="Hakkımızda" description={`${SITE.since}'ten beri Tarabya'da: internet kafeden oyun merkezine, oradan yazılım stüdyosuna uzanan hikaye.`}>
+  <section class="section">
+    <div class="container intro">
+      <div>
+        <span class="eyebrow">// hakkımızda</span>
+        <h1 class="display" style="margin:16px 0 22px">{yearsOpen()} yıldır aynı yerde, <span class="accent">hep bir adım önde.</span></h1>
+        <p class="lead">1 Mart 2003'te "Dost İnternet Cafe" adıyla açıldık. İnternet erişimi, oyun ve eğlence sunarak zamanla mahallenin buluşma noktası hâline geldik.</p>
+        <p class="lead" style="margin-top:16px">6 Temmuz 2018'de adımızı "Dost Oyun Merkezi" yaptık. Bugün aynı çatı altında yazılım da üretiyoruz: kafenin kendi araçlarını da, işletmelerin sistemlerini de burada yazıyoruz.</p>
+      </div>
+      <Photo alt="kafe geniş açı fotoğrafı" ratio="4 / 5" class="reveal" />
+    </div>
+  </section>
+
+  <section class="section section--elev">
+    <div class="container">
+      <SectionHead eyebrow="zaman çizelgesi" title="Kısa tarihimiz." />
+      <ol class="timeline">
+        {timeline.map((t) => (
+          <li class:list={['reveal', t.tone]}>
+            <span class="year mono">{t.y}</span>
+            <h3 class="h3">{t.t}</h3>
+            <p class="muted">{t.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="stats reveal">
+        {stats.map((s, i) => (
+          <div><div class:list={['stat-num', i % 2 ? 'accent-code' : 'accent']}>{s.n}</div><div class="stat-label">{s.l}</div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <SectionHead eyebrow="değerlerimiz" title="Kalite asla tesadüf değildir." />
+      <div class="grid grid-4">
+        {values.map((v) => (
+          <div class="card reveal">
+            <h3 class="h3">{v.t}</h3>
+            <p style="margin-top:10px;color:var(--paper-text-2)">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta">
+      <h2 class="h2">Gel, bir oyun oyna. Gerisi kendiliğinden gelir.</h2>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/kafe">Kafeyi gez</a>
+        <a class="btn btn--ghost" href="/iletisim">Bize ulaş</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .timeline li { position: relative; padding: 28px 24px 24px; border-top: 2px solid var(--orange); background: var(--bg); border-radius: 0 0 var(--r-md) var(--r-md); display: grid; gap: 10px; align-content: start; }
+  .timeline li.code { border-top-color: var(--code); }
+  .year { font-size: 30px; font-weight: 600; color: var(--orange); }
+  .code .year { color: var(--code); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; }
+  .cta h2 { max-width: 20ch; }
+  @media (max-width: 1000px) { .timeline { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .timeline { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,426 @@
+---
+import StageLayout from '../layouts/StageLayout.astro';
+import { SITE, whatsappLink, yearsOpen } from '../data/site';
+import '../styles/stage/kafe.css';
+
+const year = new Date().getFullYear();
+const years = yearsOpen();
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+// Sağdaki bölüm noktaları: [id, ad]
+const sections = [
+  ['menu', 'Ana menü'], ['hakkimizda', 'Hikâye'], ['oyunlar', 'Oyunlar'], ['donanim', 'Ekipman'],
+  ['hizmetler', 'Hizmetler'], ['yazilim', 'Yazılım'], ['iletisim', 'İletişim'],
+];
+
+const menuItems = [
+  ['Ana menü', 'menu', '01'], ['Oyuna başla', 'iletisim', 'REZ'], ['Hikâye', 'hakkimizda', '02'],
+  ['Oyunlar', 'oyunlar', '03'], ['Ekipman', 'donanim', '04'], ['Hizmetler', 'hizmetler', '05'],
+  ['Yazılım', 'yazilim', '06'], ['İletişim', 'iletisim', '07'],
+];
+
+const featuredGames = [
+  { name: 'Counter-Strike 2', tag: 'FPS · Rekabet', mono: 'CS' },
+  { name: 'Valorant', tag: 'FPS · Taktik', mono: 'V' },
+  { name: 'GTA V', tag: 'Açık dünya', mono: 'G' },
+  { name: 'PUBG', tag: 'Battle Royale', mono: 'P' },
+  { name: 'Call of Duty', tag: 'FPS', mono: 'C' },
+  { name: 'Dota 2', tag: 'MOBA', mono: 'D' },
+  { name: 'Apex Legends', tag: 'Battle Royale', mono: 'A' },
+  { name: 'Rainbow Six Siege', tag: 'Taktik', mono: 'R6' },
+];
+const otherGames = [
+  'Red Dead Redemption 2', 'Cyberpunk 2077', 'eFootball 2024', 'FIFA 23', 'Forza Horizon 5', 'Euro Truck Simulator 2',
+  'Rust', 'The Forest', 'Dead by Daylight', 'It Takes Two', 'Human Fall Flat', 'Age of Empires 2 DE',
+  'Mount & Blade: Warband', 'Zula',
+];
+
+// Fotoğraf eklenince `img` alanına yolunu yazın (ör. /assets/kafe/vip.jpg).
+// Fiyat boş bırakılırsa "Fiyat için sorun" gösterilir.
+const rigs = [
+  {
+    tag: 'Gold', name: 'GOLD MASA', vip: false, ac: '#00D2FF', hz: '165 HZ', price: '',
+    img: undefined as string | undefined, imgAlt: 'Gold masa fotoğrafı',
+    specs: [
+      ['Ekran kartı', 'NVIDIA RTX 3060'], ['İşlemci', 'AMD Ryzen 5 7600X'], ['Bellek', '32 GB DDR5'],
+      ['Monitör', 'AOC 165 Hz'], ['Soğutma', 'Hyper 212 kule tipi'], ['Çevre', 'ASUS ROG mouse · Razer klavye'],
+      ['Kulaklık', 'Ranger 7+1 bas ve titreşimli'],
+    ],
+  },
+  {
+    tag: 'VIP', name: 'VIP MASA', vip: true, ac: '#FF8A00', hz: '240 HZ', price: '',
+    img: undefined as string | undefined, imgAlt: 'VIP masa fotoğrafı',
+    specs: [
+      ['Ekran kartı', 'NVIDIA RTX 4070'], ['İşlemci', 'Intel i7-12700F'], ['Bellek', '32 GB'],
+      ['Monitör', 'AOC 240 Hz'], ['Soğutma', 'Sıvı soğutma'], ['Çevre', 'Zowie mouse · ASUS ROG mekanik'],
+      ['Kulaklık', '7+1 bas ve titreşimli'],
+    ],
+  },
+];
+
+const contactRows = [
+  { k: 'Saatler', v: SITE.hours.label },
+  { k: 'Telefon', v: SITE.phone, href: SITE.phoneHref },
+  { k: 'Adres', v: SITE.address.full, href: SITE.mapsUrl, ext: true },
+];
+---
+
+<StageLayout
+  title="İnternet Kafe"
+  description={`Tarabya'da RTX 4070 sistemler, Gold ve VIP masalar, oyun hesapları ve yiyecek molası. ${SITE.hours.label}.`}
+>
+  <div class="stage" data-stage style="--ac: #FFE600; position: relative; overflow: hidden; color: #E3E7EC; font-family: 'IBM Plex Sans', system-ui, sans-serif">
+  <div class="screen">
+
+    <div class="scroller" data-scroller style="position: relative; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; background-color: #0A0B0F; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 72px 72px">
+
+      <!-- 01 ANA MENÜ -->
+      <section id="menu" data-sec="0" data-name="Ana menü" data-ac="#FFE600" class="sec" style="--ac: #FFE600">
+        <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end; justify-content: space-between">
+          <div style="flex: 999 1 560px; min-width: 0">
+            <p class="lbl rv" style="--d: 0">● Sunucu aktif — {years} yıldır hizmetinizdeyiz</p>
+            <div class="rv" style="--d: 1">
+              <h1 class="flick par" style="margin: 20px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: clamp(88px, 15vw, 220px); line-height: .82; letter-spacing: -.03em; color: #F3F5F7; text-shadow: 0 0 40px color-mix(in srgb, var(--ac) 16%, transparent)">DOST</h1>
+            </div>
+            <p class="rv" style="--d: 2; margin: 14px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: clamp(22px, 2.8vw, 40px); letter-spacing: .22em; color: var(--ac)">OYUN &amp; <span style="color: #00D2FF">YAZILIM</span> MERKEZİ</p>
+            <p class="rv" style="--d: 3; margin: 26px 0 0; max-width: 540px; font-size: 18px; line-height: 1.6; color: #A9B1BC">{SITE.since}'ten beri internet kafe, bugün aynı çatı altında bir yazılım stüdyosu. Burada hem oyun oynanır hem de web, mobil ve oyun yazılımı geliştirilir.</p>
+            <div class="rv" style="--d: 4; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px">
+              <span class="tag">İnternet kafe</span><span class="tag">Yazılım stüdyosu</span><span class="tag">Turnuvalar</span>
+            </div>
+          </div>
+          <div class="rv r" style="--d: 3; flex: 1 1 340px; max-width: 440px; perspective: 1000px">
+            <nav aria-label="Ana menü" class="menu tilt mtilt">
+              <p class="lbl" style="padding: 0 18px 12px; color: #6B7480">Ana menü</p>
+              <a class="mi" href="#iletisim"><span class="mk">›</span><span class="tx" data-t="Oyuna başla">Oyuna başla</span><span class="mh">REZ</span></a>
+              <a class="mi" href="#hakkimizda"><span class="mk">›</span><span class="tx" data-t="Hikâye">Hikâye</span><span class="mh">02</span></a>
+              <a class="mi" href="#oyunlar"><span class="mk">›</span><span class="tx" data-t="Oyunlar">Oyunlar</span><span class="mh">03</span></a>
+              <a class="mi" href="#donanim"><span class="mk">›</span><span class="tx" data-t="Ekipman">Ekipman</span><span class="mh">04</span></a>
+              <a class="mi" href="#hizmetler"><span class="mk">›</span><span class="tx" data-t="Hizmetler">Hizmetler</span><span class="mh">05</span></a>
+              <a class="mi" href="#yazilim"><span class="mk">›</span><span class="tx" data-t="Yazılım">Yazılım</span><span class="mh">06</span></a>
+              <a class="mi" href="#iletisim"><span class="mk">›</span><span class="tx" data-t="İletişim">İletişim</span><span class="mh">07</span></a>
+            </nav>
+          </div>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+      </section>
+
+      <!-- 02 HAKKIMIZDA -->
+      <section id="hakkimizda" data-sec="1" data-name="Hikâye" data-ac="#A259FF" class="sec" style="--ac: #A259FF">
+        <div class="wrap">
+          <p class="lbl rv" style="--d: 0">02 — Hikâye modu</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 18px; max-width: 900px">Kalite asla tesadüf değildir.</h2>
+          <div class="g4" style="margin-top: 56px">
+            <div class="rv" style="--d: 2">
+              <div class="panel" style="padding: 28px; height: 100%">
+                <p class="lbl" style="color: #6B7480">Seviye 1 · 01.03.{SITE.since}</p>
+                <p style="margin: 14px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; color: #F3F5F7">Dost İnternet Cafe</p>
+                <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A9B1BC">Kapılarımızı açtık. İnternet ve oyun için mahallenin buluşma noktası olduk.</p>
+              </div>
+            </div>
+            <div class="rv" style="--d: 3">
+              <div class="panel" style="padding: 28px; height: 100%">
+                <p class="lbl" style="color: #6B7480">Seviye 2 · 06.07.2018</p>
+                <p style="margin: 14px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; color: #F3F5F7">Dost Oyun Merkezi</p>
+                <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A9B1BC">Turnuvalar ve sosyal etkinliklerle bir oyun merkezine dönüştük.</p>
+              </div>
+            </div>
+            <div class="rv" style="--d: 4">
+              <div class="panel" style="padding: 28px; height: 100%">
+                <p class="lbl" style="color: #6B7480">Seviye 3 · Bugün</p>
+                <p style="margin: 14px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; color: #F3F5F7">Oyun &amp; Yazılım Merkezi</p>
+                <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A9B1BC">Oyunun yanına kodu ekledik: web, mobil ve oyun projeleri geliştiriyoruz.</p>
+              </div>
+            </div>
+            <div class="rv" style="--d: 5">
+              <div class="panel" style="padding: 28px; height: 100%; border-color: var(--ac)">
+                <p class="lbl">Toplam süre</p>
+                <p style="margin: 14px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; color: var(--ac)">{years} YIL</p>
+                <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A9B1BC">Haftanın 7 günü, 11.00 – 02.00 arası açığız.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 OYUNLAR -->
+      <section id="oyunlar" data-sec="2" data-name="Oyunlar" data-ac="#FFE600" class="sec" style="--ac: #FFE600">
+        <div class="wrap">
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+            <div>
+              <p class="lbl rv" style="--d: 0">03 — Oyun seç</p>
+              <h2 class="h2 rv" style="--d: 1; margin-top: 18px">Kütüphane</h2>
+            </div>
+            <p class="rv" style="--d: 2; margin: 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: #A9B1BC">Oyun hesaplarımızla dilediğin oyunun keyfini çıkar. Hesabın yoksa sorun değil, biz hallederiz.</p>
+          </div>
+          <div class="g4" style="margin-top: 44px">
+            {featuredGames.map((g, i) => (
+              <div class="rv z" style={`--d: ${2 + (i % 4)}`}>
+                <a class="card" href="#iletisim"><span class="tag">{g.tag}</span><span class="mono" aria-hidden="true">{g.mono}</span><span><span style="display: block; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 24px">{g.name}</span><span class="go">OYNA ›</span></span></a>
+              </div>
+            ))}
+          </div>
+          <div class="rv" style="--d: 6; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px">
+            {otherGames.map((g) => <span class="tag">{g}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 EKİPMAN: NORMAL / VIP -->
+      <section id="donanim" data-sec="3" data-name="Ekipman" data-ac="#00D2FF" class="sec" style="--ac: #00D2FF">
+        <div class="wrap">
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+            <div>
+              <p class="lbl rv" style="--d: 0">04 — Ekipman seç</p>
+              <h2 class="h2 rv" style="--d: 1; margin-top: 18px">Masanı seç.</h2>
+            </div>
+            <p class="rv" style="--d: 2; margin: 0; max-width: 400px; font-size: 16px; line-height: 1.6; color: #A9B1BC">Güvenilir parçalar, üstün performans. Her istasyon bakım servisimizle düzenli kontrol edilir.</p>
+          </div>
+          <div class="g2" style="margin-top: 40px; align-items: stretch; gap: 24px">
+            {rigs.map((r, i) => (
+              <div class:list={['rv', i === 0 ? 'l' : 'r']} style={`--d: ${2 + i}`}>
+                <article class:list={['rig', { vip: r.vip }]} style={`--ac: ${r.ac}`}>
+                  {r.img ? (
+                    <img src={r.img} alt={r.imgAlt} style="display: block; width: calc(100% - 32px); aspect-ratio: 16 / 9; margin: 16px; object-fit: cover" />
+                  ) : (
+                    <div class="ph" style={r.vip ? 'border-color: var(--ac)' : undefined}>
+                      {r.vip ? (
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke: var(--ac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20l-2-11-5 5-3-7-3 7-5-5z"/></svg>
+                      ) : (
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9AA3AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/></svg>
+                      )}
+                      [{r.imgAlt}]
+                    </div>
+                  )}
+                  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 4px 20px 18px; border-bottom: 1px solid #242933">
+                    <div>
+                      <span class="tag" style={r.vip ? 'background: var(--ac); border-color: var(--ac); color: #0A0B0F' : undefined}>{r.tag}</span>
+                      <p style={`margin: 12px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 32px; line-height: 1; color: ${r.vip ? 'var(--ac)' : '#F3F5F7'}`}>{r.name}</p>
+                    </div>
+                    <p style="margin: 0; text-align: right; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 18px; color: #F3F5F7">
+                      {r.price ? `${r.price} ₺` : 'Fiyat için sorun'}<span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #9AA3AF">{r.price ? '/ SAAT' : r.hz}</span>
+                    </p>
+                  </div>
+                  {r.specs.map(([k, v]) => (
+                    <div class="slot"><span class="lbl" style="width: 112px; flex: none; color: #9AA3AF">{k}</span><span style="font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 17px; color: #F3F5F7">{v}</span></div>
+                  ))}
+                  <div style="margin-top: auto; padding: 18px 20px 20px">
+                    <a class:list={['btn', { ghost: !r.vip }]} href={whatsappLink(`Merhaba, ${r.tag} masa için rezervasyon yapmak istiyorum.`)} target="_blank" rel="noopener" style="width: 100%">{r.tag} masa ayırt</a>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 HİZMETLER -->
+      <section id="hizmetler" data-sec="4" data-name="Hizmetler" data-ac="#FF8A00" class="sec" style="--ac: #FF8A00">
+        <div class="wrap">
+          <p class="lbl rv" style="--d: 0">05 — Yetenekler</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 18px">Hizmetlerimiz</h2>
+          <div class="g3" style="margin-top: 48px">
+            <div class="rv" style="--d: 2"><div class="perk" style="--ac: #FFE600">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style="stroke: var(--ac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              <p style="margin: 20px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: #F3F5F7">Bilgisayar alanları</p>
+              <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A9B1BC">Güvenilir bilgisayar parçaları, üstün performans!</p>
+            </div></div>
+            <div class="rv" style="--d: 3"><div class="perk" style="--ac: #FF8A00">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style="stroke: var(--ac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
+              <p style="margin: 20px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: #F3F5F7">Yiyecek hizmeti</p>
+              <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A9B1BC">Lezzetli molalar, enerji dolu anlar!</p>
+            </div></div>
+            <div class="rv" style="--d: 4"><div class="perk" style="--ac: #A259FF">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style="stroke: var(--ac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>
+              <p style="margin: 20px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: #F3F5F7">Oyun hesapları</p>
+              <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A9B1BC">Oyun hesaplarıyla dilediğiniz oyunun keyfini çıkarın!</p>
+            </div></div>
+            <div class="rv" style="--d: 5"><div class="perk" style="--ac: #00D2FF">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style="stroke: var(--ac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+              <p style="margin: 20px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: #F3F5F7">İnternet</p>
+              <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A9B1BC">Yüksek hızlı internet ile kesintisiz oyun ve eğlence!</p>
+            </div></div>
+            <div class="rv" style="--d: 6"><div class="perk" style="--ac: #FF8A00">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" style="stroke: var(--ac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <p style="margin: 20px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: #F3F5F7">Bakım servisi</p>
+              <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A9B1BC">Profesyonel bakım, kesintisiz performans!</p>
+              <a href="/teknik" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; text-decoration: none">TEKNİK DESTEK ›</a>
+            </div></div>
+            <div class="rv" style="--d: 7"><div class="perk" style="--ac: #00D2FF; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: var(--ac); border-color: var(--ac)">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0A0B0F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <p style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; color: #0A0B0F">Yazılım geliştirme</p>
+              <a href="#yazilim" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #0A0B0F; text-decoration: none">DETAYLAR ›</a>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 YAZILIM -->
+      <section id="yazilim" data-sec="5" data-name="Yazılım" data-ac="#00D2FF" class="sec" style="--ac: #00D2FF">
+        <div class="wrap g2">
+          <div>
+            <p class="lbl rv" style="--d: 0"><span class="blink">■</span> 06 — Yazılım stüdyosu</p>
+            <h2 class="h2 rv" style="--d: 1; margin-top: 18px">Oyun oynuyoruz. Yazılım da yapıyoruz.</h2>
+            <p class="rv" style="--d: 2; margin: 24px 0 0; max-width: 480px; font-size: 17px; line-height: 1.6; color: #A9B1BC">Web, mobil, oyun ve diğer platformlar için çözümler üretiyoruz. Odak noktamız kalite, performans ve kullanıcı deneyimi.</p>
+            <div class="rv" style="--d: 3; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px">
+              <span class="tag">Web</span><span class="tag">Mobil</span><span class="tag">Oyun</span><span class="tag">Diğer platformlar</span>
+            </div>
+            <div class="rv" style="--d: 4; margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
+              <a class="btn" href={whatsappLink('Merhaba, yazılım projem hakkında konuşmak istiyorum.')} target="_blank" rel="noopener">Projeni anlat</a>
+              <a class="btn ghost" href="/yazilim">Yazılım sitesi ›</a>
+            </div>
+          </div>
+          <div class="rv r panel" style="--d: 2; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #242933">
+              <span style="width: 10px; height: 10px; background: #343B47"></span><span style="width: 10px; height: 10px; background: #343B47"></span><span style="width: 10px; height: 10px; background: var(--ac)"></span>
+              <span style="margin-left: 12px; font-size: 12px; letter-spacing: .14em; color: #9AA3AF">dost@studio:~/yeni-proje</span>
+            </div>
+            <div style="padding: 22px 22px 26px">
+              <p class="rv" style="--d: 3; margin: 0; color: #9AA3AF">$ dost init <span style="color: #F3F5F7">--proje</span> senin-fikrin</p>
+              <p class="rv" style="--d: 4; margin: 0; color: #9AA3AF">› platform seçildi: <span style="color: #F3F5F7">web · mobil · oyun</span></p>
+              <p class="rv" style="--d: 5; margin: 0; color: #9AA3AF">› kalite ............ <span style="color: var(--ac)">OK</span></p>
+              <p class="rv" style="--d: 6; margin: 0; color: #9AA3AF">› performans ........ <span style="color: var(--ac)">OK</span></p>
+              <p class="rv" style="--d: 7; margin: 0; color: #9AA3AF">› kullanıcı deneyimi  <span style="color: var(--ac)">OK</span></p>
+              <p class="rv" style="--d: 8; margin: 0; color: #F3F5F7">✓ yayına hazır <span class="blink" style="color: var(--ac)">_</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 İLETİŞİM -->
+      <section id="iletisim" data-sec="6" data-name="İletişim" data-ac="#FFE600" class="sec" style="--ac: #FFE600">
+        <div class="wrap g2" style="align-items: start">
+          <div>
+            <p class="lbl rv" style="--d: 0">07 — Oyuna başla</p>
+            <h2 class="h2 rv" style="--d: 1; margin-top: 18px">Yerini ayırt ya da projeni anlat.</h2>
+            <p class="rv" style="--d: 2; margin: 24px 0 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #A9B1BC">Masa rezervasyonu veya yazılım projesi için WhatsApp'tan yazman yeterli.</p>
+            <div class="rv" style="--d: 3; margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px">
+              <a class="btn" href={whatsappLink('Merhaba, rezervasyon yapmak istiyorum.')} target="_blank" rel="noopener">Rezervasyon yap</a>
+              <a class="btn ghost" href={SITE.phoneHref}>{SITE.phone}</a>
+            </div>
+            <div class="rv panel" style="--d: 4; margin-top: 40px">
+              {contactRows.map((c) => (
+                <div class="slot"><span class="lbl" style="flex: none; width: 96px; color: #9AA3AF">{c.k}</span>{c.href ? <a href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} style="margin-left: auto; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 17px; color: #F3F5F7; text-align: right; text-decoration: none">{c.v}</a> : <span style="margin-left: auto; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 17px; color: #F3F5F7; text-align: right">{c.v}</span>}</div>
+              ))}
+            </div>
+          </div>
+          <form class="cform rv r panel" data-key={formKey} data-wa={SITE.whatsapp} data-subject="Kafe sayfasından yeni mesaj" novalidate style="--d: 3; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+            <p class="lbl" style="color: #F3F5F7">Mesaj gönder</p>
+            <div class="fld"><label for="f-ad">Ad soyad</label><input id="f-ad" name="Ad Soyad" type="text" autocomplete="name" required></div>
+            <div class="fld"><label for="f-tel">Telefon</label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required></div>
+            <div class="fld"><label for="f-mail">E-posta</label><input id="f-mail" name="E-posta" type="email" autocomplete="email"></div>
+            <div class="fld"><label for="f-msg">Mesajınız</label><textarea id="f-msg" name="Mesaj" rows="4" style="resize: vertical" required></textarea></div>
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+              <button class="btn" type="submit">Gönder</button>
+              <p class="cform-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+        <p style="position: absolute; left: 6vw; right: 6vw; bottom: 24px; margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #6B7480">© {SITE.since}–{year} DOST OYUN &amp; YAZILIM MERKEZİ · KALİTE ASLA TESADÜF DEĞİLDİR</p>
+      </section>
+
+    </div>
+
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- AÇILIR MENÜ -->
+    <div class="ov" id="site-menu" data-menu inert>
+      <button class="ovbg" type="button" aria-label="Menüyü kapat" data-menu-close tabindex="-1"></button>
+      <nav class="pn" aria-label="Site menüsü">
+        <p class="lbl om" style="--d: 0; color: #6B7480">Duraklatıldı · Menü</p>
+        <div class="menu">
+          {menuItems.map(([name, id, num], i) => (
+            <div class="om" style={`--d: ${i + 1}`}>
+              <a class="mi" href={`#${id}`} data-menu-close><span class="mk">›</span><span class="tx" data-t={name}>{name}</span><span class="mh">{num}</span></a>
+            </div>
+          ))}
+        </div>
+        <div class="om" style="--d: 8; margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+          <a class="btn" href={whatsappLink('Merhaba, rezervasyon yapmak istiyorum.')} target="_blank" rel="noopener">Rezervasyon yap</a>
+          <a class="btn ghost" href="/">‹ Alanlara dön</a>
+          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #9AA3AF">{SITE.phone} · HER GÜN 11.00 – 02.00</p>
+        </div>
+      </nav>
+    </div>
+
+    <!-- HUD -->
+    <div style="position: absolute; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 6vw; pointer-events: none; background: linear-gradient(#0A0B0F, rgba(10,11,15,0))">
+      <a href="#menu" data-menu-close style="pointer-events: auto; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F3F5F7">
+        <span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: var(--ac); color: #0A0B0F; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px">D</span>
+        <span style="display: flex; flex-direction: column; line-height: 1.1">
+          <span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .18em">DOST</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .16em; color: #9AA3AF">İNTERNET KAFE</span>
+        </span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 20px">
+        <a href="/" class="hide-m" style="pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #9AA3AF; text-decoration: none">‹ ALANLAR</a>
+        <span class="hide-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #9AA3AF"><span style="color: var(--ac)">●</span> AÇIK · 11.00 – 02.00</span>
+        <button class="mbtn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">
+          <span class="ln" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-menu-label>MENÜ</span>
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Bölümler" class="hide-m" style="position: absolute; z-index: 10; right: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; pointer-events: none">
+      {sections.map(([id, name], i) => (
+        <a class="dlink" href={`#${id}`} aria-label={name}><span class:list={['dot', { act: i === 0 }]} data-dot></span></a>
+      ))}
+    </nav>
+
+    <div style="position: absolute; z-index: 10; left: 6vw; right: 6vw; bottom: 20px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #9AA3AF">
+      <span class="hide-m">[ ↓ ] KAYDIR · [ ↑ ] GERİ</span>
+      <span><span style="color: var(--ac)" data-num>01</span> / 07 · <span data-secname>ANA MENÜ</span></span>
+    </div>
+
+  </div>
+  <div class="cur hide-m" aria-hidden="true"><span class="cg"></span><span class="cr"></span><span class="cd"></span></div>
+  </div>
+</StageLayout>
+
+<script>
+  import { initStage, initSections, syncHud } from '../scripts/stage';
+  import { initContactForms } from '../scripts/contact-form';
+
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const scroller = document.querySelector<HTMLElement>('[data-scroller]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const label = document.querySelector<HTMLElement>('[data-menu-label]')!;
+  const secs = [...scroller.querySelectorAll<HTMLElement>('[data-sec]')];
+  const names = secs.map((s) => s.dataset.name ?? '');
+  let act = 0;
+  let open = false;
+
+  const render = () => {
+    toggle.classList.toggle('show', act > 0 || open);
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'KAPAT' : 'MENÜ';
+    menu.classList.toggle('open', open);
+    menu.inert = !open;
+  };
+  const setOpen = (v: boolean) => {
+    open = v;
+    render();
+  };
+
+  initStage(stage, { hover: 'a,button,input,textarea,label,.card,.rig', contrast: true, darkOn: '.mi' });
+  initSections(scroller, (i) => {
+    act = i;
+    stage.style.setProperty('--ac', secs[i].dataset.ac ?? '#FFE600');
+    syncHud(i, names);
+    render();
+  });
+
+  toggle.addEventListener('click', () => setOpen(!open));
+  document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  initContactForms();
+</script>

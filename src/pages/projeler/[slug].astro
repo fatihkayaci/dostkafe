@@ -1,0 +1,222 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projeler');
+  return all.map((project) => ({ params: { slug: project.id }, props: { project, all } }));
+}
+
+interface Props {
+  project: CollectionEntry<'projeler'>;
+  all: CollectionEntry<'projeler'>[];
+}
+const { project, all } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const others = all.filter((x) => x.id !== project.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const shots = p.screens.filter((s) => s.src);
+const statusLabel = { live: '● canlı', wip: 'yapım aşamasında', done: 'tamamlandı' }[p.status];
+---
+
+<BaseLayout title={p.title} description={p.summary} image={p.cover}>
+  <section class="section hero">
+    <div class="container">
+      <a href="/projeler" class="back mono">← projeler</a>
+      <div class="hero-grid">
+        <div>
+          <div class="tags">
+            <span class="tag tag--code">{p.category}</span>
+            <span class:list={['tag', { 'tag--code': p.status === 'live' }]}>{statusLabel}</span>
+          </div>
+          <h1 class="display" style="margin:18px 0 20px">{p.title}</h1>
+          <p class="lead">{p.summary}</p>
+          <div class="btn-row" style="margin-top:28px">
+            {p.demo && <a class="btn btn--code" href={p.demo} target="_blank" rel="noopener">Canlı demo ↗</a>}
+            <a class="btn btn--ghost" href="/yazilim#teklif">Benzer bir proje</a>
+          </div>
+        </div>
+        <dl class="facts card">
+          {p.facts.map((f) => (<div><dt class="mono">{f.label}</dt><dd>{f.value}</dd></div>))}
+        </dl>
+      </div>
+
+      <div class="window cover reveal">
+        <div class="window-bar"><i></i><i></i><i></i><span>{p.demo ? new URL(p.demo).host : project.id}</span></div>
+        {p.cover ? (
+          <button type="button" class="zoom" data-index="0" aria-label="Görseli büyüt">
+            <Photo src={p.cover} alt={p.coverAlt} ratio="16 / 9" eager />
+          </button>
+        ) : (
+          <Photo alt={p.coverAlt} ratio="16 / 9" />
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--elev">
+    <div class="container about">
+      <div class="prose reveal">
+        <span class="eyebrow eyebrow--code">// proje hakkında</span>
+        <Content />
+      </div>
+      <div class="reveal">
+        <span class="eyebrow eyebrow--code">// neler yaptık</span>
+        <ul class="feat">{p.features.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow eyebrow--code">// teknolojiler</span>
+      <div class="tech reveal">
+        {p.tech.map((t) => (<div class="card"><strong>{t.name}</strong><span class="muted">{t.role}</span></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--elev">
+    <div class="container">
+      <span class="eyebrow eyebrow--code">// ekranlar</span>
+      <div class="shots">
+        {p.screens.map((s) => {
+          const idx = shots.indexOf(s);
+          return (
+            <figure class="shot reveal">
+              {s.src ? (
+                <button type="button" class="zoom" data-index={idx} aria-label={`${s.caption} — büyüt`}>
+                  <Photo src={s.src} alt={s.caption} ratio="16 / 10" />
+                </button>
+              ) : (
+                <Photo alt={`${s.caption} — görsel eklenecek`} ratio="16 / 10" />
+              )}
+              <figcaption class="mono muted">{s.caption}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow eyebrow--code">// sonuç</span>
+      <h2 class="h2" style="margin:14px 0 36px;max-width:22ch">{p.resultNote}</h2>
+      <div class="results">
+        {p.results.map((r) => (<div><div class="stat-num accent-code">{r.value}</div><div class="stat-label">{r.label}</div></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--elev">
+    <div class="container">
+      <span class="eyebrow eyebrow--code">// diğer projeler</span>
+      <div class="grid grid-3" style="margin-top:28px">{others.map((o) => <ProjectCard project={o} />)}</div>
+    </div>
+  </section>
+
+  {shots.length > 0 && (
+    <div class="lb" hidden data-shots={JSON.stringify(shots)} role="dialog" aria-modal="true" aria-label="Görsel görüntüleyici">
+      <button type="button" class="lb-btn lb-close" aria-label="Kapat">×</button>
+      <button type="button" class="lb-btn lb-prev" aria-label="Önceki görsel">‹</button>
+      <figure><img alt="" /><figcaption class="mono"></figcaption></figure>
+      <button type="button" class="lb-btn lb-next" aria-label="Sonraki görsel">›</button>
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .hero { padding-bottom: clamp(48px, 6vw, 80px); }
+  .back { display: inline-block; font-size: 13px; color: var(--text-3); margin-bottom: 28px; }
+  .back:hover { color: var(--code); }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+  .facts { margin: 0; display: grid; gap: 18px; }
+  .facts dt { font-size: 12px; color: var(--text-3); }
+  .facts dd { margin: 4px 0 0; color: var(--text); }
+  .cover { box-shadow: 0 40px 100px rgba(0, 0, 0, .5); }
+  .cover :global(.media), .cover :global(.ph) { border-radius: 0; border: 0; }
+  .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 5vw, 72px); }
+  .prose :global(p) { margin-top: 18px; color: var(--text-2); font-size: 16.5px; }
+  .prose :global(p:first-of-type) { font-size: 19px; color: var(--text); }
+  .feat { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+  .feat li { padding: 14px 16px 14px 40px; position: relative; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); font-size: 14.5px; }
+  .feat li::before { content: '✓'; position: absolute; left: 16px; color: var(--code); font-family: var(--mono); }
+
+  .tech { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 24px; }
+  .tech .card { display: grid; gap: 4px; padding: 20px; }
+  .tech span { font-size: 13.5px; }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 20px; margin-top: 24px; }
+  .shot { margin: 0; }
+  .shot figcaption { margin-top: 10px; font-size: 12.5px; }
+  .shot .zoom :global(.media) { transition: transform .3s; }
+  .shot .zoom:hover :global(.media) { transform: scale(1.015); }
+
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-top: 32px; border-top: 1px solid var(--line); }
+
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(5, 5, 6, .94); display: flex; align-items: center; justify-content: center; padding: 56px clamp(12px, 6vw, 96px); }
+  .lb[hidden] { display: none; }
+  .lb figure { margin: 0; max-width: 100%; max-height: 100%; display: grid; gap: 12px; justify-items: center; }
+  .lb img { max-width: 100%; max-height: calc(100svh - 140px); object-fit: contain; border-radius: var(--r-sm); }
+  .lb figcaption { font-size: 13px; color: var(--text-2); }
+  .lb-btn {
+    position: absolute; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, .08); border: 1px solid var(--line-strong); color: #fff; font-size: 24px; cursor: pointer;
+  }
+  .lb-btn:hover { border-color: var(--code); color: var(--code); }
+  .lb-close { top: 16px; right: 16px; }
+  .lb-prev { left: clamp(8px, 2vw, 28px); top: 50%; transform: translateY(-50%); }
+  .lb-next { right: clamp(8px, 2vw, 28px); top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 900px) { .hero-grid, .about { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const lb = document.querySelector<HTMLElement>('.lb');
+  if (lb) {
+    const shots: { src: string; caption: string }[] = JSON.parse(lb.dataset.shots ?? '[]');
+    const img = lb.querySelector('img')!;
+    const cap = lb.querySelector('figcaption')!;
+    let i = 0;
+    let opener: HTMLElement | null = null;
+
+    const show = (n: number) => {
+      i = (n + shots.length) % shots.length;
+      img.src = shots[i].src;
+      img.alt = shots[i].caption;
+      cap.textContent = `${shots[i].caption}  ·  ${i + 1}/${shots.length}`;
+    };
+    const open = (n: number, from: HTMLElement) => {
+      opener = from;
+      show(n);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      lb.querySelector<HTMLButtonElement>('.lb-close')!.focus();
+    };
+    const close = () => {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      opener?.focus();
+    };
+
+    document.querySelectorAll<HTMLElement>('.zoom').forEach((z) =>
+      z.addEventListener('click', () => open(Number(z.dataset.index), z)),
+    );
+    lb.querySelector('.lb-close')!.addEventListener('click', close);
+    lb.querySelector('.lb-prev')!.addEventListener('click', () => show(i - 1));
+    lb.querySelector('.lb-next')!.addEventListener('click', () => show(i + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+  }
+</script>

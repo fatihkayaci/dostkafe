@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projeler')).sort((a, b) => a.data.order - b.data.order);
+const cats = ['Tümü', ...new Set(projects.map((p) => p.data.category))];
+---
+
+<BaseLayout title="Projeler" description="Dost Kafe & Yazılım'ın geliştirdiği web uygulamaları, yazılım ve tasarım projeleri.">
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <span class="eyebrow eyebrow--code">// projeler</span>
+        <h1 class="display" style="margin:16px 0 20px">Yaptığımız işler,<br /><span class="accent-code">tek tek.</span></h1>
+        <p class="lead">Canlıda çalışan sistemlerden yolda olan projelere kadar, her birinin arkasındaki mimari ve sonuçlar.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Kategori filtresi">
+        {cats.map((c, i) => (
+          <button type="button" class:list={['filter', { active: i === 0 }]} data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>
+        ))}
+      </div>
+
+      <div class="grid grid-3">{projects.map((p) => <ProjectCard project={p} />)}</div>
+
+      <div class="cta card reveal">
+        <div>
+          <span class="eyebrow eyebrow--code">// sıradaki</span>
+          <h2 class="h2" style="margin-top:12px">Sıradaki proje seninki olsun.</h2>
+        </div>
+        <a class="btn btn--code" href="/yazilim#teklif">Teklif al</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head { max-width: 760px; margin-bottom: 40px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .filter {
+    font-size: 14px; color: var(--text-2); background: transparent; border: 1px solid var(--line-strong);
+    border-radius: 999px; padding: 10px 20px; cursor: pointer;
+  }
+  .filter:hover { border-color: var(--code); color: var(--code); }
+  .filter.active { background: var(--code); border-color: var(--code); color: var(--bg); font-weight: 500; }
+  .cta { margin-top: clamp(56px, 7vw, 96px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cards = document.querySelectorAll<HTMLElement>('[data-cat]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      buttons.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      cards.forEach((c) => (c.style.display = cat === 'Tümü' || c.dataset.cat === cat ? '' : 'none'));
+    }),
+  );
+</script>

@@ -75,9 +75,7 @@
       </div>
     </div>
 
-    <div style="position:relative; border-radius:24px; overflow:hidden; min-height:clamp(300px,38vw,480px); background:radial-gradient(120% 90% at 70% 40%, rgba(245,130,32,.22) 0%, rgba(11,11,12,0) 62%), repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); display:flex; align-items:center; justify-content:center; padding:24px; text-align:center">
-      <span id="heroSlot" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#807A72; text-transform:uppercase"></span>
-    </div>
+    <div id="heroVisual" style="position:relative; border-radius:24px; overflow:hidden; min-height:clamp(300px,38vw,480px); background:radial-gradient(120% 90% at 70% 40%, rgba(245,130,32,.22) 0%, rgba(11,11,12,0) 62%), repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); display:flex; align-items:center; justify-content:center; padding:24px; text-align:center"></div>
   </section>
 
   <section style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4vw,64px) clamp(20px,2.4vw,28px)">
@@ -260,6 +258,12 @@
     </div>
   </footer>
 </div>
+<div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(8,8,9,.92); z-index:999; align-items:center; justify-content:center; padding:clamp(20px,5vw,60px)">
+  <button type="button" id="lbClose" aria-label="Kapat" style="position:absolute; top:20px; right:24px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#FFFFFF; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit">×</button>
+  <button type="button" id="lbPrev" aria-label="Önceki görsel" style="position:absolute; left:clamp(10px,3vw,32px); top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#FFFFFF; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit">‹</button>
+  <img id="lightboxImg" src="" alt="" style="max-width:100%; max-height:100%; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.5); display:block; cursor:default" />
+  <button type="button" id="lbNext" aria-label="Sonraki görsel" style="position:absolute; right:clamp(10px,3vw,32px); top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); color:#FFFFFF; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit">›</button>
+</div>
 <script src="assets/site.js"></script>
 <script>
   var PROJELER = {
@@ -267,6 +271,7 @@
       t: "RestaurantBill", k: "Web Uygulaması",
       ozet: "Restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemi; SignalR ile gerçek zamanlı senkronizasyon, k6 ile doğrulanmış performans.",
       slot: "POS & mutfak ekranı — canlı demo görseli",
+      img: "newUpload/restaurant/Masalar.png",
       demo: "https://bill.fatihkayaci.com",
       kunye: [
         { t: "Durum", v: "Canlı · Geliştirme devam ediyor" },
@@ -290,10 +295,11 @@
         { i: "DK", t: "Docker", d: "Dağıtım" }
       ],
       ekranlar: [
-        { slot: "POS ekranı görseli", a: "Kasa / POS Ekranı" },
-        { slot: "mutfak ekranı görseli", a: "Mutfak Ekranı (KDS)" },
-        { slot: "garson paneli görseli", a: "Garson Paneli" },
-        { slot: "k6 test sonucu görseli", a: "k6 Test Sonuçları" }
+        { slot: "masa yönetimi görseli", a: "Masa Yönetimi (Admin)", img: "newUpload/restaurant/Masalar.png" },
+        { slot: "POS ekranı görseli", a: "Kasa / POS Ekranı", img: "newUpload/restaurant/4.png" },
+        { slot: "mutfak ekranı görseli", a: "Mutfak Ekranı (KDS)", img: "newUpload/restaurant/3-light.png" },
+        { slot: "garson paneli görseli", a: "Garson Paneli", img: "newUpload/restaurant/2.png" },
+        { slot: "garson paneli görseli (açık tema)", a: "Garson Paneli (Açık Tema)", img: "newUpload/restaurant/2-light.png" }
       ],
       sonucNot: "k6 yük testleriyle doğrulanmış, canlı ortamda kullanılan bir sistem.",
       sonuc: [
@@ -453,7 +459,10 @@
     document.getElementById("heroKicker").textContent = p.k;
     document.getElementById("heroTitle").textContent = p.t;
     document.getElementById("heroOzet").textContent = p.ozet;
-    document.getElementById("heroSlot").textContent = p.slot;
+    var heroVisual = document.getElementById("heroVisual");
+    heroVisual.innerHTML = p.img
+      ? '<img src="' + p.img + '" alt="' + p.t + '" class="lb-trigger" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in" />'
+      : '<span id="heroSlot" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; letter-spacing:.12em; color:#807A72; text-transform:uppercase">' + p.slot + '</span>';
     document.getElementById("hakkindaText").textContent = p.hakkinda;
     document.getElementById("sonucNot").textContent = p.sonucNot;
 
@@ -497,8 +506,11 @@
     ekranRail.innerHTML = "";
     p.ekranlar.forEach(function (e) {
       var wrap = document.createElement("div");
-      wrap.style.cssText = "flex:0 0 clamp(240px,28%,330px)";
-      wrap.innerHTML = '<div style="position:relative; border-radius:14px; overflow:hidden; background:repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); border:1px solid rgba(255,255,255,.07); display:flex; align-items:center; justify-content:center; padding:16px; text-align:center"><div style="width:100%; padding-top:66%"></div><span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; letter-spacing:.12em; color:#6E6A65; text-transform:uppercase">' + e.slot + '</span></div><div style="margin-top:14px; text-align:center; font-size:13.5px; color:#8F8B86; font-weight:300">' + e.a + '</div>';
+      wrap.style.cssText = "flex:0 0 clamp(320px,42%,460px)";
+      var visual = e.img
+        ? '<img src="' + e.img + '" alt="' + e.a + '" class="lb-trigger" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in" />'
+        : '<span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; letter-spacing:.12em; color:#6E6A65; text-transform:uppercase">' + e.slot + '</span>';
+      wrap.innerHTML = '<div style="position:relative; border-radius:14px; overflow:hidden; background:repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); border:1px solid rgba(255,255,255,.07); display:flex; align-items:center; justify-content:center; padding:16px; text-align:center"><div style="width:100%; padding-top:47.5%"></div>' + visual + '</div><div style="margin-top:14px; text-align:center; font-size:13.5px; color:#8F8B86; font-weight:300">' + e.a + '</div>';
       ekranRail.appendChild(wrap);
     });
 
@@ -518,7 +530,10 @@
       a.href = "projeDetay.html?p=" + k;
       a.className = "hov-fade";
       a.style.display = "block";
-      a.innerHTML = '<div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); display:flex; align-items:center; justify-content:center; padding:18px; text-align:center"><div style="width:100%; padding-top:62%"></div><span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:.12em; color:#6E6A65; text-transform:uppercase">' + d.slot + '</span></div><div style="display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin-top:16px"><h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFFFF">' + d.t + '</h3><span style="font-size:12px; color:#F58220; font-weight:500; white-space:nowrap">' + d.k + '</span></div>';
+      var dVisual = d.img
+        ? '<img src="' + d.img + '" alt="' + d.t + '" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block" />'
+        : '<span style="position:absolute; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; letter-spacing:.12em; color:#6E6A65; text-transform:uppercase">' + d.slot + '</span>';
+      a.innerHTML = '<div style="position:relative; border-radius:18px; overflow:hidden; background:repeating-linear-gradient(135deg,#151516 0 10px,#1B1B1D 10px 20px); display:flex; align-items:center; justify-content:center; padding:18px; text-align:center"><div style="width:100%; padding-top:62%"></div>' + dVisual + '</div><div style="display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin-top:16px"><h3 style="margin:0; font-size:19px; font-weight:500; letter-spacing:-.02em; color:#FFFFFF">' + d.t + '</h3><span style="font-size:12px; color:#F58220; font-weight:500; white-space:nowrap">' + d.k + '</span></div>';
       digerleriGrid.appendChild(a);
     });
 
@@ -533,6 +548,46 @@
     };
     document.getElementById("btnGeri").addEventListener("click", function () { kaydir(-1); });
     document.getElementById("btnIleri").addEventListener("click", function () { kaydir(1); });
+
+    var lightbox = document.getElementById("lightbox");
+    var lightboxImg = document.getElementById("lightboxImg");
+    var lbImages = [];
+    var lbIndex = 0;
+
+    var showLightboxAt = function (i) {
+      if (!lbImages.length) return;
+      lbIndex = (i + lbImages.length) % lbImages.length;
+      lightboxImg.src = lbImages[lbIndex].src;
+      lightboxImg.alt = lbImages[lbIndex].alt;
+    };
+    var openLightbox = function (el) {
+      lbImages = Array.prototype.map.call(document.querySelectorAll(".lb-trigger"), function (img) {
+        return { src: img.src, alt: img.alt };
+      });
+      var idx = lbImages.map(function (im) { return im.src; }).indexOf(el.src);
+      showLightboxAt(idx >= 0 ? idx : 0);
+      lightbox.style.display = "flex";
+    };
+    var closeLightbox = function () {
+      lightbox.style.display = "none";
+      lightboxImg.src = "";
+    };
+
+    document.addEventListener("click", function (e) {
+      if (e.target.classList.contains("lb-trigger")) openLightbox(e.target);
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); showLightboxAt(lbIndex - 1); });
+    document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); showLightboxAt(lbIndex + 1); });
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (lightbox.style.display !== "flex") return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showLightboxAt(lbIndex - 1);
+      else if (e.key === "ArrowRight") showLightboxAt(lbIndex + 1);
+    });
   });
 </script>
 </body>

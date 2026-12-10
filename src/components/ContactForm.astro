@@ -1,0 +1,77 @@
+---
+// PUBLIC_WEB3FORMS_KEY tanımlıysa mesaj e-posta olarak gönderilir;
+// tanımlı değilse form içeriği hazır mesaj olarak WhatsApp'ta açılır.
+import { SITE } from '../data/site';
+
+interface Props {
+  variant?: 'iletisim' | 'teklif';
+}
+const { variant = 'iletisim' } = Astro.props;
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const subject = variant === 'teklif' ? 'Yeni yazılım teklif talebi' : 'Web sitesinden yeni mesaj';
+---
+
+<form class="cform" data-key={accessKey} data-wa={SITE.whatsapp} data-subject={subject} novalidate>
+  <div class="cform-grid">
+    <div class="field">
+      <label for={`${variant}-ad`}>Ad Soyad</label>
+      <input id={`${variant}-ad`} name="Ad Soyad" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for={`${variant}-tel`}>Telefon</label>
+      <input id={`${variant}-tel`} name="Telefon" type="tel" autocomplete="tel" required />
+    </div>
+    <div class="field">
+      <label for={`${variant}-mail`}>E-posta</label>
+      <input id={`${variant}-mail`} name="E-posta" type="email" autocomplete="email" />
+    </div>
+    {variant === 'teklif' ? (
+      <div class="field">
+        <label for="teklif-butce">Bütçe aralığı</label>
+        <select id="teklif-butce" name="Bütçe">
+          <option value="Belirsiz">Henüz belli değil</option>
+          <option>25.000 ₺ altı</option>
+          <option>25.000 – 75.000 ₺</option>
+          <option>75.000 – 150.000 ₺</option>
+          <option>150.000 ₺ üzeri</option>
+        </select>
+      </div>
+    ) : (
+      <div class="field">
+        <label for="iletisim-konu">Konu</label>
+        <select id="iletisim-konu" name="Konu">
+          <option>Kafe / rezervasyon</option>
+          <option>Yazılım projesi</option>
+          <option>Diğer</option>
+        </select>
+      </div>
+    )}
+    <div class="field full">
+      <label for={`${variant}-mesaj`}>{variant === 'teklif' ? 'Projenizi anlatın' : 'Mesajınız'}</label>
+      <textarea id={`${variant}-mesaj`} name="Mesaj" required></textarea>
+    </div>
+  </div>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="cform-foot">
+    <button type="submit" class:list={['btn', variant === 'teklif' ? 'btn--code' : 'btn--primary']}>
+      {variant === 'teklif' ? 'Teklif İste' : 'Gönder'}
+    </button>
+    <p class="cform-status mono" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<style>
+  .cform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .full { grid-column: 1 / -1; }
+  .cform-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+  .cform-status { font-size: 13px; color: var(--text-3); }
+  .cform-status.ok { color: var(--code); }
+  .cform-status.err { color: #FF7A6B; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 600px) { .cform-grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { initContactForms } from '../scripts/contact-form';
+  initContactForms();
+</script>

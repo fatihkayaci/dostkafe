@@ -1,0 +1,297 @@
+---
+import { getCollection } from 'astro:content';
+import StageLayout from '../layouts/StageLayout.astro';
+import { SITE, whatsappLink } from '../data/site';
+import '../styles/stage/yazilim.css';
+
+const year = new Date().getFullYear();
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+// Sağdaki bölüm noktaları: [id, ad]
+const sections = [
+  ['top', 'Giriş'], ['hizmetler', 'Hizmetler'], ['surec', 'Süreç'],
+  ['prensipler', 'Prensipler'], ['projeler', 'Projeler'], ['teklif', 'İletişim'],
+];
+
+const projects = (await getCollection('projeler', (p) => p.data.category !== 'Tasarım'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+---
+
+<StageLayout
+  title="Yazılım"
+  description="Web, mobil, oyun ve diğer platformlar için yazılım geliştirme. Kalite, performans ve kullanıcı deneyimi odaklı; fikirden yayına aynı ekip."
+  fonts="studio"
+  bg="#050609"
+>
+  <div class="stage" data-stage style="--ac: #5B8CFF; position: relative; overflow: hidden; color: #E6EAF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+  <div class="screen">
+
+    <div class="scroller" data-scroller style="position: relative; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; background-color: #0B0D13; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 28px 28px">
+
+      <!-- 01 GİRİŞ -->
+      <section id="top" data-sec="0" data-name="Giriş" data-ac="#5B8CFF" class="sec">
+        <div class="half par">
+          <p class="eyebrow rv" style="--d: 0"><span class="led" style="display: inline-block; vertical-align: middle; margin-right: 8px"></span>Dost Yazılım Stüdyosu — Adım 1/6 · Proje başlatılıyor</p>
+          <h1 class="h1 rv" style="--d: 1">Fikrini<br><span class="grad">koda</span> dökelim.</h1>
+          <p class="lead rv" style="--d: 2; margin-top: 20px; max-width: 460px">Web, mobil, oyun ve diğer platformlar için çözümler üretiyoruz. Odak noktamız kalite, performans ve kullanıcı deneyimi.</p>
+          <div class="rv" style="--d: 3; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px">
+            <a class="btn" href="#teklif">Projeni anlat →</a>
+            <a class="btn ghost" href="#hizmetler">Neler yapıyoruz</a>
+          </div>
+          <div class="rv" style="--d: 4; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px">
+            <span class="tag">Web</span><span class="tag">Mobil</span><span class="tag">Oyun</span><span class="tag">Diğer platformlar</span>
+          </div>
+          <p class="rv hide-m" style="--d: 5; margin: 36px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #6B7486">↓ KAYDIRDIKÇA PROJE YAZILIYOR</p>
+        </div>
+      </section>
+
+      <!-- 02 HİZMETLER -->
+      <section id="hizmetler" data-sec="1" data-name="Hizmetler" data-ac="#8B5CF6" class="sec" style="--ac: #8B5CF6">
+        <div class="half">
+          <p class="eyebrow rv" style="--d: 0">02 — Hizmetler · Platform seç</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Ne geliştiriyoruz?</h2>
+          <p class="lead rv" style="--d: 2; margin-top: 14px; max-width: 420px; font-size: 16px">Projene uygun platformu seç; fikirden yayına kadar aynı ekip yanında.</p>
+          <div class="g2" style="margin-top: 28px">
+            <div class="rv z" style="--d: 2"><a class="card" href="#teklif" style="--ac: #5B8CFF"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><h3>Web</h3><p>Hızlı, modern ve her ekrana uyumlu web siteleri ve uygulamaları.</p><span class="go">Web projesi başlat →</span></a></div>
+            <div class="rv z" style="--d: 3"><a class="card" href="#teklif" style="--ac: #8B5CF6"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Mobil</h3><p>iOS ve Android için kullanıcı dostu uygulamalar.</p><span class="go">Mobil uygulama →</span></a></div>
+            <div class="rv z" style="--d: 4"><a class="card" href="#teklif" style="--ac: #5B8CFF"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.6 6A3 3 0 0 0 5.08 18c1 0 1.6-.6 2.1-1.2L8.5 15h7l1.3 1.8c.5.6 1.1 1.2 2.1 1.2a3 3 0 0 0 2.98-3.41l-.6-6A4 4 0 0 0 17.32 5z"/></svg></span><h3>Oyun</h3><p>Fikirden oynanabilir sürüme oyun geliştirme.</p><span class="go">Oyun fikrini anlat →</span></a></div>
+            <div class="rv z" style="--d: 5"><a class="card" href="#teklif" style="--ac: #8B5CF6"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8l3 2-3 2M12 12h4"/></svg></span><h3>Diğer</h3><p>Masaüstü, otomasyon ve sana özel yazılım çözümleri.</p><span class="go">Konuşalım →</span></a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 SÜREÇ -->
+      <section id="surec" data-sec="2" data-name="Süreç" data-ac="#5B8CFF" class="sec">
+        <div class="half">
+          <p class="eyebrow rv" style="--d: 0">03 — Süreç · Derleme</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Fikirden yayına, <span class="grad">adım adım.</span></h2>
+          <div style="margin-top: 28px; border-top: 1px solid #1E2433">
+            <div class="stp rv" style="--d: 0"><span class="n">01</span><div><b>Keşif</b><span>İhtiyacını dinliyor, hedefi birlikte netleştiriyoruz.</span></div></div>
+            <div class="stp rv" style="--d: 1"><span class="n">02</span><div><b>Tasarım</b><span>Kullanıcı deneyimini ve arayüzü çiziyoruz.</span></div></div>
+            <div class="stp rv" style="--d: 2"><span class="n">03</span><div><b>Geliştirme</b><span>Kodu yazıyor, ilerlemeyi düzenli paylaşıyoruz.</span></div></div>
+            <div class="stp rv" style="--d: 3"><span class="n">04</span><div><b>Test</b><span>Performansı ve hataları yayından önce yakalıyoruz.</span></div></div>
+            <div class="stp rv" style="--d: 4; border-bottom: 0"><span class="n">05</span><div><b>Yayın &amp; destek</b><span>Yayına alıyor, sonrasında da yanında oluyoruz.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 PRENSİPLER -->
+      <section id="prensipler" data-sec="3" data-name="Prensipler" data-ac="#8B5CF6" class="sec" style="--ac: #8B5CF6">
+        <div class="half par">
+          <p class="eyebrow rv" style="--d: 0">04 — Prensipler · Test</p>
+          <p class="big" style="margin-top: 18px">Kalite.</p>
+          <p class="big b2">Performans.</p>
+          <p class="big b3">Deneyim.</p>
+          <p class="lead rv" style="--d: 3; margin-top: 22px; max-width: 440px">Temiz, sürdürülebilir kod. Hızlı açılan, akıcı ürünler. İlk dokunuşta anlaşılan arayüzler. Her projede aynı standart.</p>
+        </div>
+      </section>
+
+      <!-- 05 PROJELER -->
+      <section id="projeler" data-sec="4" data-name="Projeler" data-ac="#5B8CFF" class="sec">
+        <div class="half">
+          <p class="eyebrow rv" style="--d: 0">05 — Projeler · Yayına al</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Yaptığımız işler.</h2>
+          <div class="g2" style="margin-top: 28px">
+            {projects.map((p, i) => (
+              <div class="rv z" style={`--d: ${2 + i}`}>
+                <a class="card" href={`/projeler/${p.id}`} style={`padding: 14px${i % 2 ? '; --ac: #8B5CF6' : ''}`}>
+                  {p.data.cover ? (
+                    <img class="ph" src={p.data.cover} alt={p.data.coverAlt} loading="lazy" style="width: 100%; height: auto; object-fit: cover; border-style: solid" />
+                  ) : (
+                    <div class="ph">[{p.data.coverAlt}]</div>
+                  )}
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h3 style="font-size: 17px">{p.data.title}</h3><span class="tag">{p.data.category}</span></div>
+                </a>
+              </div>
+            ))}
+          </div>
+          <a class="rv" href="/projeler" style="--d: 6; display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-size: 14px; font-weight: 700; text-decoration: none">Tüm projeler →</a>
+        </div>
+      </section>
+
+      <!-- 06 İLETİŞİM -->
+      <section id="teklif" data-sec="5" data-name="İletişim" data-ac="#5B8CFF" class="sec">
+        <div class="half par">
+          <p class="eyebrow rv" style="--d: 0; color: #2EDB8A">06 — İletişim · Proje yayında</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Sıradaki proje seninki.</h2>
+          <p class="lead rv" style="--d: 2; margin-top: 16px; max-width: 440px">Fikrini kısaca yaz, sana dönüş yapalım. Hızlı konuşmak istersen WhatsApp'tan yazabilirsin.</p>
+          <div class="rv" style="--d: 3; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px">
+            <a class="btn" href={whatsappLink('Merhaba, yazılım projem hakkında konuşmak istiyorum.')} target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+            <a class="btn ghost" href={SITE.phoneHref}>{SITE.phone}</a>
+          </div>
+          <form class="cform card rv" data-key={formKey} data-wa={SITE.whatsapp} data-subject="Yeni yazılım teklif talebi" novalidate style="--d: 4; margin-top: 24px; padding: 24px; gap: 14px">
+            <div class="g2f" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+              <div class="fld"><label for="s-ad">Ad soyad</label><input id="s-ad" name="Ad Soyad" type="text" autocomplete="name" required></div>
+              <div class="fld"><label for="s-tel">Telefon</label><input id="s-tel" name="Telefon" type="tel" autocomplete="tel" required></div>
+            </div>
+            <div class="fld"><label for="s-tur">Proje türü</label><select id="s-tur" name="Proje türü"><option>Web</option><option>Mobil</option><option>Oyun</option><option>Diğer</option></select></div>
+            <div class="fld"><label for="s-msg">Fikrin</label><textarea id="s-msg" name="Mesaj" rows="3" style="resize: vertical" required></textarea></div>
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+              <button class="btn" type="submit">Gönder →</button>
+              <p class="cform-status" role="status" aria-live="polite" style="margin: 0; font-size: 13.5px; color: #A3ABB8"></p>
+            </div>
+          </form>
+          <p class="rv" style="--d: 5; margin: 20px 0 0; font-size: 13px; color: #6B7486">© {SITE.since}–{year} Dost Yazılım Stüdyosu · <a href="/kafe">İnternet Kafe</a> · <a href="/teknik">Teknik Destek</a> · <a href="/">Tüm alanlar</a></p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SABİT 3D BİLGİSAYAR -->
+    <div class="fix" aria-hidden="true">
+      <div class="scene">
+        <div class="pc" data-rep="0" data-device>
+          <div class="shadow"></div>
+
+          <div class="box mon"><i class="b"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i><i class="f"></i>
+            <div class="scr">
+              <div class="bar"><i></i><i></i><i></i><span>dost-studio / <span data-file>init.sh</span></span></div>
+              <div data-panel="0">
+                <div class="code">
+                  <p class="ln cm" style="--i: 0">// yeni proje</p>
+                  <p class="ln" style="--i: 1"><span class="fn">$</span> dost init <span class="st">senin-fikrin</span></p>
+                  <p class="ln cm" style="--i: 2">  › klasör oluşturuldu</p>
+                  <p class="ln cm" style="--i: 3">  › bağımlılıklar kuruldu</p>
+                  <p class="ln" style="--i: 4"></p>
+                  <p class="ln" style="--i: 5"><span class="kw">import</span> {'{'} dost {'}'} <span class="kw">from</span> <span class="st">"./studio"</span></p>
+                  <p class="ln" style="--i: 6"><span class="kw">const</span> proje = dost.<span class="fn">yeni</span>()</p>
+                </div>
+              </div>
+              <div data-panel="1" hidden>
+                <div class="code">
+                  <p class="ln cm" style="--i: 0">// platform seçimi</p>
+                  <p class="ln" style="--i: 1">proje.<span class="fn">platform</span>([</p>
+                  <p class="ln" style="--i: 2">  <span class="st">"web"</span>,    <span class="cm">// hızlı, uyumlu</span></p>
+                  <p class="ln" style="--i: 3">  <span class="st">"mobil"</span>,  <span class="cm">// iOS + Android</span></p>
+                  <p class="ln" style="--i: 4">  <span class="st">"oyun"</span>,   <span class="cm">// oynanabilir</span></p>
+                  <p class="ln" style="--i: 5">  <span class="st">"diger"</span>   <span class="cm">// özel çözüm</span></p>
+                  <p class="ln" style="--i: 6">])</p>
+                </div>
+              </div>
+              <div data-panel="2" hidden>
+                <div class="code">
+                  <p class="ln" style="--i: 0"><span class="fn">$</span> dost build</p>
+                  <p class="ln" style="--i: 1"><span class="ok">✓</span> keşif ........ tamam</p>
+                  <p class="ln" style="--i: 2"><span class="ok">✓</span> tasarım ...... tamam</p>
+                  <p class="ln" style="--i: 3"><span class="kw">⟳</span> geliştirme ... derleniyor</p>
+                  <div class="prog ln" style="--i: 3"><i></i></div>
+                  <p class="ln cm" style="--i: 5">  › 128 dosya · 0 uyarı</p>
+                </div>
+              </div>
+              <div data-panel="3" hidden>
+                <div class="code">
+                  <p class="ln" style="--i: 0"><span class="fn">$</span> dost test</p>
+                  <p class="ln" style="--i: 1"><span class="ok">PASS</span> kalite.test.ts</p>
+                  <p class="ln" style="--i: 2"><span class="ok">PASS</span> performans.test.ts  <span class="cm">0.4s</span></p>
+                  <p class="ln" style="--i: 3"><span class="ok">PASS</span> deneyim.test.ts</p>
+                  <p class="ln" style="--i: 4"></p>
+                  <p class="ln" style="--i: 5">Tests: <span class="ok">3 passed</span>, 3 total</p>
+                </div>
+              </div>
+              <div data-panel="4" hidden>
+                <div class="code">
+                  <p class="ln" style="--i: 0"><span class="fn">$</span> dost deploy <span class="st">--prod</span></p>
+                  <p class="ln cm" style="--i: 1">  › paketleniyor</p>
+                  <p class="ln cm" style="--i: 2">  › sunucuya yükleniyor</p>
+                  <div class="prog ln" style="--i: 2"><i></i></div>
+                  <p class="ln" style="--i: 4"><span class="ok">✓</span> mağazaya gönderildi</p>
+                  <p class="ln" style="--i: 5"><span class="ok">✓</span> alan adı bağlandı</p>
+                </div>
+              </div>
+              <div data-panel="5" hidden>
+                <div class="site">
+                  <div style="display: flex; align-items: center; justify-content: space-between"><span class="sk" style="--i: 0; width: 46px; height: 10px; background: #2EDB8A"></span><span style="display: flex; gap: 8px"><span class="sk" style="--i: 1; width: 30px; height: 7px"></span><span class="sk" style="--i: 2; width: 30px; height: 7px"></span><span class="sk" style="--i: 3; width: 30px; height: 7px"></span></span></div>
+                  <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; align-items: center"><div style="display: flex; flex-direction: column; gap: 7px"><span class="sk" style="--i: 2; width: 90%; height: 14px; background: #fff"></span><span class="sk" style="--i: 3; width: 60%; height: 14px; background: #fff"></span><span class="sk" style="--i: 4; width: 80%; height: 6px"></span><span class="sk" style="--i: 5; width: 40%; height: 18px; border-radius: 99px; background: #2EDB8A"></span></div><span class="sk" style="--i: 4; height: 70px; border-radius: 10px; background: rgba(46,219,138,.18)"></span></div>
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><span class="sk" style="--i: 6; height: 30px; border-radius: 6px"></span><span class="sk" style="--i: 7; height: 30px; border-radius: 6px"></span><span class="sk" style="--i: 8; height: 30px; border-radius: 6px"></span></div>
+                  <span class="ring"></span>
+                  <span class="okb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+                </div>
+              </div>
+              <span class="caret"></span>
+              <div class="sbar"><span>⎇ main</span><span data-sbar-msg>● başlatıldı</span><span style="margin-left: auto" data-sbar-right>Shell</span></div>
+            </div>
+          </div>
+
+          <div class="box neck"><i class="b"></i><i class="l"></i><i class="r"></i><i class="f"></i></div>
+          <div class="box base"><i class="b"></i><i class="l"></i><i class="r"></i><i class="u"></i><i class="f"></i><i class="t"></i></div>
+
+          <div class="box kb"><i class="b"></i><i class="l"></i><i class="r"></i><i class="u"></i><i class="f"></i><i class="t">
+            <span class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="space"></i><i></i><i></i><i></i></span>
+          </i></div>
+
+          <div class="box ms"><i class="b"></i><i class="l"></i><i class="r"></i><i class="u"></i><i class="f"></i><i class="t"></i></div>
+
+          <div class="box tw"><i class="b"></i><i class="r"></i><i class="u"></i><i class="t"></i><i class="l">
+            <span class="glass"><span class="fan" style="left: 20px; top: 24px"></span><span class="fan" style="left: 20px; top: 128px"></span><span class="gpu" style="top: 222px"></span><span class="strip"></span></span>
+          </i><i class="f"><span class="pwr"></span><span class="strip" style="left: 12px; right: 12px"></span></i></div>
+        </div>
+      </div>
+      <p class="pct"><span>PROJE</span><span class="pb"><i style="--p: 0%" data-pct-bar></i></span><span style="color: var(--ac)" data-pct>%0</span></p>
+    </div>
+
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- ÜST BAR -->
+    <div style="position: absolute; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 6vw; pointer-events: none; background: linear-gradient(#0B0D13, rgba(11,13,19,0))">
+      <a href="#top" style="pointer-events: auto; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F4F6FA">
+        <span style="display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ac); color: #06101F; font-weight: 800; font-size: 17px">D</span>
+        <span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-weight: 800; font-size: 15px; letter-spacing: -.01em">Dost</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .14em; color: #A3ABB8">YAZILIM</span></span>
+      </a>
+      <nav class="nav hide-m" aria-label="Bölümler" style="display: flex; gap: 22px"><a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#projeler">Projeler</a><a href="#teklif">İletişim</a><a href="/kafe">İnternet Kafe ↗</a><a href="/teknik">Teknik Destek ↗</a><a href="/">‹ Alanlar</a></nav>
+      <a class="btn" href="#teklif" style="pointer-events: auto; min-height: 42px; padding: 0 18px; font-size: 14px">Proje başlat</a>
+    </div>
+
+    <nav aria-label="Bölümler" class="hide-m" style="position: absolute; z-index: 10; right: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; pointer-events: none">
+      {sections.map(([id, name], i) => (
+        <a class="dlink" href={`#${id}`} aria-label={name}><span class:list={['dot', { act: i === 0 }]} data-dot></span></a>
+      ))}
+    </nav>
+
+    <div class="hide-m" style="position: absolute; z-index: 10; left: 6vw; right: 6vw; bottom: 18px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .14em; color: #6B7486">
+      <span>[ ↓ ] KAYDIR</span>
+      <span><span style="color: var(--ac)" data-num>01</span> / 06 · <span data-secname>GİRİŞ</span></span>
+    </div>
+
+  </div>
+  <div class="cur hide-m" aria-hidden="true"><span class="cr"></span><span class="cd"></span></div>
+  </div>
+</StageLayout>
+
+<script>
+  import { initStage, initSections, syncHud } from '../scripts/stage';
+  import { initContactForms } from '../scripts/contact-form';
+
+  // Bilgisayar ekranı: kaydırdıkça proje init → platform → build → test → deploy → yayında
+  const files = ['init.sh', 'platform.ts', 'build.log', 'test.log', 'deploy.log', 'senin-projen.app'];
+  const msgs = ['● başlatıldı', '4 platform', '⟳ derleniyor', '✓ 3/3 test', '↑ yükleniyor', '✓ yayında'];
+  const rights = ['Shell', 'TypeScript', 'Build', 'Test', 'Deploy', 'LIVE'];
+
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const scroller = document.querySelector<HTMLElement>('[data-scroller]')!;
+  const device = document.querySelector<HTMLElement>('[data-device]')!;
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const secs = [...scroller.querySelectorAll<HTMLElement>('[data-sec]')];
+  const names = secs.map((s) => s.dataset.name ?? '');
+  const text = (sel: string, v: string) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = v;
+  };
+
+  initStage(stage, { hover: 'a,button,input,textarea,select,label', ease: 0.1 });
+  initSections(scroller, (act) => {
+    stage.style.setProperty('--ac', secs[act].dataset.ac ?? '#5B8CFF');
+    device.dataset.rep = String(act);
+    panels.forEach((p, i) => (p.hidden = i !== act));
+    text('[data-file]', files[act]);
+    text('[data-sbar-msg]', msgs[act]);
+    text('[data-sbar-right]', rights[act]);
+    const pct = Math.round((act / (secs.length - 1)) * 100);
+    document.querySelector<HTMLElement>('[data-pct-bar]')?.style.setProperty('--p', pct + '%');
+    text('[data-pct]', '%' + pct);
+    syncHud(act, names);
+  });
+
+  initContactForms();
+</script>

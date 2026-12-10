@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  tone?: 'orange' | 'code';
+}
+const { eyebrow, title, lead, tone = 'orange' } = Astro.props;
+---
+
+<div class="section-head reveal">
+  <div>
+    <span class:list={['eyebrow', { 'eyebrow--code': tone === 'code' }]}>// {eyebrow}</span>
+    <h2 class="h2" set:html={title} />
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  <slot />
+</div>

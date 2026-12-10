@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+
+const posts = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title="Blog" description="Oyun, donanım ve yazılım üzerine notlar.">
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <span class="eyebrow">// blog</span>
+        <h1 class="display" style="margin:16px 0 20px">Oyun, donanım<br />ve <span class="accent-code">yazılım</span> notları.</h1>
+      </div>
+
+      {posts.length === 0 ? (
+        <div class="card empty">
+          <span class="mono accent-code">$ ls blog/</span>
+          <p class="lead" style="margin-top:12px">İlk yazılar hazırlanıyor. Bu arada kafeye uğrayabilir ya da projelerimize göz atabilirsin.</p>
+          <div class="btn-row" style="margin-top:24px">
+            <a class="btn btn--primary" href="/kafe">Kafe</a>
+            <a class="btn btn--ghost" href="/projeler">Projeler</a>
+          </div>
+        </div>
+      ) : (
+        <div class="grid grid-3">
+          {posts.map((p) => (
+            <a href={`/blog/${p.id}`} class="card post reveal">
+              <Photo src={p.data.cover} alt={p.data.title} ratio="16 / 10" />
+              <div class="tags">
+                <span class="tag tag--orange">{p.data.category}</span>
+                {p.data.draft && <span class="tag">taslak</span>}
+              </div>
+              <h2 class="h3">{p.data.title}</h2>
+              <p class="muted">{p.data.description}</p>
+              <time class="mono muted" datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head { max-width: 760px; margin-bottom: 48px; }
+  .post { display: grid; gap: 14px; align-content: start; }
+  .post:hover h2 { color: var(--orange); }
+  .post time { font-size: 12.5px; }
+  .empty { max-width: 720px; }
+</style>

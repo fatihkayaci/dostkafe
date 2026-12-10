@@ -1,0 +1,242 @@
+---
+import StageLayout from '../layouts/StageLayout.astro';
+import { SITE, whatsappLink, yearsOpen } from '../data/site';
+import '../styles/stage/teknik.css';
+
+const years = yearsOpen();
+const year = new Date().getFullYear();
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+// Sağdaki bölüm noktaları: [id, ad]
+const sections = [['top', 'Giriş'], ['hizmetler', 'Hizmetler'], ['surec', 'Süreç'], ['neden', 'Neden biz'], ['iletisim', 'İletişim']];
+
+// "Neden Dost?" kutuları. Değeri boş olanlar sitede gösterilmez.
+const stats = [
+  { v: `${years} yıl`, l: 'Aynı adreste hizmet' },
+  { v: '', l: 'Ortalama teslim süresi' }, // ör. '2 gün'
+  { v: '', l: 'İşçilik garantisi' }, // ör. '6 ay'
+  { v: 'Güvenilir', l: 'Orijinal ve test edilmiş parçalar' },
+].filter((s) => s.v);
+---
+
+<StageLayout
+  title="Teknik Destek"
+  description={`Tarabya'da format, laptop tamiri, bilgisayar tamiri, bakım ve yükseltme. ${SITE.since}'ten beri aynı adreste.`}
+  fonts="studio"
+  bg="#050609"
+>
+  <div class="stage" data-stage style="position: relative; overflow: hidden; color: #E6EAF2; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+  <div class="screen">
+
+    <div class="scroller" data-scroller style="position: relative; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; background-color: #0B0D13; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 28px 28px">
+
+      <!-- 01 GİRİŞ -->
+      <section id="top" data-sec="0" data-name="Giriş" class="sec">
+        <div class="half par">
+          <p class="eyebrow rv" style="--d: 0">Dost Teknik Destek — Onarım aşaması 1/5</p>
+          <h1 class="h1 rv" style="--d: 1">Bilgisayarın<br><span class="grad">bize emanet.</span></h1>
+          <p class="lead rv" style="--d: 2; margin-top: 20px; max-width: 460px">Format, laptop tamiri ve genel bilgisayar tamiri. Profesyonel bakım, kesintisiz performans. {years} yıllık tecrübeyle cihazını ilk günkü haline getiriyoruz.</p>
+          <div class="rv" style="--d: 3; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px">
+            <a class="btn" href="#iletisim">Destek talebi oluştur →</a>
+            <a class="btn ghost" href="#hizmetler">Hizmetler</a>
+          </div>
+          <div class="rv" style="--d: 4; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px">
+            <span class="tag">Format</span><span class="tag">Laptop tamiri</span><span class="tag">Bilgisayar tamiri</span><span class="tag">Bakım</span>
+          </div>
+          <p class="rv hide-m" style="--d: 5; margin: 36px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #6B7486">↓ KAYDIRDIKÇA LAPTOP ONARILIYOR</p>
+        </div>
+      </section>
+
+      <!-- 02 HİZMETLER -->
+      <section id="hizmetler" data-sec="1" data-name="Hizmetler" class="sec">
+        <div class="half">
+          <p class="eyebrow rv" style="--d: 0">02 — Hizmetler · Teşhis</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Neyi onarıyoruz?</h2>
+          <div class="g2" style="margin-top: 32px">
+            <div class="rv z" style="--d: 2"><a class="card" href="#iletisim"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.56"/><path d="M21 3v6h-6"/></svg></span><h3>Format &amp; kurulum</h3><p>Yavaşlayan, virüs bulaşan ya da açılmayan sistemler için temiz kurulum.</p><ul><li>Windows kurulumu</li><li>Sürücüler</li><li>Yedekleme</li></ul></a></div>
+            <div class="rv z" style="--d: 3"><a class="card" href="#iletisim"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span><h3>Laptop tamiri</h3><p>Kırık ekrandan bozuk menteşeye kadar her laptop arızası.</p><ul><li>Ekran</li><li>Klavye</li><li>Batarya</li><li>Menteşe</li><li>Şarj soketi</li></ul></a></div>
+            <div class="rv z" style="--d: 4"><a class="card" href="#iletisim"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="15" r="3"/><path d="M9 6h6"/></svg></span><h3>Bilgisayar tamiri</h3><p>Açılmayan, kapanan, ısınan masaüstü bilgisayarlar için parça tespiti ve değişimi.</p><ul><li>Güç kaynağı</li><li>Anakart</li><li>Ekran kartı</li><li>Parça değişimi</li></ul></a></div>
+            <div class="rv z" style="--d: 5"><a class="card" href="#iletisim"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><h3>Bakım &amp; yükseltme</h3><p>Güvenilir parçalarla temizlik ve hız artışı.</p><ul><li>Toz temizliği</li><li>Termal macun</li><li>SSD / RAM yükseltme</li></ul></a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 SÜREÇ -->
+      <section id="surec" data-sec="2" data-name="Süreç" class="sec">
+        <div class="half">
+          <p class="eyebrow rv" style="--d: 0">03 — Süreç · Onarım</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Teşhisten teslime.</h2>
+          <div style="margin-top: 28px; border-top: 1px solid #1E2433">
+            <div class="stp rv" style="--d: 0"><span class="n">01</span><div><b>Teşhis</b><span>Cihazı inceliyor, arızayı net olarak buluyoruz.</span></div></div>
+            <div class="stp rv" style="--d: 1"><span class="n">02</span><div><b>Teklif</b><span>Parça ve işçilik ücretini onarıma başlamadan söylüyoruz.</span></div></div>
+            <div class="stp rv" style="--d: 2"><span class="n">03</span><div><b>Onarım</b><span>Güvenilir parçalarla değişim, temizlik ve kurulum.</span></div></div>
+            <div class="stp rv" style="--d: 3"><span class="n">04</span><div><b>Test</b><span>Cihazı yük altında çalıştırıp her şeyin yerinde olduğunu doğruluyoruz.</span></div></div>
+            <div class="stp rv" style="--d: 4"><span class="n">05</span><div><b>Teslim</b><span>Yapılan işlemleri anlatıp cihazı sana teslim ediyoruz.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 NEDEN BİZ -->
+      <section id="neden" data-sec="3" data-name="Neden biz" class="sec">
+        <div class="half">
+          <p class="eyebrow rv" style="--d: 0">04 — Neden Dost? · Test</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Kalite asla <span class="grad">tesadüf değildir.</span></h2>
+          <p class="lead rv" style="--d: 2; margin-top: 18px; max-width: 460px">{SITE.since}'ten beri aynı adresteyiz. İnternet kafedeki onlarca bilgisayarı her gün ayakta tutan ekip, senin cihazına da bakıyor.</p>
+          <div class="g2" style="margin-top: 28px">
+            {stats.map((s, i) => (
+              <div class="stat rv" style={`--d: ${2 + i}`}><b>{s.v}</b><span>{s.l}</span></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 İLETİŞİM -->
+      <section id="iletisim" data-sec="4" data-name="İletişim" class="sec">
+        <div class="half">
+          <p class="eyebrow rv" style="--d: 0; color: var(--ok)">05 — Teslim · Cihaz hazır</p>
+          <h2 class="h2 rv" style="--d: 1; margin-top: 14px">Destek talebi oluştur.</h2>
+          <p class="lead rv" style="--d: 2; margin-top: 16px; max-width: 440px">Cihazındaki sorunu kısaca yaz ya da WhatsApp'tan fotoğraf gönder; sana hızlıca dönelim.</p>
+          <div class="rv" style="--d: 3; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px">
+            <a class="btn" href={whatsappLink('Merhaba, teknik destek almak istiyorum.')} target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+            <a class="btn ghost" href={SITE.phoneHref}>{SITE.phone}</a>
+          </div>
+          <form class="cform card rv" data-key={formKey} data-wa={SITE.whatsapp} data-subject="Yeni teknik destek talebi" novalidate style="--d: 4; margin-top: 24px; padding: 24px; gap: 14px">
+            <div class="g2f" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+              <div class="fld"><label for="t-ad">Ad soyad</label><input id="t-ad" name="Ad Soyad" type="text" autocomplete="name" required></div>
+              <div class="fld"><label for="t-tel">Telefon</label><input id="t-tel" name="Telefon" type="tel" autocomplete="tel" required></div>
+            </div>
+            <div class="fld"><label for="t-cihaz">Cihaz türü</label><select id="t-cihaz" name="Cihaz türü"><option>Laptop</option><option>Masaüstü bilgisayar</option><option>Diğer</option></select></div>
+            <div class="fld"><label for="t-msg">Sorun</label><textarea id="t-msg" name="Sorun" rows="3" style="resize: vertical" placeholder="Örn. Açılmıyor, ekran kırık, çok yavaşladı…" required></textarea></div>
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+              <button class="btn" type="submit">Talep gönder →</button>
+              <p class="cform-status" role="status" aria-live="polite" style="margin: 0; font-size: 13.5px; color: #A3ABB8"></p>
+            </div>
+          </form>
+          <p class="rv" style="--d: 5; margin: 20px 0 0; font-size: 13px; color: #6B7486">{SITE.hours.label} · © {SITE.since}–{year} Dost · <a href="/kafe">İnternet Kafe</a> · <a href="/yazilim">Yazılım</a> · <a href="/">Tüm alanlar</a></p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SABİT 3D LAPTOP -->
+    <div class="lapfix" aria-hidden="true">
+      <div class="scene">
+        <div class="lt" data-rep="0" data-device>
+          <div class="shadow"></div>
+          <div class="box base"><i class="b"></i><i class="l"></i><i class="r"></i><i class="u"></i><i class="f"></i><i class="t">
+            <span class="keys"><i style="--k: 0"></i><i style="--k: 1"></i><i class="miss" style="--k: 2"></i><i style="--k: 3"></i><i style="--k: 4"></i><i style="--k: 5"></i><i style="--k: 6"></i><i class="miss" style="--k: 7"></i><i style="--k: 8"></i><i style="--k: 9"></i><i style="--k: 10"></i><i style="--k: 11"></i><i style="--k: 12"></i><i style="--k: 13"></i><i style="--k: 0"></i><i style="--k: 1"></i><i style="--k: 2"></i><i style="--k: 3"></i><i class="miss" style="--k: 4"></i><i style="--k: 5"></i><i style="--k: 6"></i><i style="--k: 7"></i><i style="--k: 8"></i><i style="--k: 9"></i><i class="miss" style="--k: 10"></i><i style="--k: 11"></i><i style="--k: 12"></i><i style="--k: 13"></i><i style="--k: 0"></i><i class="miss" style="--k: 1"></i><i style="--k: 2"></i><i style="--k: 3"></i><i style="--k: 4"></i><i style="--k: 5"></i><i style="--k: 6"></i><i style="--k: 7"></i><i style="--k: 8"></i><i class="miss" style="--k: 9"></i><i style="--k: 10"></i><i style="--k: 11"></i><i style="--k: 12"></i><i style="--k: 13"></i><i style="--k: 0"></i><i style="--k: 1"></i><i style="--k: 2"></i><i class="space" style="--k: 6"></i><i style="--k: 11"></i><i class="miss" style="--k: 12"></i><i style="--k: 13"></i></span>
+            <span class="pad"></span>
+            <span class="dent"></span>
+            <span class="smoke" style="left: 300px; top: 60px; --t: 0s"></span><span class="smoke" style="left: 310px; top: 70px; --t: .9s"></span><span class="smoke" style="left: 292px; top: 66px; --t: 1.7s"></span>
+            <span class="spark" style="left: 70px; top: 40px; --t: 0s; --dx: 18px; --dy: -34px"></span><span class="spark" style="left: 74px; top: 42px; --t: .4s; --dx: -14px; --dy: -28px"></span><span class="spark" style="left: 68px; top: 44px; --t: .8s; --dx: 8px; --dy: -40px"></span>
+          </i></div>
+          <div class="hinge">
+            <div class="box lid"><i class="b"></i><i class="l"></i><i class="r"></i><i class="t"></i><i class="u"></i><i class="f">
+              <span class="pwr"></span>
+              <div class="scr">
+                <div data-panel="0">
+                  <div class="flick" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #6B7486">
+                    <span style="display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--ac2); color: var(--ac2); font-size: 30px; font-weight: 800">!</span>
+                    <span style="font-size: 12px; letter-spacing: .2em">SİNYAL YOK</span>
+                  </div>
+                  <span class="glitch"></span>
+                </div>
+                <div data-panel="1" hidden>
+                  <div style="position: absolute; inset: 0; padding: 18px; font-size: 11.5px; line-height: 1.9; color: #C9D1DE">
+                    <p class="ln" style="--i: 0; color: var(--ac)">&gt; dost teşhis --cihaz laptop</p>
+                    <p class="ln" style="--i: 1"><span style="color: var(--ac2)">✗</span> ekran: kırık panel</p>
+                    <p class="ln" style="--i: 2"><span style="color: var(--ac2)">✗</span> klavye: 8 tuş eksik</p>
+                    <p class="ln" style="--i: 3"><span style="color: var(--ac2)">✗</span> menteşe: gevşek</p>
+                    <p class="ln" style="--i: 4"><span style="color: var(--ac2)">✗</span> disk: hatalı sektör</p>
+                    <p class="ln" style="--i: 5; color: var(--ac)">4 arıza bulundu → teklif hazır</p>
+                  </div>
+                </div>
+                <div data-panel="2" hidden>
+                  <div style="position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 12px; font-size: 11.5px; color: #C9D1DE">
+                    <p class="ln" style="--i: 0; color: var(--ac)">&gt; onarım başlatıldı</p>
+                    <p class="ln" style="--i: 1"><span style="color: var(--ok)">✓</span> ekran paneli değiştirildi</p>
+                    <p class="ln" style="--i: 2"><span style="color: var(--ok)">✓</span> tuşlar takıldı</p>
+                    <p class="ln" style="--i: 3">⟳ format atılıyor…</p>
+                    <div class="prog ln" style="--i: 3"><i></i></div>
+                  </div>
+                </div>
+                <div data-panel="3" hidden>
+                  <div style="position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; font-size: 11.5px; line-height: 1.8; color: #C9D1DE">
+                    <p class="ln" style="--i: 0; color: var(--ac)">&gt; test ediliyor</p>
+                    <p class="ln" style="--i: 1"><span style="color: var(--ok)">✓</span> sürücüler kuruldu</p>
+                    <p class="ln" style="--i: 2"><span style="color: var(--ok)">✓</span> sıcaklık: 41°C</p>
+                    <p class="ln" style="--i: 3"><span style="color: var(--ok)">✓</span> disk: 0 hata</p>
+                    <p class="ln" style="--i: 4"><span style="color: var(--ok)">✓</span> batarya: %100</p>
+                    <p class="ln" style="--i: 5; color: var(--ok)">tüm testler geçti</p>
+                  </div>
+                </div>
+                <div data-panel="4" hidden>
+                  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--ok) 30%, transparent), transparent 60%), linear-gradient(160deg, #0E1A2B, #06080D)">
+                    <span class="ring"></span>
+                    <span class="okb"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+                    <p style="position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; text-align: center; font-size: 12px; letter-spacing: .2em; color: var(--ok)">CİHAZ HAZIR</p>
+                    <p style="position: absolute; left: 14px; top: 10px; margin: 0; font-size: 10px; color: #6B7486">dost-teknik · 11:00</p>
+                  </div>
+                </div>
+              </div>
+            </i></div>
+          </div>
+        </div>
+      </div>
+      <p class="pct"><span>ONARIM</span><span class="bar"><i style="--p: 0%" data-pct-bar></i></span><span style="color: var(--ac)" data-pct>%0</span></p>
+    </div>
+
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- ÜST BAR -->
+    <div style="position: absolute; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 6vw; pointer-events: none; background: linear-gradient(#0B0D13, rgba(11,13,19,0))">
+      <a href="#top" style="pointer-events: auto; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F4F6FA">
+        <span style="display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ac); color: #1A0C00; font-weight: 800; font-size: 17px">D</span>
+        <span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-weight: 800; font-size: 15px">Dost</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .14em; color: #A3ABB8">TEKNİK DESTEK</span></span>
+      </a>
+      <nav class="nav hide-m" aria-label="Bölümler" style="display: flex; gap: 22px"><a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#neden">Neden biz</a><a href="#iletisim">İletişim</a><a href="/kafe">İnternet Kafe ↗</a><a href="/yazilim">Yazılım ↗</a><a href="/">‹ Alanlar</a></nav>
+      <a class="btn" href="#iletisim" style="pointer-events: auto; min-height: 42px; padding: 0 18px; font-size: 14px">Destek talebi</a>
+    </div>
+
+    <nav aria-label="Bölümler" class="hide-m" style="position: absolute; z-index: 10; right: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; pointer-events: none">
+      {sections.map(([id, name], i) => (
+        <a class="dlink" href={`#${id}`} aria-label={name}><span class:list={['dot', { act: i === 0 }]} data-dot></span></a>
+      ))}
+    </nav>
+
+    <div class="hide-m" style="position: absolute; z-index: 10; left: 6vw; right: 6vw; bottom: 18px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .14em; color: #6B7486">
+      <span>[ ↓ ] KAYDIR</span>
+      <span><span style="color: var(--ac)" data-num>01</span> / 05 · <span data-secname>GİRİŞ</span></span>
+    </div>
+
+  </div>
+  <div class="cur hide-m" aria-hidden="true"><span class="cr"></span><span class="cd"></span></div>
+  </div>
+</StageLayout>
+
+<script>
+  import { initStage, initSections, syncHud } from '../scripts/stage';
+  import { initContactForms } from '../scripts/contact-form';
+
+  // Laptop: kaydırdıkça arızalı → teşhis → onarım → test → hazır
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const scroller = document.querySelector<HTMLElement>('[data-scroller]')!;
+  const device = document.querySelector<HTMLElement>('[data-device]')!;
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const secs = [...scroller.querySelectorAll<HTMLElement>('[data-sec]')];
+  const names = secs.map((s) => s.dataset.name ?? '');
+
+  initStage(stage, { hover: 'a,button,input,textarea,select,label', ease: 0.1 });
+  initSections(scroller, (act) => {
+    device.dataset.rep = String(act);
+    panels.forEach((p, i) => (p.hidden = i !== act));
+    const pct = Math.round((act / (secs.length - 1)) * 100);
+    document.querySelector<HTMLElement>('[data-pct-bar]')?.style.setProperty('--p', pct + '%');
+    const label = document.querySelector('[data-pct]');
+    if (label) label.textContent = '%' + pct;
+    syncHud(act, names);
+  });
+
+  initContactForms();
+</script>

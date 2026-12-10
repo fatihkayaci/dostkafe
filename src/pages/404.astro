@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sayfa bulunamadı">
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <span class="mono accent-code">Error 404: route not found</span>
+      <h1 class="display" style="margin:18px 0 20px">Bu sayfa <span class="accent">lag</span>'a girdi.</h1>
+      <p class="lead">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn btn--primary" href="/">Ana sayfa</a>
+        <a class="btn btn--ghost" href="/iletisim">İletişim</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

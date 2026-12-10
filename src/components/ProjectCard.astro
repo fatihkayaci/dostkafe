@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+
+interface Props { project: CollectionEntry<'projeler'> }
+const { project } = Astro.props;
+const p = project.data;
+---
+
+<a href={`/projeler/${project.id}`} class="pcard reveal" data-cat={p.category}>
+  <div class="window">
+    <div class="window-bar"><i></i><i></i><i></i><span>{project.id}</span></div>
+    <Photo src={p.cover} alt={p.coverAlt} ratio="16 / 10" class="pcard-media" />
+  </div>
+  <div class="pcard-body">
+    <div class="tags">
+      <span class:list={['tag', p.category === 'Tasarım' ? 'tag--orange' : 'tag--code']}>{p.category}</span>
+      {p.status !== 'live' && <span class="tag">yapım aşamasında</span>}
+      {p.status === 'live' && <span class="tag tag--code">● canlı</span>}
+    </div>
+    <h3 class="h3">{p.title}</h3>
+    <p class="muted">{p.summary}</p>
+    <span class="mono stack-line">{p.stack}</span>
+  </div>
+</a>
+
+<style>
+  .pcard { display: block; color: inherit; }
+  .pcard .window { transition: border-color .25s, transform .25s; }
+  .pcard:hover .window { border-color: rgba(61, 220, 151, .5); transform: translateY(-3px); }
+  .pcard :global(.pcard-media) { border-radius: 0; border: 0; }
+  .pcard-body { padding: 20px 4px 0; display: grid; gap: 10px; }
+  .pcard-body h3 { margin-top: 4px; }
+  .pcard:hover h3 { color: var(--orange); }
+  .stack-line { font-size: 12.5px; color: var(--text-4); }
+</style>

@@ -1,0 +1,20 @@
+---
+import { TECH } from '../data/site';
+const items = [...TECH, ...TECH];
+---
+
+<div class="marquee" aria-label="Kullandığımız teknolojiler">
+  <div class="marquee-track">
+    {items.map((t, i) => (
+      <span class="tech" aria-hidden={i >= TECH.length ? 'true' : undefined}>
+        <img src={t.icon} alt="" width="28" height="28" loading="lazy" />
+        {t.name}
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .tech { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; color: var(--text-2); white-space: nowrap; }
+  .tech img { width: 28px; height: 28px; object-fit: contain; }
+</style>

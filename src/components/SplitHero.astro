@@ -1,0 +1,133 @@
+---
+import { SITE, whatsappLink, yearsOpen } from '../data/site';
+
+const lines = [
+  { p: '~/dost', c: 'whoami' },
+  { o: `dost — ${SITE.since}'ten beri oyun, şimdi kod.` },
+  { p: '~/dost', c: 'ls projeler/' },
+  { o: 'restaurant-bill  eduvision  eticaret-platformu' },
+  { p: '~/dost', c: 'dost build --project senin-fikrin' },
+  { o: '✓ keşif  ✓ tasarım  ✓ geliştirme  → yayın' },
+];
+---
+
+<section class="split" aria-label="Dost Kafe & Yazılım">
+  <div class="half half--cafe">
+    <video class="bg" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-cafe.png" aria-hidden="true">
+      <source src="/assets/videos/dostCafe.mp4" type="video/mp4" />
+    </video>
+    <div class="shade"></div>
+    <div class="content">
+      <span class="eyebrow">01 — oyun merkezi</span>
+      <h1 class="title">Oyunun<br />merkezi.</h1>
+      <p class="sub">RTX sistemler, çift hat fiber, 130+ oyun ve gerçekten iyi tost. {yearsOpen()} yıldır Tarabya'da.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={whatsappLink('Merhaba, masa ayırtmak istiyorum.')} target="_blank" rel="noopener">Masanı ayırt</a>
+        <a class="btn btn--ghost" href="/kafe">Kafeyi keşfet</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="half half--code">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="content">
+      <span class="eyebrow eyebrow--code">02 — yazılım stüdyosu</span>
+      <h2 class="title">Fikri koda,<br />kodu işe.</h2>
+      <div class="window term" aria-hidden="true">
+        <div class="window-bar"><i></i><i></i><i></i><span>zsh — dost</span></div>
+        <pre class="term-body" data-lines={JSON.stringify(lines)}>{
+          lines.map((l) => (l.c ? `${l.p} $ ${l.c}\n` : `${l.o}\n`)).join('')
+        }</pre>
+      </div>
+      <p class="sub">Web, masaüstü ve oyun tarafında, .NET ve React ile uçtan uca geliştirme.</p>
+      <div class="btn-row">
+        <a class="btn btn--code" href="/yazilim#teklif">Proje başlat</a>
+        <a class="btn btn--ghost" href="/projeler">Projeler</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .split { display: flex; min-height: calc(100svh - 80px); border-bottom: 1px solid var(--line); }
+  .half {
+    position: relative; flex: 1 1 50%; overflow: hidden; display: flex; align-items: flex-end;
+    transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  @media (hover: hover) and (min-width: 961px) {
+    .split:hover .half { flex-grow: .8; }
+    .split .half:hover { flex-grow: 1.25; }
+  }
+  .content { position: relative; z-index: 2; padding: clamp(28px, 5vw, 72px); width: 100%; max-width: 640px; }
+  .title { font-size: clamp(40px, 5.6vw, 84px); font-weight: 700; letter-spacing: -.035em; line-height: 1; margin: 18px 0 20px; }
+  .sub { color: var(--text-2); font-size: clamp(15px, 1.2vw, 17px); max-width: 44ch; margin-bottom: 28px; }
+
+  /* kafe yarısı */
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(11, 11, 12, .25) 0%, rgba(11, 11, 12, .55) 45%, rgba(11, 11, 12, .96) 100%),
+      radial-gradient(80% 60% at 20% 100%, rgba(245, 130, 32, .28), transparent 70%);
+  }
+
+  /* yazılım yarısı */
+  .half--code { background: #0D0F0E; border-left: 1px solid var(--line); }
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(61, 220, 151, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61, 220, 151, .07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(90% 80% at 70% 30%, #000 30%, transparent 80%);
+  }
+  .term { margin-bottom: 24px; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+  .term-body {
+    margin: 0; padding: 16px 18px; min-height: 168px; font-family: var(--mono); font-size: clamp(11.5px, .95vw, 13px);
+    line-height: 1.75; color: var(--text-2); white-space: pre-wrap;
+  }
+  .term-body :global(.p) { color: var(--code); }
+  .term-body :global(.o) { color: var(--text-3); }
+  .term-body :global(.cur) { display: inline-block; width: 8px; height: 1.05em; vertical-align: -2px; background: var(--code); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @media (max-width: 960px) {
+    .split { flex-direction: column; min-height: 0; }
+    .half { min-height: 78svh; }
+    .half--code { border-left: 0; border-top: 1px solid var(--line); min-height: 0; }
+    .half--code .content { padding-top: 64px; padding-bottom: 64px; }
+  }
+</style>
+
+<script>
+  type Line = { p?: string; c?: string; o?: string };
+  const pre = document.querySelector<HTMLElement>('.term-body');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (pre && !reduce) {
+    const lines: Line[] = JSON.parse(pre.dataset.lines ?? '[]');
+    const esc = (s: string) => s.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]!);
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const run = async () => {
+      let html = '';
+      for (const l of lines) {
+        if (l.c) {
+          const prompt = `<span class="p">${esc(l.p!)} $</span> `;
+          for (let i = 0; i <= l.c.length; i++) {
+            pre.innerHTML = html + prompt + esc(l.c.slice(0, i)) + '<span class="cur"></span>';
+            await wait(38 + Math.random() * 50);
+          }
+          html += prompt + esc(l.c) + '\n';
+          await wait(260);
+        } else {
+          html += `<span class="o">${esc(l.o!)}</span>\n`;
+          pre.innerHTML = html + '<span class="cur"></span>';
+          await wait(520);
+        }
+      }
+      await wait(4200);
+      run();
+    };
+    run();
+  }
+</script>
