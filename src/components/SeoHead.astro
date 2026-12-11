@@ -6,9 +6,11 @@ interface Props {
   description?: string;
   image?: string;
   themeColor?: string;
+  /** Taslak sayfalar için: arama motorları dizine eklemesin */
+  noindex?: boolean;
 }
 
-const { title, description = SITE.description, image = '/assets/hero-cafe.png', themeColor = '#0B0B0C' } = Astro.props;
+const { title, description = SITE.description, image = '/assets/hero-cafe.png', themeColor = '#0B0B0C', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — İnternet Kafe & Yazılım Geliştirme`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -44,6 +46,7 @@ const jsonLd = {
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <meta name="theme-color" content={themeColor} />
 
