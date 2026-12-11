@@ -1,299 +1,681 @@
 ---
-import StageLayout from '../layouts/StageLayout.astro';
-import { SITE } from '../data/site';
-import '../styles/stage/giris.css';
+// Ana sayfa — "Oyun" tasarımı.
+// Sabitlenen sahneler ve kaydırmayla ilerleyen hareketler.
+// Her sahne yüksek bir <section>; içindeki .stage ekrana yapışır ve JS sahnenin
+// ilerlemesini 0–1 arası --p değişkenine yazar. Bütün hareket CSS'te --p'den türetilir.
+// Metinlerin tamamı HTML'de durur.
+import SeoHead from '../components/SeoHead.astro';
+import { SITE, whatsappLink, yearsOpen } from '../data/site';
+import { PROOF, GAMES, BUILD, HOME_DESCRIPTION } from '../data/home';
 
 const year = new Date().getFullYear();
+const years = yearsOpen();
+
+
+const letters = [
+  { c: 'D', dx: -34, dy: -16, r: -14 },
+  { c: 'O', dx: -10, dy: -34, r: 8 },
+  { c: 'S', dx: 12, dy: 30, r: -8 },
+  { c: 'T', dx: 36, dy: -12, r: 16 },
+];
+
+const faces = [
+  { k: 'front', v: '240 Hz', l: 'VIP masa monitörü' },
+  { k: 'right', v: 'RTX 4070', l: 'VIP masa ekran kartı' },
+  { k: 'back', v: '130+', l: 'kurulu oyun' },
+  { k: 'left', v: '02.00', l: 'her gece kapanış' },
+];
+const services = BUILD.map((b: any) => b.t ?? b.title ?? b.name ?? b).filter((x: unknown) => typeof x === 'string');
+const flyA = GAMES.slice(0, 6);
+const flyB = GAMES.slice(6, 12);
+const flyC = GAMES.slice(12);
+
+const levels = [
+  { id: 'giris', n: '01', t: 'Giriş' },
+  { id: 'mod', n: '02', t: 'Mod seç' },
+  { id: 'kafe', n: '03', t: 'İnternet kafe' },
+  { id: 'yazilim', n: '04', t: 'Yazılım' },
+  { id: 'iletisim', n: '05', t: 'İletişim' },
+];
 ---
 
-<StageLayout description={`${SITE.since}'ten beri Tarabya'da internet kafe, yazılım stüdyosu ve teknik destek. Bir alan seç.`}>
-  <div class="stage" data-stage style="position: relative; overflow: hidden; color: #E3E7EC; font-family: 'IBM Plex Sans', system-ui, sans-serif">
-  <div class="screen">
+<!doctype html>
+<html lang="tr">
+  <head>
+    <SeoHead title="Tarabya İnternet Kafe ve Yazılım" description={HOME_DESCRIPTION} themeColor="#05060A" image="/assets/hero-setup.jpg" />
+    <link rel="preload" as="image" href="/assets/hero-setup.jpg" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" />
+    <!-- Giriş animasyonu oturumda bir kez oynar; sonraki sayfa açılışlarında atlanır. JS yoksa sayfa düz açılır. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, seen = false;
+        try { seen = !!sessionStorage.getItem('dost-intro'); sessionStorage.setItem('dost-intro', '1'); } catch (e) {}
+        var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.classList.add('js');
+        d.classList.add(seen || calm ? 'play' : 'booting');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#icerik">İçeriğe geç</a>
 
-    <!-- üst bar -->
-    <header style="position: absolute; left: 0; right: 0; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 32px">
-      <div style="display: flex; align-items: center; gap: 12px">
-        <span style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; background: var(--ac); color: #0A0B0F; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 20px">D</span>
-        <span style="display: flex; flex-direction: column; line-height: 1.1">
-          <span style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .18em; color: #F3F5F7">DOST</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .16em; color: #9AA3AF">{SITE.since}'TEN BERİ</span>
-        </span>
-      </div>
-      <p class="lbl hide-m" style="color: #9AA3AF"><span class="blink" style="color: var(--ac)">■</span> Bir alan seç</p>
-      <a href={SITE.phoneHref} class="hint" style="text-decoration: none; color: #9AA3AF">{SITE.phone}</a>
+    <!-- GİRİŞ: ışık noktaları toplanıp logoyu oluşturur, sonra içinden geçilir -->
+    <div class="intro" data-intro aria-hidden="true"><canvas></canvas></div>
+
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="crt" aria-hidden="true"></div>
+    <div class="ring" aria-hidden="true"></div>
+
+    <!-- ÜST GÖSTERGE ÇUBUĞU -->
+    <header class="hud">
+      <a class="logo" href="/" aria-label="Dost Kafe & Yazılım ana sayfa">
+        <img src="/assets/dost-logo-yatay-koyu.svg" alt="Dost İnternet Kafe ve Yazılım" width="800" height="257" />
+      </a>
+      <ul class="meters" aria-hidden="true">
+        <li><i data-lamp></i><span data-open>Kafe</span></li>
+        <li><b data-clock>--:--:--</b><span>İstanbul</span></li>
+        <li><b data-fps>60</b><span>FPS</span></li>
+      </ul>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="/kafe">İnternet kafe</a>
+        <a href="/yazilim">Yazılım</a>
+        <a href="/iletisim">İletişim</a>
+      </nav>
+      <a class="call" href={SITE.phoneHref}>{SITE.phone}</a>
     </header>
 
-    <h1 class="sr-only">Dost — İnternet Kafe, Yazılım ve Teknik Destek</h1>
+    <!-- SEVİYE GÖSTERGESİ -->
+    <nav class="levels" aria-label="Sayfa bölümleri">
+      {levels.map((l) => <a href={`#${l.id}`} data-level={l.id}><span>{l.t}</span><b>{l.n}</b></a>)}
+    </nav>
 
-    <!-- 3 alan -->
-    <div class="row">
-
-      <a class="pan p1" href="/kafe" style="--i: 0" aria-label="İnternet Kafe sitesine gir">
-        <div class="pbg" aria-hidden="true"></div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 300 300">
-            <defs><clipPath id="kafe-scr"><rect x="40" y="40" width="220" height="134" rx="4"></rect></clipPath></defs>
-            <g class="a-float">
-              <!-- monitör -->
-              <rect class="s" x="30" y="30" width="240" height="154" rx="10"></rect>
-              <rect class="f2" x="40" y="40" width="220" height="134" rx="4"></rect>
-              <g clip-path="url(#kafe-scr)">
-                <g class="a-far">
-                  <path class="s2" d="M40 132L70 104L96 126L124 96L160 130L190 108L220 128L250 100L280 132L310 104L336 126L364 96L400 130L430 108L460 128L490 100L520 132"></path>
-                  <rect class="f" x="84" y="62" width="2" height="2" fill-opacity=".6"></rect><rect class="f" x="150" y="54" width="2" height="2" fill-opacity=".7"></rect><rect class="f" x="212" y="70" width="2" height="2" fill-opacity=".6"></rect>
-                  <rect class="f" x="324" y="62" width="2" height="2" fill-opacity=".6"></rect><rect class="f" x="390" y="54" width="2" height="2" fill-opacity=".7"></rect><rect class="f" x="452" y="70" width="2" height="2" fill-opacity=".6"></rect>
-                </g>
-                <path class="s" d="M40 156H260"></path>
-                <path class="s2 a-ground" d="M40 164H260" stroke-dasharray="6 10" stroke-width="2"></path>
-                <g class="a-obs">
-                  <rect class="f" x="80" y="144" width="8" height="12" fill-opacity=".75"></rect>
-                  <rect class="f" x="200" y="140" width="8" height="16" fill-opacity=".75"></rect>
-                  <rect class="f" x="320" y="144" width="8" height="12" fill-opacity=".75"></rect>
-                  <rect class="f" x="440" y="140" width="8" height="16" fill-opacity=".75"></rect>
-                </g>
-                <g class="a-jump">
-                  <rect class="f" x="78" y="141" width="14" height="15" rx="2"></rect>
-                  <rect x="86" y="145" width="3" height="3" fill="#0A0B0F"></rect>
-                </g>
-                <text x="48" y="56" style="fill: var(--pc); font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px">SKOR 02340</text>
-                <text x="222" y="56" style="fill: var(--pc); font-family: 'JetBrains Mono', monospace; font-size: 9px" class="a-blink">● REC</text>
-              </g>
-              <!-- ayak -->
-              <path class="s" d="M138 184L132 206H168L162 184"></path>
-              <path class="s" d="M112 210H188"></path>
-              <!-- klavye -->
-              <rect class="s" x="36" y="222" width="176" height="40" rx="5"></rect>
-              <rect class="f a-key" x="44" y="230" width="14" height="9" rx="1.5" style="--t: 0s"></rect>
-              <rect class="f a-key" x="62" y="230" width="14" height="9" rx="1.5" style="--t: .12s"></rect>
-              <rect class="f a-key" x="80" y="230" width="14" height="9" rx="1.5" style="--t: .24s"></rect>
-              <rect class="f a-key" x="98" y="230" width="14" height="9" rx="1.5" style="--t: .36s"></rect>
-              <rect class="f a-key" x="116" y="230" width="14" height="9" rx="1.5" style="--t: .48s"></rect>
-              <rect class="f a-key" x="134" y="230" width="14" height="9" rx="1.5" style="--t: .6s"></rect>
-              <rect class="f a-key" x="152" y="230" width="14" height="9" rx="1.5" style="--t: .72s"></rect>
-              <rect class="f a-key" x="170" y="230" width="14" height="9" rx="1.5" style="--t: .84s"></rect>
-              <rect class="f a-key" x="188" y="230" width="16" height="9" rx="1.5" style="--t: .96s"></rect>
-              <rect class="f a-key" x="44" y="244" width="20" height="9" rx="1.5" style="--t: .06s"></rect>
-              <rect class="f a-key" x="68" y="244" width="14" height="9" rx="1.5" style="--t: .18s"></rect>
-              <rect class="f a-key" x="86" y="244" width="76" height="9" rx="1.5" style="--t: .42s"></rect>
-              <rect class="f a-key" x="166" y="244" width="14" height="9" rx="1.5" style="--t: .78s"></rect>
-              <rect class="f a-key" x="184" y="244" width="20" height="9" rx="1.5" style="--t: .9s"></rect>
-              <!-- mouse -->
-              <rect class="s" x="226" y="220" width="26" height="42" rx="13"></rect>
-              <path class="s2" d="M239 220V236"></path>
-              <rect class="f a-key" x="237" y="226" width="4" height="7" rx="2" style="--t: .3s"></rect>
-              <!-- içecek -->
-              <path class="s" d="M262 236H284L281 262H265Z"></path>
-              <path class="s2 a-steam" d="M268 228C266 224 270 222 268 218" style="--t: 0s"></path>
-              <path class="s2 a-steam" d="M277 228C275 224 279 222 277 218" style="--t: 1.1s"></path>
-            </g>
-          </svg>
-        </div>
-        <div class="ptop"><span class="pnum">01</span><span class="ptag">● Açık · {SITE.hours.open.replace(':', '.')}–{SITE.hours.close.replace(':', '.')}</span></div>
-        <div class="prev" aria-hidden="true">
-          <div class="win">
-            <div class="wbar"><i></i><i></i><i></i><span>dost / internet-kafe</span></div>
-            <div class="wbody">
-              <div style="flex: 1; min-width: 0">
-                <p class="si lbl" style="--d: 0; font-size: 9px; color: var(--pc)">● Sunucu aktif — {year - SITE.since} yıl</p>
-                <p class="si" style="--d: 1; margin: 8px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 72px; line-height: .85; color: #F3F5F7">DOST</p>
-                <p class="si" style="--d: 2; margin: 6px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .26em; color: var(--pc)">OYUN MERKEZİ</p>
-              </div>
-              <div style="flex: 0 0 170px; display: flex; flex-direction: column">
-                <div class="si mrow on" style="--d: 2"><span>› Oyuna başla</span><span>REZ</span></div>
-                <div class="si mrow" style="--d: 3"><span>Oyunlar</span><span>03</span></div>
-                <div class="si mrow" style="--d: 4"><span>Ekipman</span><span>04</span></div>
-                <div class="si mrow" style="--d: 5"><span>Hizmetler</span><span>05</span></div>
-                <div class="si mrow" style="--d: 6"><span>İletişim</span><span>07</span></div>
-              </div>
-            </div>
+    <main id="icerik">
+      <!-- SAHNE 1: kamera ekranın içine girer -->
+      <section class="scene s-hero" id="giris" data-scene style="--h: 330">
+        <div class="stage">
+          <div class="photo" aria-hidden="true"><img src="/assets/hero-setup.jpg" alt="" width="2560" height="1707" fetchpriority="high" /></div>
+          <div class="shade" aria-hidden="true"></div>
+          <div class="big" aria-hidden="true">
+            {letters.map((l, i) => <span style={`--dx:${l.dx};--dy:${l.dy};--r:${l.r};--i:${i}`}>{l.c}</span>)}
+          </div>
+          <div class="lead">
+            <p class="kicker">Tarabya, {SITE.since}’ten beri</p>
+            <h1>İnternet kafe ve yazılım, tek çatı altında.</h1>
+          </div>
+          <p class="scroll" aria-hidden="true"><i></i>Kaydır</p>
+          <div class="glow" aria-hidden="true"></div>
+          <div class="black" aria-hidden="true"></div>
+          <div class="load" aria-hidden="true">
+            <p><span>Yükleniyor</span><b data-load>0%</b></p>
+            <i></i>
           </div>
         </div>
-        <div class="pbot">
-          <p class="lbl" style="color: var(--pc)">Oyun · Turnuva · VIP masa</p>
-          <h2 class="ptitle">İnternet<br>Kafe</h2>
-          <p class="pdesc">Normal ve VIP masalar, oyun hesapları, yiyecek molası ve yüksek hızlı internet.</p>
-          <span class="pgo">Siteye gir ›</span>
-        </div>
-      </a>
+      </section>
 
-      <a class="pan p2" href="/yazilim" style="--i: 1" aria-label="Yazılım sitesine gir">
-        <div class="pbg" aria-hidden="true"></div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 300 300">
-            <g class="a-float">
-              <!-- kod editörü monitör -->
-              <rect class="s" x="14" y="30" width="196" height="136" rx="10"></rect>
-              <rect class="f2" x="22" y="38" width="180" height="120" rx="4"></rect>
-              <path class="s2" d="M22 54H202M50 54V158"></path>
-              <rect class="f" x="28" y="43" width="30" height="6" rx="2"></rect>
-              <rect class="f" x="62" y="43" width="26" height="6" rx="2" fill-opacity=".6"></rect>
-              <rect class="f" x="30" y="63" width="10" height="4" fill-opacity=".6"></rect><rect class="f" x="30" y="76" width="10" height="4" fill-opacity=".6"></rect><rect class="f" x="30" y="89" width="10" height="4" fill-opacity=".6"></rect><rect class="f" x="30" y="102" width="10" height="4" fill-opacity=".6"></rect><rect class="f" x="30" y="115" width="10" height="4" fill-opacity=".6"></rect><rect class="f" x="30" y="128" width="10" height="4" fill-opacity=".6"></rect><rect class="f" x="30" y="141" width="10" height="4" fill-opacity=".6"></rect>
-              <rect class="f a-type" x="58" y="62" width="34" height="6" rx="2" style="--t: 0s"></rect>
-              <rect class="a-type" x="96" y="62" width="52" height="6" rx="2" style="--t: .2s; fill: #F3F5F7; fill-opacity: .55"></rect>
-              <rect class="f a-type" x="70" y="75" width="60" height="6" rx="2" fill-opacity=".85" style="--t: .45s"></rect>
-              <rect class="a-type" x="82" y="88" width="40" height="6" rx="2" style="--t: .7s; fill: #F3F5F7; fill-opacity: .45"></rect>
-              <rect class="f a-type" x="126" y="88" width="50" height="6" rx="2" style="--t: .9s"></rect>
-              <rect class="f a-type" x="82" y="101" width="90" height="6" rx="2" fill-opacity=".7" style="--t: 1.15s"></rect>
-              <rect class="a-type" x="82" y="114" width="64" height="6" rx="2" style="--t: 1.4s; fill: #F3F5F7; fill-opacity: .55"></rect>
-              <rect class="f a-type" x="70" y="127" width="28" height="6" rx="2" fill-opacity=".85" style="--t: 1.65s"></rect>
-              <rect class="f a-type" x="58" y="140" width="20" height="6" rx="2" style="--t: 1.9s"></rect>
-              <rect class="f a-blink" x="82" y="138" width="2.5" height="10"></rect>
-              <path class="s" d="M100 166L96 182H128L124 166"></path>
-              <path class="s" d="M78 186H146"></path>
-              <!-- telefon uygulaması -->
-              <rect class="s" x="222" y="52" width="64" height="124" rx="11"></rect>
-              <path class="s2" d="M246 60H262"></path>
-              <rect class="f" x="230" y="68" width="48" height="14" rx="3" fill-opacity=".85"></rect>
-              <rect class="f a-slide" x="230" y="88" width="48" height="20" rx="3" fill-opacity=".6" style="--t: 0s"></rect>
-              <rect class="f a-slide" x="230" y="112" width="48" height="20" rx="3" fill-opacity=".6" style="--t: .25s"></rect>
-              <rect class="f a-slide" x="230" y="136" width="48" height="20" rx="3" fill-opacity=".6" style="--t: .5s"></rect>
-              <circle class="f" cx="242" cy="166" r="2.5"></circle><circle class="f" cx="254" cy="166" r="2.5" fill-opacity=".6"></circle><circle class="f" cx="266" cy="166" r="2.5" fill-opacity=".6"></circle>
-              <!-- build penceresi -->
-              <g class="fb a-bob" style="--t: .6s">
-                <rect class="s" x="132" y="206" width="150" height="60" rx="9" style="fill: #0A0B0F"></rect>
-                <text x="146" y="226" style="fill: var(--pc); font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px">$ npm run build</text>
-                <rect class="s2" x="146" y="238" width="104" height="7" rx="3.5"></rect>
-                <rect class="f a-prog" x="146" y="238" width="104" height="7" rx="3.5"></rect>
-                <g class="a-pop"><circle class="f" cx="266" cy="241" r="8"></circle><path d="M262 241L265 244L270 238" style="fill: none; stroke: #0A0B0F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"></path></g>
-              </g>
-              <!-- kod işaretleri -->
-              <g class="fb a-bob" style="--t: 0s"><path class="s" d="M44 214L24 234L44 254" stroke-width="3"></path></g>
-              <g class="fb a-bob" style="--t: 1.2s"><path class="s" d="M90 210L70 260" stroke-width="3" stroke-opacity=".7"></path></g>
-              <g class="fb a-bob" style="--t: 2s"><path class="s" d="M104 214L124 234L104 254" stroke-width="3"></path></g>
-            </g>
-          </svg>
-        </div>
-        <div class="ptop"><span class="pnum">02</span><span class="ptag">Stüdyo</span></div>
-        <div class="prev" aria-hidden="true">
-          <div class="win">
-            <div class="wbar"><i></i><i></i><i></i><span>dost / yazilim</span></div>
-            <div class="wbody" style="font-family: 'JetBrains Mono', monospace">
-              <div style="flex: 1; min-width: 0">
-                <p class="si lbl" style="--d: 0; font-size: 9px; color: var(--pc)">Yazılım stüdyosu</p>
-                <p class="si" style="--d: 1; margin: 10px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 34px; line-height: .95; color: #F3F5F7; text-transform: uppercase">Fikrini<br>koda dökelim.</p>
-                <div class="si" style="--d: 2; margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap">
-                  <span class="ptag" style="font-size: 9px">Web</span><span class="ptag" style="font-size: 9px">Mobil</span><span class="ptag" style="font-size: 9px">Oyun</span>
-                </div>
-              </div>
-              <div style="flex: 0 0 200px; padding: 12px 14px; border: 1px solid #242933; border-radius: 8px; background: #0D1016; font-size: 11px; line-height: 1.9; color: #9AA3AF">
-                <p class="si" style="--d: 2; margin: 0">$ dost init <span style="color: #F3F5F7">proje</span></p>
-                <p class="si" style="--d: 3; margin: 0">› kalite <span style="color: var(--pc)">OK</span></p>
-                <p class="si" style="--d: 4; margin: 0">› performans <span style="color: var(--pc)">OK</span></p>
-                <p class="si" style="--d: 5; margin: 0">› deneyim <span style="color: var(--pc)">OK</span></p>
-                <p class="si" style="--d: 6; margin: 0; color: #F3F5F7">✓ yayında <span class="blink" style="color: var(--pc)">_</span></p>
-              </div>
-            </div>
+      <!-- SAHNE 2: mod seç -->
+      <section class="scene s-mode" id="mod" data-scene style="--h: 300">
+        <div class="stage">
+          <h2 class="tag"><span>02</span> Mod seç</h2>
+          <div class="cards">
+            <a class="card play" href="/kafe">
+              <span class="art" aria-hidden="true"><img src="/assets/kafe-bg.jpg" alt="" width="1920" height="1080" loading="lazy" /></span>
+              <span class="num" aria-hidden="true">P1</span>
+              <span class="name">İnternet kafe</span>
+              <span class="hint">Oyun masaları, gece ikiye kadar</span>
+              <span class="enter">Gir <i aria-hidden="true"></i></span>
+            </a>
+            <a class="card code" href="/yazilim">
+              <span class="art" aria-hidden="true"><img src="/assets/projects/restaurant-bill/Masalar.png" alt="" width="1914" height="910" loading="lazy" /></span>
+              <span class="num" aria-hidden="true">P2</span>
+              <span class="name">Yazılım</span>
+              <span class="hint">Web, mobil ve masaüstü</span>
+              <span class="enter">Gir <i aria-hidden="true"></i></span>
+            </a>
           </div>
         </div>
-        <div class="pbot">
-          <p class="lbl" style="color: var(--pc)">Web · Mobil · Oyun</p>
-          <h2 class="ptitle">Yazılım</h2>
-          <p class="pdesc">Web, mobil, oyun ve diğer platformlar için kaliteli, hızlı ve kullanıcı odaklı çözümler.</p>
-          <span class="pgo">Siteye gir ›</span>
-        </div>
-      </a>
+      </section>
 
-      <a class="pan p3" href="/teknik" style="--i: 2" aria-label="Teknik destek sitesine gir">
-        <div class="pbg" aria-hidden="true"></div>
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 300 300">
-            <g class="a-float">
-              <!-- açık kasa -->
-              <rect class="s" x="18" y="34" width="108" height="214" rx="9"></rect>
-              <rect class="f2" x="28" y="46" width="88" height="168" rx="4"></rect>
-              <circle class="s" cx="72" cy="88" r="27"></circle>
-              <g class="fb a-fan">
-                <circle cx="72" cy="88" r="23" fill="none"></circle>
-                <path class="f" fill-opacity=".85" d="M72 88C70 78 74 68 82 66C82 76 78 84 72 88Z"></path>
-                <path class="f" fill-opacity=".85" d="M72 88C70 78 74 68 82 66C82 76 78 84 72 88Z" transform="rotate(90 72 88)"></path>
-                <path class="f" fill-opacity=".85" d="M72 88C70 78 74 68 82 66C82 76 78 84 72 88Z" transform="rotate(180 72 88)"></path>
-                <path class="f" fill-opacity=".85" d="M72 88C70 78 74 68 82 66C82 76 78 84 72 88Z" transform="rotate(270 72 88)"></path>
-                <circle class="f" cx="72" cy="88" r="5"></circle>
-              </g>
-              <circle class="s" cx="72" cy="158" r="27"></circle>
-              <g class="fb a-fan2">
-                <circle cx="72" cy="158" r="23" fill="none"></circle>
-                <path class="f" fill-opacity=".85" d="M72 158C70 148 74 138 82 136C82 146 78 154 72 158Z"></path>
-                <path class="f" fill-opacity=".85" d="M72 158C70 148 74 138 82 136C82 146 78 154 72 158Z" transform="rotate(90 72 158)"></path>
-                <path class="f" fill-opacity=".85" d="M72 158C70 148 74 138 82 136C82 146 78 154 72 158Z" transform="rotate(180 72 158)"></path>
-                <path class="f" fill-opacity=".85" d="M72 158C70 148 74 138 82 136C82 146 78 154 72 158Z" transform="rotate(270 72 158)"></path>
-                <circle class="f" cx="72" cy="158" r="5"></circle>
-              </g>
-              <path class="s a-ground" d="M30 204H114" stroke-dasharray="6 10" stroke-width="3"></path>
-              <circle class="f fb a-pulse" cx="108" cy="232" r="3.5"></circle>
-              <path class="s2" d="M30 228H76M30 236H64"></path>
-              <!-- diagnostik laptop -->
-              <rect class="s" x="146" y="80" width="138" height="92" rx="7"></rect>
-              <rect class="f2" x="153" y="87" width="124" height="78" rx="3"></rect>
-              <path class="s" d="M136 176H294L286 188H144Z"></path>
-              <path class="s2" d="M162 142A22 22 0 0 1 206 142" stroke-width="4"></path>
-              <path class="s" d="M162 142A22 22 0 0 1 172 124" stroke-width="4" stroke-opacity=".5"></path>
-              <g class="a-needle"><path class="s" d="M184 142V124" stroke-width="2"></path></g>
-              <circle class="f" cx="184" cy="142" r="3"></circle>
-              <text x="162" y="101" style="fill: var(--pc); font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 1px">TARAMA</text>
-              <path class="s2" d="M214 122H270"></path>
-              <path class="s a-beat2" d="M214 122H228L234 108L242 134L248 116L252 122H270" pathLength="100" stroke-width="1.8"></path>
-              <rect class="s2" x="162" y="152" width="92" height="6" rx="3"></rect>
-              <rect class="f a-prog" x="162" y="152" width="92" height="6" rx="3" style="--t: .3s"></rect>
-              <g class="a-pop" style="--t: .3s"><circle class="f" cx="266" cy="155" r="7"></circle><path d="M262.5 155L265 157.5L269.5 152" style="fill: none; stroke: #0A0B0F; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"></path></g>
-              <!-- ingiliz anahtarı -->
-              <g class="a-tool">
-                <path class="s" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" transform="translate(172 206) scale(2.6)" stroke-width=".8"></path>
-              </g>
-              <!-- küçük dişli -->
-              <g class="fb a-gear2">
-                <circle class="s" cx="262" cy="236" r="18" stroke-width="8" stroke-dasharray="7.07 7.07" stroke-linecap="butt"></circle>
-                <circle class="f" cx="262" cy="236" r="5"></circle>
-              </g>
-            </g>
-          </svg>
-        </div>
-        <div class="ptop"><span class="pnum">03</span><span class="ptag">Servis</span></div>
-        <div class="prev" aria-hidden="true">
-          <div class="win">
-            <div class="wbar"><i></i><i></i><i></i><span>dost / teknik-destek</span></div>
-            <div class="wbody">
-              <div style="flex: 1; min-width: 0">
-                <p class="si lbl" style="--d: 0; font-size: 9px; color: var(--pc)">Teknik destek</p>
-                <p class="si" style="--d: 1; margin: 10px 0 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 34px; line-height: .95; color: #F3F5F7; text-transform: uppercase">Bilgisayarın<br>bize emanet.</p>
-                <span class="si" style="--d: 2; display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--pc); color: #0A0B0F; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .12em">DESTEK TALEBİ ›</span>
-              </div>
-              <div style="flex: 0 0 190px; display: flex; flex-direction: column">
-                <div class="si mrow" style="--d: 2"><span>Format</span><span style="color: var(--pc)">✓</span></div>
-                <div class="si mrow" style="--d: 3"><span>Laptop tamiri</span><span style="color: var(--pc)">✓</span></div>
-                <div class="si mrow" style="--d: 4"><span>Bilgisayar tamiri</span><span style="color: var(--pc)">✓</span></div>
-                <div class="si mrow" style="--d: 5"><span>Bakım</span><span style="color: var(--pc)">✓</span></div>
-                <div class="si mrow" style="--d: 6"><span>Yükseltme</span><span style="color: var(--pc)">✓</span></div>
-              </div>
-            </div>
+      <!-- SAHNE 3: kafe — dönen küp, uçuşan oyun adları -->
+      <section class="scene s-cafe" id="kafe" data-scene style="--h: 340">
+        <div class="stage">
+          <div class="fly f1" aria-hidden="true">{flyA.map((g) => <span>{g}</span>)}</div>
+          <div class="fly f2" aria-hidden="true">{flyB.map((g) => <span>{g}</span>)}</div>
+          <div class="fly f3" aria-hidden="true">{flyC.map((g) => <span>{g}</span>)}</div>
+          <h2 class="tag"><span>03</span> İnternet kafe</h2>
+          <div class="cube-wrap">
+            <ul class="cube">
+              {faces.map((f) => <li class={f.k}><b>{f.v}</b><span>{f.l}</span></li>)}
+              <li class="top" aria-hidden="true"><img src="/assets/dost-ikon.svg" alt="" width="120" height="120" loading="lazy" /></li>
+              <li class="bottom" aria-hidden="true"><img src="/assets/dost-ikon.svg" alt="" width="120" height="120" loading="lazy" /></li>
+            </ul>
+          </div>
+          <p class="sr">Kurulu oyunlardan bazıları: {GAMES.join(', ')}.</p>
+          <div class="acts">
+            <a class="btn" href="/kafe">Kafeyi gez</a>
+            <a class="ghost" href={whatsappLink('Merhaba, masa ayırtmak istiyorum.')} target="_blank" rel="noopener">Masa ayırt</a>
           </div>
         </div>
-        <div class="pbot">
-          <p class="lbl" style="color: var(--pc)">Bakım · Onarım · Kurulum</p>
-          <h2 class="ptitle">Teknik<br>Destek</h2>
-          <p class="pdesc">Format, laptop tamiri ve genel bilgisayar tamiri. Profesyonel bakım, kesintisiz performans.</p>
-          <span class="pgo">Siteye gir ›</span>
+      </section>
+
+      <!-- SAHNE 4: yazılım — ekran masadan kalkar -->
+      <section class="scene s-code" id="yazilim" data-scene style="--h: 300">
+        <div class="stage">
+          <h2 class="tag"><span>04</span> Yazılım</h2>
+          <p class="lede">Yazdığımız restoran kasa sistemi RestaurantBill bugün canlıda çalışıyor.</p>
+          <a class="shot" href="/projeler/restaurant-bill">
+            <img src="/assets/projects/restaurant-bill/Masalar.png" alt="RestaurantBill masa yönetimi ekranı" width="1914" height="910" loading="lazy" decoding="async" />
+            <i aria-hidden="true"></i>
+          </a>
+          <dl class="proof">
+            {PROOF.map((p) => <div><dd>{p.v}</dd><dt>{p.short}</dt></div>)}
+          </dl>
+          {services.length > 0 && <p class="sr">Geliştirdiklerimiz: {services.join(', ')}.</p>}
+          <div class="acts">
+            <a class="btn blue" href="/yazilim">Yazılıma git</a>
+            <a class="ghost" href={whatsappLink('Merhaba, yazılım projem hakkında konuşmak istiyorum.')} target="_blank" rel="noopener">Projeni anlat</a>
+          </div>
         </div>
-      </a>
+      </section>
 
-    </div>
+      <!-- SON: sıra sende -->
+      <section class="end" id="iletisim" data-end>
+        <p class="tag"><span>05</span> İletişim</p>
+        <h2 class="glitch" data-text="Sıra sende.">Sıra sende.</h2>
+        <p class="where">{years} yıldır aynı adreste: <a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.full}</a></p>
+        <p class="where">Her gün 11.00 – 02.00</p>
+        <div class="acts">
+          <a class="btn" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a>
+          <a class="ghost" href={SITE.phoneHref}>{SITE.phone}</a>
+        </div>
+      </section>
+    </main>
 
-    <!-- alt bar -->
-    <footer class="hide-m" style="position: absolute; left: 32px; right: 32px; bottom: 22px; z-index: 6; display: flex; align-items: center; justify-content: space-between">
-      <span class="hint">[ ◎ ] ÖNİZLEMEK İÇİN ÜZERİNE GEL · TIKLA VE GİR</span>
-      <span class="hint">© {SITE.since}–{year} DOST</span>
+    <footer class="foot">
+      <p>© {SITE.since}–{year} {SITE.name}</p>
+      <nav aria-label="Alt menü">
+        <a href="/kafe">İnternet kafe</a>
+        <a href="/yazilim">Yazılım</a>
+        <a href="/projeler">Projeler</a>
+        <a href="/hakkimizda">Hakkımızda</a>
+        <a href="/blog">Blog</a>
+        <a href="/iletisim">İletişim</a>
+      </nav>
     </footer>
 
-    <div class="glow" aria-hidden="true"></div>
-  </div>
-  <div class="cur hide-m" aria-hidden="true"><span class="cg"></span><span class="cr"></span><span class="cd"></span></div>
-  </div>
+    <script>
+      const root = document.documentElement;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-</StageLayout>
+      // ---- göstergeler: kafe açık mı, İstanbul saati, kare hızı
+      const clock = document.querySelector<HTMLElement>('[data-clock]');
+      const lamp = document.querySelector<HTMLElement>('[data-lamp]');
+      const openEl = document.querySelector<HTMLElement>('[data-open]');
+      const fmt = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      const tickClock = () => {
+        const t = fmt.format(new Date());
+        if (clock) clock.textContent = t;
+        const h = Number(t.slice(0, 2));
+        const isOpen = h >= 11 || h < 2;
+        lamp?.classList.toggle('on', isOpen);
+        if (openEl) openEl.textContent = isOpen ? 'Kafe açık' : 'Kafe kapalı';
+      };
+      tickClock();
+      setInterval(tickClock, 1000);
 
-<script>
-  import { initStage } from '../scripts/stage';
+      const fpsEl = document.querySelector<HTMLElement>('[data-fps]');
+      let frames = 0, last = performance.now();
+      const fpsLoop = (t: number) => {
+        frames++;
+        if (t - last >= 500) { if (fpsEl) fpsEl.textContent = String(Math.round((frames * 1000) / (t - last))); frames = 0; last = t; }
+        requestAnimationFrame(fpsLoop);
+      };
+      requestAnimationFrame(fpsLoop);
 
-  const stage = document.querySelector<HTMLElement>('[data-stage]');
-  if (stage) initStage(stage, { hover: 'a,button,input,textarea,label', contrast: true });
-</script>
+      // ---- sahneler: her sahnenin ilerlemesi --p'ye yazılır
+      const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
+      const loadEl = document.querySelector<HTMLElement>('[data-load]');
+      const levelLinks = [...document.querySelectorAll<HTMLElement>('[data-level]')];
+      const levelTargets = levelLinks.map((a) => document.getElementById(a.dataset.level!));
+      let vel = 0, lastY = scrollY;
+
+      const update = () => {
+        const vh = innerHeight;
+        scenes.forEach((s) => {
+          const r = s.getBoundingClientRect();
+          if (r.bottom < -vh || r.top > vh * 2) return;
+          const p = clamp(-r.top / Math.max(1, r.height - vh));
+          s.style.setProperty('--p', p.toFixed(4));
+          if (s === scenes[0] && loadEl) loadEl.textContent = Math.round(clamp((p - 0.5) / 0.42) * 100) + '%';
+        });
+        // seviye göstergesi: ekranın ortasındaki bölüm
+        let cur = 0;
+        levelTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= vh * 0.5) cur = i; });
+        levelLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+      };
+
+      if (calm) {
+        levelLinks[0]?.classList.add('on');
+      } else {
+        let queued = false;
+        const ask = () => {
+          vel += scrollY - lastY; lastY = scrollY;
+          if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); }
+        };
+        addEventListener('scroll', ask, { passive: true });
+        addEventListener('resize', ask);
+        update();
+      }
+
+      // ---- giriş: yıldız tüneli → logo → içinden geçiş (zamana bağlı, yaklaşık 3 saniye)
+      // Her parçacığın üç hali var: tünelde uçan nokta, logodaki yeri, dağılırkenki yönü.
+      const intro = document.querySelector<HTMLElement>('[data-intro]');
+      const wc = intro?.querySelector('canvas');
+      const wx = wc?.getContext('2d');
+      if (intro && wc && wx && root.classList.contains('booting')) {
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        const N = innerWidth < 700 ? 1400 : 3600;
+        const ease = (t: number) => t * t * (3 - 2 * t);
+        // logonun geometrisi (100×100 kutuda): iki kare ve kalın bir ok
+        const logoPoint = (i: number): { x: number; y: number; amber: boolean } => {
+          const r = Math.random(), u = Math.random(), v = Math.random();
+          if (r < 0.2) return { x: 6 + u * 22, y: 20 + v * 22, amber: false };
+          if (r < 0.4) return { x: 6 + u * 22, y: 58 + v * 22, amber: false };
+          const up = i % 2 === 0, off = (v - 0.5) * 22;
+          // kol ucu biraz uzatılır, ortadan (y = 50) kesilince sivri uç oluşur
+          const t = u * 1.22;
+          // ok: (44,10)→(92,50)→(44,90); kalınlık çizgiye dik yönde
+          const ax = 44, ay = up ? 10 : 90, bx = 92, by = 50;
+          const len = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / len, ny = (bx - ax) / len;
+          const x = ax + (bx - ax) * t + nx * off, y = ay + (by - ay) * t + ny * off;
+          if (up ? y > 50 : y < 50) return logoPoint(i);
+          return { x, y, amber: true };
+        };
+        const ps = Array.from({ length: N }, (_, i) => {
+          const g = logoPoint(i);
+          const ang = Math.random() * 6.283, rad = 0.25 + Math.random() * 1.6;
+          return {
+            sx: Math.cos(ang) * rad, sy: Math.sin(ang) * rad, sz: Math.random() * 2 + 0.05,   // tünel
+            tx: (g.x - 52) / 100, ty: (g.y - 50) / 100, tz: (Math.random() - 0.5) * 0.09,     // logo
+            amber: g.amber, lag: Math.random() * 0.35, tw: Math.random() * 6.283,
+          };
+        });
+        const DUR = 3200;
+        let W = 0, H = 0, t0 = performance.now(), start = t0, done = false;
+        const size = () => { W = wc.width = Math.round(innerWidth * dpr); H = wc.height = Math.round(innerHeight * dpr); };
+        size();
+        addEventListener('resize', size);
+        const finish = () => {
+          if (done) return;
+          done = true;
+          root.classList.remove('booting');
+          root.classList.add('play');
+          intro.remove();
+        };
+        // tıklama, tuş ya da kaydırma girişi atlar
+        const skip = () => { start = Math.min(start, performance.now() - DUR * 0.72); };
+        ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((ev) => addEventListener(ev, skip, { once: true, passive: true }));
+        const frame = (now: number) => {
+          if (done) return;
+          const dt = Math.min(50, now - t0) / 1000; t0 = now;
+          const T = (now - start) / DUR;
+          if (T >= 1) return finish();
+          const p = T;
+          const gather = clamp(T / 0.42), leave = ease(clamp((T - 0.68) / 0.32));
+          const speed = 1.6 - gather;
+          // logo içinden geçilirken açılış alttan belirir ve harfler düşmeye başlar
+          if (T > 0.74) root.classList.add('play');
+          intro.style.opacity = String(1 - clamp((T - 0.78) / 0.22));
+          const S = Math.min(W, H) * 0.92, cx = W / 2, cy = H / 2;
+          const rot = (p - 0.5) * 0.9 + Math.sin(now / 1700) * 0.12, cr = Math.cos(rot), sr = Math.sin(rot);
+          // tam silmek yerine hafifçe karart: noktalar arkalarında iz bırakır
+          wx.globalCompositeOperation = 'source-over';
+          wx.fillStyle = `rgba(5, 6, 10, ${0.14 + gather * 0.5})`;
+          wx.fillRect(0, 0, W, H);
+          wx.globalCompositeOperation = 'lighter';
+          for (const q of ps) {
+            q.sz -= dt * speed * 0.55;
+            if (q.sz < 0.05) q.sz += 2;
+            const a = ease(clamp((gather - q.lag) / (1 - q.lag)));
+            // logodaki yer: hafif dönüş derinlik hissi verir
+            const lx = q.tx * cr + q.tz * sr, lz = 1 + (-q.tx * sr + q.tz * cr) * 0.9, ly = q.ty;
+            let x = q.sx + (lx - q.sx) * a, y = q.sy + (ly - q.sy) * a, z = q.sz + (lz - q.sz) * a;
+            // çıkış: kamera logonun içinden geçer
+            z = z * (1 - leave) + 0.02 * leave + (1 - a) * 0;
+            const k = 1 / Math.max(0.03, z - leave * 0.6 * q.lag);
+            const px = cx + x * k * S * (a * 0.62 + (1 - a) * 0.5), py = cy + y * k * S * (a * 0.62 + (1 - a) * 0.5);
+            if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
+            const sz = Math.min(26, (1.5 + a * 0.2) * k * dpr * (1 + leave * 2));
+            const alpha = Math.min(1, (0.5 + a * 0.5) * (0.7 + 0.3 * Math.sin(now / 400 + q.tw)) * Math.min(1, k * 0.9)) * (1 - leave * 0.75);
+            wx.globalAlpha = alpha;
+            wx.fillStyle = q.amber ? '#FFB81F' : (a > 0.5 ? '#F4F5F8' : '#8FB0FF');
+            wx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+          }
+          wx.globalAlpha = 1;
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+        // sekme arka plandaysa kareler çalışmaz; giriş takılı kalmasın
+        setTimeout(finish, DUR + 2500);
+      } else {
+        intro?.remove();
+        root.classList.remove('booting');
+        root.classList.add('play');
+      }
+
+      // ---- son bölüm ekrana girince
+      const end = document.querySelector('[data-end]');
+      if (end && 'IntersectionObserver' in window && !calm) {
+        new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.disconnect(); } }), { rootMargin: '0px 0px -25% 0px' }).observe(end);
+      } else end?.classList.add('in');
+
+      // ---- toz: kaydırma hızına tepki veren parçacıklar
+      const cv = document.querySelector<HTMLCanvasElement>('.dust');
+      const ctx = cv?.getContext('2d');
+      if (cv && ctx && !calm) {
+        let w = 0, h = 0;
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        const N = innerWidth < 700 ? 45 : 110;
+        const ps = Array.from({ length: N }, () => ({ x: Math.random(), y: Math.random(), z: 0.25 + Math.random() * 0.75, a: Math.random() * 6.28, blue: Math.random() < 0.35 }));
+        const size = () => { w = cv.width = Math.round(innerWidth * dpr); h = cv.height = Math.round(innerHeight * dpr); };
+        size();
+        addEventListener('resize', size);
+        let on = true;
+        document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on) requestAnimationFrame(draw); });
+        const draw = () => {
+          if (!on) return;
+          ctx.clearRect(0, 0, w, h);
+          vel *= 0.82;
+          const push = clamp(vel / 90, -1.5, 1.5);
+          for (const p of ps) {
+            p.a += 0.004;
+            p.y -= (0.0006 + push * 0.004) * p.z;
+            p.x += Math.sin(p.a) * 0.0003 * p.z;
+            if (p.y < -0.05) p.y = 1.05; else if (p.y > 1.05) p.y = -0.05;
+            if (p.x < -0.05) p.x = 1.05; else if (p.x > 1.05) p.x = -0.05;
+            const rad = p.z * 2.2 * dpr, len = Math.abs(push) * 9 * p.z * dpr;
+            ctx.globalAlpha = 0.18 + p.z * 0.5;
+            ctx.fillStyle = p.blue ? '#7FA4FF' : '#FFC65A';
+            ctx.beginPath();
+            // hızlı kaydırınca noktalar çizgiye uzar
+            ctx.ellipse(p.x * w, p.y * h, rad, rad + len, 0, 0, 6.28);
+            ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      }
+
+      // ---- imleç halkası ve kartların imlece eğilmesi
+      const ring = document.querySelector<HTMLElement>('.ring');
+      if (ring && fine && !calm) {
+        let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+        addEventListener('mousemove', (e) => {
+          tx = e.clientX; ty = e.clientY;
+          ring.classList.add('show');
+          ring.classList.toggle('hot', !!(e.target as HTMLElement).closest?.('a, button'));
+        });
+        const follow = () => { x += (tx - x) * 0.18; y += (ty - y) * 0.18; ring.style.transform = `translate(${x}px, ${y}px)`; requestAnimationFrame(follow); };
+        requestAnimationFrame(follow);
+        document.querySelectorAll<HTMLElement>('.card').forEach((c) => {
+          c.addEventListener('mousemove', (e) => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty('--ty', `${(((e.clientX - r.left) / r.width - 0.5) * 12).toFixed(2)}deg`);
+            c.style.setProperty('--tx', `${((0.5 - (e.clientY - r.top) / r.height) * 10).toFixed(2)}deg`);
+          });
+          c.addEventListener('mouseleave', () => { c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); });
+        });
+      } else ring?.remove();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --black: #05060A;
+    --deep: #0B0E17;
+    --white: #F4F5F8;
+    --dim: #A3ABBD;
+    --amber: #F2A900;
+    --blue: #5B8CFF;
+    --head: 'Chakra Petch', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 72px);
+    --hud: 68px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--black); }
+  body { margin: 0; background: var(--black); color: var(--white); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, p, ul, dl, dd, dt { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 4px; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 400; padding: 10px 16px; background: var(--amber); color: var(--black); font-weight: 600; }
+  .skip:focus { top: 12px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------- giriş animasyonu ---------- */
+  .intro { display: none; }
+  html.booting .intro { position: fixed; inset: 0; z-index: 300; display: block; background: var(--black); }
+  .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  html.booting { overflow: hidden; }
+
+  /* ---------- sabit katmanlar ---------- */
+  .dust { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+  .crt { position: fixed; inset: 0; z-index: 41; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px), radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55)); }
+  .ring { position: fixed; left: -18px; top: -18px; z-index: 250; width: 36px; height: 36px; border: 1.5px solid var(--amber); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .3s ease, width .25s ease, height .25s ease, left .25s ease, top .25s ease, background .25s ease; mix-blend-mode: screen; }
+  .ring.show { opacity: .9; }
+  .ring.hot { left: -32px; top: -32px; width: 64px; height: 64px; background: rgba(242, 169, 0, .16); }
+
+  .hud { position: fixed; inset: 10px 10px auto 10px; z-index: 100; display: flex; align-items: center; gap: 22px; height: var(--hud); padding: 0 12px 0 6px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; background: rgba(11, 14, 23, .62); backdrop-filter: blur(16px); transform: translateY(-140%); transition: transform .9s cubic-bezier(.2, .8, .2, 1) .5s; }
+  html.play .hud, html:not(.js) .hud { transform: none; }
+  .logo img { width: auto; height: 50px; }
+  .meters { display: flex; gap: 22px; margin-right: auto; padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .12); }
+  .meters li { display: grid; gap: 3px; align-content: center; font-family: var(--head); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--dim); }
+  .meters b { font-size: 14px; letter-spacing: .04em; color: var(--white); font-variant-numeric: tabular-nums; }
+  .meters i { width: 9px; height: 9px; border-radius: 50%; background: #6B7386; }
+  .meters i.on { background: #37D67A; box-shadow: 0 0 10px #37D67A; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .45; } }
+  .nav { display: flex; gap: 26px; }
+  .nav a { font-family: var(--head); font-weight: 500; font-size: 15px; text-decoration: none; color: rgba(244, 245, 248, .8); }
+  .nav a:hover { color: var(--amber); }
+  .call { padding: 10px 18px; border-radius: 10px; background: var(--white); color: var(--black); font-family: var(--head); font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .call:hover { background: var(--amber); }
+
+  .levels { position: fixed; right: 16px; top: 50%; z-index: 90; display: grid; gap: 14px; transform: translateY(-50%); }
+  .levels a { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-family: var(--head); font-size: 12px; letter-spacing: .1em; text-decoration: none; color: rgba(244, 245, 248, .4); transition: color .3s ease; }
+  .levels span { opacity: 0; transform: translateX(8px); transition: opacity .3s ease, transform .3s ease; text-transform: uppercase; }
+  .levels b { position: relative; padding-right: 22px; }
+  .levels b::after { content: ''; position: absolute; right: 0; top: 50%; width: 14px; height: 2px; background: currentColor; transition: width .3s ease; transform-origin: right; }
+  .levels a:hover, .levels a.on { color: var(--amber); }
+  .levels a:hover span, .levels a.on span { opacity: 1; transform: none; }
+
+  /* ---------- sahne iskeleti ---------- */
+  .scene { --p: 0; position: relative; height: calc(var(--h) * 1svh); }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+  .tag { display: flex; align-items: baseline; gap: 14px; font-family: var(--head); font-weight: 700; font-size: clamp(30px, 4.6vw, 68px); line-height: 1; letter-spacing: -.01em; }
+  .tag span { font-size: 14px; font-weight: 600; letter-spacing: .16em; color: var(--amber); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .btn, .ghost { display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 12px; font-family: var(--head); font-weight: 700; font-size: 17px; text-decoration: none; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+  .btn { background: var(--amber); color: var(--black); }
+  .btn:hover { background: #FFC02E; transform: translateY(-2px); }
+  .btn.blue { background: var(--blue); }
+  .btn.blue:hover { background: #86A9FF; }
+  .ghost { border: 1.5px solid rgba(255, 255, 255, .32); background: rgba(5, 6, 10, .4); backdrop-filter: blur(8px); }
+  .ghost:hover { border-color: var(--white); }
+
+  /* ---------- sahne 1: ekranın içine dalış ---------- */
+  .s-hero {
+    --k: clamp(0, var(--p) / .34, 1);                 /* harflerin dağılması */
+    --g: clamp(0, (var(--p) - .42) / .3, 1);          /* ekran ışığı */
+    --b: clamp(0, (var(--p) - .68) / .2, 1);          /* kararma */
+    --l: clamp(0, (var(--p) - .5) / .42, 1);          /* yükleme çubuğu */
+    --o: clamp(0, (var(--p) - .93) / .07, 1);         /* yükleme yazısının sönmesi */
+  }
+  .photo { position: absolute; inset: 0; z-index: -3; transform-origin: 47% 38%; transform: scale(calc(1 + var(--p) * var(--p) * 11)); will-change: transform; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 38%; }
+  .shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(to bottom, rgba(5, 6, 10, .8), rgba(5, 6, 10, .3) 40%, rgba(5, 6, 10, .75)); opacity: calc(1 - var(--k) * .6); }
+  .big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .04em; padding-bottom: 12svh; font-family: var(--head); font-weight: 700; font-size: clamp(110px, 29vw, 470px); line-height: .8; letter-spacing: -.03em; pointer-events: none; }
+  .big span { display: block; opacity: calc(1 - var(--k)); transform: translate(calc(var(--k) * var(--dx) * 1vw), calc(var(--k) * var(--dy) * 1svh)) rotate(calc(var(--k) * var(--r) * 1deg)) scale(calc(1 + var(--k) * .6)); text-shadow: 0 0 80px rgba(242, 169, 0, .35); }
+  html.js .big span { animation: drop 1.1s cubic-bezier(.2, .9, .2, 1) both paused; animation-delay: calc(.25s + var(--i) * .11s); }
+  html.play .big span { animation-play-state: running; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-40svh) rotate(calc(var(--r) * 1deg)) scale(1.4); filter: blur(12px); } }
+  .lead { position: absolute; left: var(--pad); right: var(--pad); bottom: 17svh; text-align: center; opacity: calc(1 - var(--k) * 2); transform: translateY(calc(var(--k) * 60px)); }
+  .kicker { font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.2vw, 18px); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  h1 { max-width: 24ch; margin: 10px auto 0; font-family: var(--head); font-weight: 600; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.12; text-wrap: balance; }
+  html.js .lead { transition: clip-path 1s cubic-bezier(.7, 0, .2, 1) 1s; clip-path: inset(0 50% 0 50%); }
+  html.play .lead { clip-path: inset(-20% -5% -20% -5%); }
+  .scroll { position: absolute; left: 50%; bottom: 5svh; display: grid; justify-items: center; gap: 8px; transform: translateX(-50%); font-family: var(--head); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); opacity: calc(1 - var(--k) * 4); }
+  .scroll i { width: 1.5px; height: 40px; background: linear-gradient(var(--amber), transparent); animation: fall 1.6s ease-in-out infinite; transform-origin: top; }
+  @keyframes fall { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1) translateY(40px); opacity: 0; } }
+  .glow { position: absolute; inset: 0; background: radial-gradient(circle at 47% 38%, #BFE9FF, #3B6CFF 45%, #0B1E66); opacity: calc(var(--g) * .9); mix-blend-mode: screen; }
+  .black { position: absolute; inset: 0; background: var(--black); opacity: var(--b); }
+  .load { position: absolute; left: 50%; top: 50%; width: min(420px, 78vw); transform: translate(-50%, -50%); opacity: calc(var(--g) * (1 - var(--o))); font-family: var(--head); letter-spacing: .2em; text-transform: uppercase; }
+  .load p { display: flex; justify-content: space-between; font-size: 14px; }
+  .load b { color: var(--amber); font-variant-numeric: tabular-nums; }
+  .load i { display: block; height: 6px; margin-top: 12px; border: 1px solid rgba(255, 255, 255, .5); padding: 1px; }
+  .load i::after { content: ''; display: block; height: 100%; background: var(--amber); transform-origin: left; transform: scaleX(var(--l)); box-shadow: 0 0 16px var(--amber); }
+
+
+  /* ---------- sahne 2: mod seç ---------- */
+  .s-mode {
+    --a: clamp(0, var(--p) / .38, 1);
+    --c: clamp(0, (var(--p) - .16) / .38, 1);
+    --t: clamp(0, var(--p) / .15, 1);
+  }
+  .s-mode .stage { display: grid; grid-template-rows: auto 1fr; gap: clamp(18px, 3svh, 36px); padding: calc(var(--hud) + 34px) var(--pad) clamp(24px, 5svh, 56px); perspective: 1400px; }
+  .s-mode .tag { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 0; transform-style: preserve-3d; }
+  .card { --tx: 0deg; --ty: 0deg; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 0; padding: clamp(20px, 3vw, 44px); border: 1px solid rgba(255, 255, 255, .18); border-radius: 22px; overflow: hidden; isolation: isolate; text-decoration: none; background: var(--deep); transition: border-color .3s ease, box-shadow .3s ease; will-change: transform; }
+  .card.play { --col: var(--amber); opacity: var(--a); transform: translateX(calc((1 - var(--a)) * -70vw)) rotateY(calc((1 - var(--a)) * 75deg + var(--ty))) rotateX(var(--tx)); }
+  .card.code { --col: var(--blue); opacity: var(--c); transform: translateX(calc((1 - var(--c)) * 70vw)) rotateY(calc((1 - var(--c)) * -75deg + var(--ty))) rotateX(var(--tx)); }
+  .art { position: absolute; inset: 0; z-index: -2; }
+  .art img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1), filter .5s ease; filter: saturate(.6) brightness(.55); }
+  .card.code .art img { object-position: 0 0; filter: saturate(.7) brightness(.5); }
+  .card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(5, 6, 10, .95), rgba(5, 6, 10, .2) 70%), radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--col) 45%, transparent), transparent 70%); }
+  .card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .2) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat; transition: background-position 1s ease; }
+  .card:is(:hover, :focus-visible) { border-color: var(--col); box-shadow: 0 30px 90px -30px var(--col), inset 0 0 0 1px var(--col); }
+  .card:is(:hover, :focus-visible)::after { background-position: -40% 0; }
+  .card:is(:hover, :focus-visible) .art img { transform: scale(1.08); filter: saturate(1) brightness(.75); }
+  .num { position: absolute; left: clamp(20px, 3vw, 44px); top: clamp(18px, 2.6vw, 36px); padding: 4px 12px; border: 1.5px solid var(--col); border-radius: 8px; font-family: var(--head); font-weight: 700; font-size: 15px; letter-spacing: .1em; color: var(--col); }
+  .name { font-family: var(--head); font-weight: 700; font-size: clamp(32px, 5.4vw, 88px); line-height: 1; letter-spacing: -.02em; }
+  .hint { color: var(--dim); font-size: clamp(15px, 1.3vw, 19px); }
+  .enter { display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(8px, 1.6svh, 20px); font-family: var(--head); font-weight: 700; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: var(--col); }
+  .enter i { width: 46px; height: 2px; background: var(--col); position: relative; transition: width .3s ease; }
+  .enter i::after { content: ''; position: absolute; right: 0; top: -4px; width: 10px; height: 10px; border-top: 2px solid var(--col); border-right: 2px solid var(--col); transform: rotate(45deg); }
+  .card:is(:hover, :focus-visible) .enter i { width: 84px; }
+
+  /* ---------- sahne 3: kafe ---------- */
+  .s-cafe {
+    --t: clamp(0, var(--p) / .14, 1);
+    --e: clamp(0, (var(--p) - .78) / .14, 1);
+    --sz: min(46vw, 34svh, 320px);
+  }
+  .s-cafe .stage { display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--hud) + 34px) var(--pad) clamp(28px, 6svh, 64px); background: radial-gradient(60% 55% at 50% 55%, rgba(242, 169, 0, .16), transparent 70%); }
+  .s-cafe .tag { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); }
+  .fly { position: absolute; left: 0; z-index: -1; display: flex; white-space: nowrap; font-family: var(--head); font-weight: 700; font-size: clamp(44px, 9vw, 150px); line-height: 1; will-change: transform; }
+  .fly span { padding: 0 .35em; }
+  .f1 { top: 24svh; transform: translateX(calc(60vw - var(--p) * 150%)); color: rgba(244, 245, 248, .9); }
+  .f2 { top: 46svh; transform: translateX(calc(-100% + 30vw + var(--p) * 140%)); color: transparent; -webkit-text-stroke: 2px rgba(242, 169, 0, .7); }
+  .f3 { top: 68svh; transform: translateX(calc(90vw - var(--p) * 170%)); color: rgba(244, 245, 248, .28); }
+  .cube-wrap { display: grid; place-items: center; perspective: 1100px; animation: bob 5s ease-in-out infinite alternate; }
+  @keyframes bob { to { translate: 0 -16px; } }
+  .cube { position: relative; width: var(--sz); height: var(--sz); transform-style: preserve-3d; transform: rotateX(calc(-22deg + var(--p) * 44deg)) rotateY(calc(28deg - var(--p) * 388deg)) scale(calc(.7 + var(--t) * .3)); will-change: transform; }
+  .cube li { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; border: 2px solid var(--amber); border-radius: 14px; background: linear-gradient(145deg, #1B2238, #0B0E17); box-shadow: inset 0 0 50px rgba(242, 169, 0, .22), 0 0 34px rgba(242, 169, 0, .3); backface-visibility: hidden; }
+  .cube b { font-family: var(--head); font-weight: 700; font-size: calc(var(--sz) * .2); line-height: 1; white-space: nowrap; }
+  .cube span { max-width: 12ch; font-size: calc(var(--sz) * .058); color: var(--dim); }
+  .cube img { width: calc(var(--sz) * .5); border-radius: 18%; }
+  .cube .front { transform: translateZ(calc(var(--sz) / 2)); }
+  .cube .right { transform: rotateY(90deg) translateZ(calc(var(--sz) / 2)); }
+  .cube .back { transform: rotateY(180deg) translateZ(calc(var(--sz) / 2)); }
+  .cube .left { transform: rotateY(-90deg) translateZ(calc(var(--sz) / 2)); }
+  .cube .top { transform: rotateX(90deg) translateZ(calc(var(--sz) / 2)); }
+  .cube .bottom { transform: rotateX(-90deg) translateZ(calc(var(--sz) / 2)); }
+  .s-cafe .acts { justify-content: center; opacity: var(--e); transform: translateY(calc((1 - var(--e)) * 24px)); }
+
+  /* ---------- sahne 4: yazılım ---------- */
+  .s-code {
+    --t: clamp(0, var(--p) / .14, 1);
+    --q: clamp(0, (var(--p) - .06) / .42, 1);
+    --s: clamp(0, (var(--p) - .3) / .3, 1);
+    --n1: clamp(0, (var(--p) - .52) / .1, 1);
+    --n2: clamp(0, (var(--p) - .62) / .1, 1);
+    --n3: clamp(0, (var(--p) - .72) / .1, 1);
+    --e: clamp(0, (var(--p) - .82) / .1, 1);
+  }
+  .s-code .stage { display: grid; grid-template-rows: auto auto 1fr auto auto; justify-items: center; gap: clamp(10px, 1.8svh, 20px); padding: calc(var(--hud) + 24px) var(--pad) clamp(20px, 4svh, 52px); background: radial-gradient(70% 60% at 50% 60%, rgba(91, 140, 255, .22), transparent 70%), var(--deep); perspective: 1300px; text-align: center; }
+  .s-code .tag { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); }
+  .s-code .tag span { color: var(--blue); }
+  .lede { max-width: 70ch; color: var(--dim); font-size: clamp(15px, 1.4vw, 19px); opacity: var(--t); }
+  .shot { position: relative; align-self: center; display: block; width: min(100%, 980px, 80svh); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .2); box-shadow: 0 50px 120px -30px rgba(91, 140, 255, .65); transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--q)) * 66deg)) scale(calc(.62 + var(--q) * .38)) translateY(calc((1 - var(--q)) * 10svh)); opacity: calc(.25 + var(--q) * .75); will-change: transform; }
+  .shot img { width: 100%; }
+  /* ekranın üstünden geçen tarama çizgisi */
+  .shot i { position: absolute; left: 0; right: 0; top: calc(var(--s) * 100%); height: 3px; background: var(--blue); box-shadow: 0 0 22px 6px rgba(91, 140, 255, .8), 0 -60px 60px 10px rgba(91, 140, 255, .14); opacity: calc(4 * var(--s) * (1 - var(--s))); }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(100%, 980px); }
+  .proof div { padding: clamp(10px, 1.6svh, 18px) 14px; border: 1px solid rgba(91, 140, 255, .45); border-radius: 12px; background: rgba(11, 14, 23, .7); backdrop-filter: blur(8px); }
+  .proof div:nth-child(1) { opacity: var(--n1); transform: translateY(calc((1 - var(--n1)) * 40px)) scale(calc(.9 + var(--n1) * .1)); }
+  .proof div:nth-child(2) { opacity: var(--n2); transform: translateY(calc((1 - var(--n2)) * 40px)) scale(calc(.9 + var(--n2) * .1)); }
+  .proof div:nth-child(3) { opacity: var(--n3); transform: translateY(calc((1 - var(--n3)) * 40px)) scale(calc(.9 + var(--n3) * .1)); }
+  .proof dd { font-family: var(--head); font-weight: 700; font-size: clamp(20px, 2.6vw, 38px); line-height: 1.1; white-space: nowrap; color: var(--blue); }
+  .proof dt { margin-top: 4px; font-size: clamp(12px, 1.1vw, 15px); color: var(--dim); }
+  .s-code .acts { justify-content: center; opacity: var(--e); transform: translateY(calc((1 - var(--e)) * 24px)); }
+
+  /* ---------- son ---------- */
+  .end { position: relative; display: grid; align-content: center; justify-items: center; gap: 12px; min-height: 100svh; padding: calc(var(--hud) + 40px) var(--pad) 80px; text-align: center; background: radial-gradient(60% 50% at 50% 100%, rgba(242, 169, 0, .2), transparent 70%); }
+  .end .tag { font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  .glitch { position: relative; margin: 6px 0 18px; font-family: var(--head); font-weight: 700; font-size: clamp(56px, 13vw, 210px); line-height: .95; letter-spacing: -.03em; }
+  .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; }
+  .glitch::before { color: var(--amber); }
+  .glitch::after { color: var(--blue); }
+  .end.in .glitch::before { animation: gl-a 3.2s steps(1) infinite; }
+  .end.in .glitch::after { animation: gl-b 3.2s steps(1) infinite; }
+  @keyframes gl-a { 0%, 86%, 100% { opacity: 0; } 88% { opacity: .9; transform: translate(-10px, -4px); clip-path: inset(10% 0 55% 0); } 91% { opacity: .9; transform: translate(8px, 3px); clip-path: inset(60% 0 8% 0); } 94% { opacity: .9; transform: translate(-5px, 2px); clip-path: inset(35% 0 35% 0); } }
+  @keyframes gl-b { 0%, 86%, 100% { opacity: 0; } 88% { opacity: .9; transform: translate(10px, 4px); clip-path: inset(50% 0 15% 0); } 91% { opacity: .9; transform: translate(-8px, -3px); clip-path: inset(5% 0 70% 0); } 94% { opacity: .9; transform: translate(6px, -2px); clip-path: inset(70% 0 5% 0); } }
+  html.js .end > * { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+  html.js .end.in > * { opacity: 1; transform: none; }
+  .end.in > :nth-child(3) { transition-delay: .15s; }
+  .end.in > :nth-child(4) { transition-delay: .22s; }
+  .end.in > :nth-child(5) { transition-delay: .32s; }
+  .where { font-size: clamp(16px, 1.4vw, 20px); color: var(--dim); }
+  .where a { text-decoration-color: var(--amber); text-underline-offset: 5px; }
+  .end .acts { justify-content: center; margin-top: 22px; }
+
+  .foot { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; padding: 26px var(--pad) 32px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 15px; color: var(--dim); }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--white); }
+
+  @media (max-width: 900px) {
+    :root { --hud: 58px; }
+    .nav, .levels, .meters li:nth-child(n + 2) { display: none; }
+    .meters { padding-left: 12px; gap: 0; }
+    .logo img { height: 42px; }
+    .call { padding: 9px 12px; font-size: 14px; }
+    .hud { gap: 12px; }
+    .big { padding-bottom: 20svh; }
+    .cards { grid-template-columns: 1fr; }
+    .proof { grid-template-columns: 1fr; gap: 8px; }
+    .proof div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; text-align: left; }
+    .proof dt { margin: 0; order: -1; }
+    .s-code .acts .ghost, .s-cafe .acts .ghost { display: none; }
+  }
+
+  /* hareket istemeyenler için: sahneler sabitlenmez, her şey yerinde durur */
+  @media (prefers-reduced-motion: reduce) {
+    .dust, .crt, .ring, .intro, .scroll, .glow, .black, .load, .fly { display: none !important; }
+    .scene { height: auto; }
+    .stage { position: relative; height: auto; min-height: 80svh; }
+    .s-hero { --p: 0; }
+    .s-mode, .s-code { --p: 1; }
+    .s-cafe { --p: .92; }
+    .hud { transform: none; transition: none; }
+    html.js .lead { clip-path: none; transition: none; }
+    html.js .big span, .cube-wrap, .scroll i, .meters i.on { animation: none; }
+    html.js .end > * { opacity: 1; transform: none; transition: none; }
+    .end.in .glitch::before, .end.in .glitch::after { animation: none; }
+  }
+</style>

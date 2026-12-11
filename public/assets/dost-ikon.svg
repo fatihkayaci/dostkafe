@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="DOST ikon">
+  <rect width="512" height="512" rx="122" fill="#161B2B"/>
+  <g transform="translate(100 100) scale(3.12)">
+    <rect x="6" y="20" width="22" height="22" rx="3" fill="#FFFFFF"/>
+    <rect x="6" y="58" width="22" height="22" rx="3" fill="#FFFFFF"/>
+    <path d="M44 10 L92 50 L44 90" fill="none" stroke="#F2A900" stroke-width="22" stroke-linejoin="miter" stroke-linecap="butt"/>
+  </g>
+</svg>
