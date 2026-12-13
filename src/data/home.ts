@@ -6,7 +6,7 @@ export const RIGS = [
     name: 'Gold masa',
     hz: '165 Hz',
     // Saatlik ücret; yazılınca masa kartında görünür (ör. '60'). Boşken gösterilmez.
-    price: '',
+    price: '100',
     vip: false,
     specs: [
       ['Ekran kartı', 'NVIDIA RTX 3060'],
@@ -21,7 +21,7 @@ export const RIGS = [
   {
     name: 'VIP masa',
     hz: '240 Hz',
-    price: '',
+    price: '150',
     vip: true,
     specs: [
       ['Ekran kartı', 'NVIDIA RTX 4070'],

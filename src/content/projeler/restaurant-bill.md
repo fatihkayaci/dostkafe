@@ -1,5 +1,5 @@
 ---
-title: "RestaurantBill"
+title: "Sophram"
 category: Web
 status: live
 summary: "Restoranlar için POS ve mutfak ekranı sistemi; SignalR ile gerçek zamanlı senkronizasyon."
@@ -7,7 +7,7 @@ stack: ".NET 9 · React 19 · SignalR · PostgreSQL"
 order: 1
 featured: true
 cover: "/assets/projects/restaurant-bill/Masalar.png"
-coverAlt: "RestaurantBill — Masa Yönetimi (Admin)"
+coverAlt: "Sophram — Masa Yönetimi (Admin)"
 demo: "https://bill.fatihkayaci.com"
 facts:
   - { label: "Durum", value: "Canlı · Geliştirme devam ediyor" }
@@ -45,4 +45,4 @@ results:
 
 Restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemi; SignalR ile gerçek zamanlı senkronizasyon, k6 ile doğrulanmış performans.
 
-RestaurantBill, restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemidir. Siparişler SignalR üzerinden mutfak, garson ve kasa ekranları arasında gerçek zamanlı senkronize edilir. k6 ile kurguladığım smoke, load ve stress test senaryolarıyla sistemi 100 eşzamanlı kullanıcıda %0 hata oranıyla doğruladım; kaynak darboğazlarını tespit edip 2 vCPU / 4 GB'a taşıyarak p(95) süresini 2.95 saniyeden 1.46 saniyeye indirdim.
+Sophram, restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemidir. Siparişler SignalR üzerinden mutfak, garson ve kasa ekranları arasında gerçek zamanlı senkronize edilir. k6 ile kurguladığım smoke, load ve stress test senaryolarıyla sistemi 100 eşzamanlı kullanıcıda %0 hata oranıyla doğruladım; kaynak darboğazlarını tespit edip 2 vCPU / 4 GB'a taşıyarak p(95) süresini 2.95 saniyeden 1.46 saniyeye indirdim.

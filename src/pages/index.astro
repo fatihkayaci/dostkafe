@@ -1,46 +1,59 @@
 ---
-// Ana sayfa — tek hikâye: giriş → mod seç → internet kafe → yazılım → iletişim.
+// Ana sayfa — tek hikâye: giriş (ekrandan salona, OYNA / KODLA seçimi) → internet kafe → yazılım → iletişim.
 // Sabitlenen sahneler ve kaydırmayla ilerleyen hareketler.
 // Her sahne yüksek bir <section>; içindeki .stage ekrana yapışır ve JS sahnenin
 // ilerlemesini 0–1 arası --p değişkenine yazar. Bütün hareket CSS'te --p'den türetilir.
 // Metinlerin tamamı HTML'de durur.
 import SeoHead from '../components/SeoHead.astro';
 import { SITE, whatsappLink, yearsOpen } from '../data/site';
-import { GAMES, BUILD, HOME_DESCRIPTION } from '../data/home';
+import { GAMES, BUILD, HOME_DESCRIPTION, RIGS } from '../data/home';
 
 const year = new Date().getFullYear();
 const years = yearsOpen();
 
-// kafe sahnesi: gerçek salon fotoğrafının üstünde, donanımı gösteren işaretler (x, y: fotoğraf içinde yüzde)
-// x, y, side: VIP fotoğrafındaki yer; gx, gy, gside: Gold masaların (salon) fotoğrafındaki yer
-const spots = [
-  { v: '240 Hz', g: '165 Hz', l: 'AOC monitör', x: 70, y: 62, side: 'r', gx: 72, gy: 54, gside: 'l' },
-  { v: 'RTX 4070', g: 'RTX 3060', l: 'Ekran kartı', x: 66, y: 38, side: 'l', gx: 57, gy: 27, gside: 'l' },
-  { v: 'i7-12700F', g: 'Ryzen 5 7600X', l: 'İşlemci', x: 33, y: 22, side: 'r', gx: 14, gy: 33, gside: 'r' },
-  { v: 'Sıvı soğutma', g: 'Kule tipi', l: 'İşlemci soğutması', x: 13, y: 41, side: 'r', gx: 88, gy: 33, gside: 'l' },
-  { v: '7+1', g: '7+1', l: 'Bas ve titreşimli kulaklık', x: 58, y: 71, side: 'l', gx: 37, gy: 45, gside: 'l' },
+// kafe sahnesi: noktalar sırayla bu parçalara dönüşür (g: görsel, v/a: VIP, gv/ga: Gold)
+const parca = [
+  { g: 'ekran', v: '240 Hz', gv: '165 Hz', a: 'AOC monitör', ga: 'AOC monitör' },
+  { g: 'kart', v: 'RTX 4070', gv: 'RTX 3060', a: 'NVIDIA ekran kartı', ga: 'NVIDIA ekran kartı' },
+  { g: 'islemci', v: 'i7-12700F', gv: 'Ryzen 5 7600X', a: 'Intel işlemci, sıvı soğutmalı', ga: 'AMD işlemci, kule tipi soğutmalı' },
+  { g: 'kulaklik', v: '7+1', gv: '7+1', a: 'Bas ve titreşimli kulaklık', ga: 'Bas ve titreşimli kulaklık' },
 ];
 const facts = [
   { v: '130+', l: 'kurulu oyun' },
-  { v: `${SITE.hours.open} – ${SITE.hours.close}`, l: 'her gün açık' },
+  { v: `${SITE.hours.open} – ${SITE.hours.close}`.replaceAll(':', '.'), l: 'her gün açık' },
   { v: String(SITE.since), l: 'yılından beri Tarabya’da' },
 ];
-const services = BUILD.map((b: any) => b.t ?? b.title ?? b.name ?? b).filter((x: unknown) => typeof x === 'string');
+// saatlik ücretler src/data/home.ts içindeki RIGS'ten gelir; ikisi de yazılınca kafe sahnesinde görünür
+const priceVip = RIGS.find((r) => r.vip)?.price, priceGold = RIGS.find((r) => !r.vip)?.price;
 
 const levels = [
   { id: 'giris', n: '01', t: 'Giriş' },
-  { id: 'mod', n: '02', t: 'Mod seç' },
-  { id: 'kafe', n: '03', t: 'İnternet kafe' },
-  { id: 'yazilim', n: '04', t: 'Yazılım' },
-  { id: 'iletisim', n: '05', t: 'İletişim' },
+  { id: 'kafe', n: '02', t: 'İnternet kafe' },
+  { id: 'yazilim', n: '03', t: 'Yazılım' },
+  { id: 'iletisim', n: '04', t: 'İletişim' },
 ];
+// açılıştaki KODLA ekranında akan satırlar
+const kod = `export async function siparisAl(masa, urunler) {
+  const hesap = await db.hesap.ac(masa);
+  for (const urun of urunler) {
+    hesap.ekle(urun.ad, urun.adet, urun.fiyat);
+  }
+  await mutfak.gonder({ masa, urunler });
+  return hesap.kaydet();
+}
+
+siparisAl(7, [
+  { ad: 'Adana', adet: 2, fiyat: 420 },
+  { ad: 'Ayran', adet: 2, fiyat: 60 },
+]);
+`;
 ---
 
 <!doctype html>
 <html lang="tr">
   <head>
     <SeoHead title="Tarabya İnternet Kafe ve Yazılım" description={HOME_DESCRIPTION} themeColor="#05060A" image="/assets/hero-setup.jpg" />
-    <link rel="preload" as="image" href="/assets/kafe-salon.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/salon/acik.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" />
@@ -58,12 +71,14 @@ const levels = [
   <body>
     <a class="skip" href="#icerik">İçeriğe geç</a>
 
-    <!-- GİRİŞ: ışık noktaları toplanıp logoyu oluşturur, sonra içinden geçilir -->
+    <!-- GİRİŞ: ışık noktaları toplanır, sayfadaki logonun tam yerine oturur -->
     <div class="intro" data-intro aria-hidden="true"><canvas></canvas></div>
 
     <canvas class="dust" aria-hidden="true"></canvas>
     <div class="crt" aria-hidden="true"></div>
     <div class="ring" aria-hidden="true"></div>
+    <!-- seçilen ekranın içine girerken: 0'lar ve 1'ler, yükleme çubuğu -->
+    <div class="gecis" aria-hidden="true"><canvas></canvas><div class="load"><p><span>Yükleniyor</span><b data-load>0%</b></p><i></i></div></div>
 
     <!-- ÜST GÖSTERGE ÇUBUĞU -->
     <header class="hud">
@@ -89,133 +104,114 @@ const levels = [
     </nav>
 
     <main id="icerik">
-      <!-- SAHNE 1: noktalardan logo, arkasında salon; logonun içinden geçilip öndeki ekrana girilir -->
-      <section class="scene s-hero" id="giris" data-scene style="--h: 330">
+      <!-- SAHNE 1: noktalardan logo, aslında VIP4'ün ekranında. Kaydırdıkça kamera geri çekilir, salon uyanır;
+           iki yandaki ekranlarda OYNA ve KODLA yanar, seçilen ekranın içine girilir -->
+      <section class="scene s-hero" id="giris" data-scene style="--h: 460">
         <div class="stage">
-          <div class="photo" aria-hidden="true"><img src="/assets/kafe-salon.jpg" alt="" width="2000" height="1500" /></div>
-          <canvas class="livelogo" aria-hidden="true"></canvas>
-          <div class="lead">
-            <p class="kicker">Tarabya, {SITE.since}’ten beri</p>
-            <h1>İnternet kafe ve yazılım, tek çatı altında.</h1>
+          <div class="foto" aria-hidden="true">
+            <img src="/assets/salon/karanlik.webp" alt="" width="2400" height="1350" />
+            <img src="/assets/salon/parlama.webp" alt="" width="1370" height="870" style="left: 330px; top: 480px" />
+            <img class="isik" data-isik="0.3" src="/assets/salon/kasa4.webp" alt="" width="1000" height="920" style="left: 430px; top: 40px" />
+            <img class="isik" data-isik="0.36" src="/assets/salon/kasa3.webp" alt="" width="900" height="840" style="left: 0; top: 120px" />
+            <img class="isik" data-isik="0.42" src="/assets/salon/kasa5.webp" alt="" width="1300" height="960" style="left: 1100px; top: 0" />
+            <img class="isik tavan" data-isik="0.49" src="/assets/salon/acik.webp" alt="" width="2400" height="1350" />
+            <div class="yan y-oyna" data-isik="0.55" data-ekran="kafe">
+              <img src="/assets/salon/oyun.webp" alt="" width="1502" height="822" />
+              <b class="w">OYNA</b><span>İnternet kafe</span>
+            </div>
+            <div class="yan y-kodla" data-isik="0.6" data-ekran="yazilim">
+              <pre>{kod.repeat(2)}</pre>
+              <b class="w">KODLA</b><span>Yazılım</span>
+            </div>
+            <img class="isik tavan" data-isik="0.49" src="/assets/salon/on.webp" alt="" width="2020" height="470" style="left: 240px; top: 730px" />
           </div>
-          <p class="scroll" aria-hidden="true"><i></i>Kaydır</p>
-          <div class="black" aria-hidden="true"></div>
-          <canvas class="tunnel" aria-hidden="true"></canvas>
-          <div class="load" aria-hidden="true">
-            <p><span>Yükleniyor</span><b data-load>0%</b></p>
-            <i></i>
+          <div class="ekran">
+            <div class="yuz">
+              <canvas class="livelogo" aria-hidden="true"></canvas>
+              <div class="lead">
+                <p class="kicker">Tarabya, {SITE.since}’ten beri</p>
+                <h1>İnternet kafe ve yazılım, tek çatı altında.</h1>
+                <div class="acts">
+                  <a class="btn" href={whatsappLink('Merhaba, masa ayırtmak istiyorum.')} target="_blank" rel="noopener">Masa ayırt</a>
+                  <a class="ghost" href="#yazilim">Yazılım</a>
+                </div>
+              </div>
+              <p class="scroll" aria-hidden="true"><span class="kaydir-ic"><i></i>Kaydır</span></p>
+            </div>
+          </div>
+          <div class="sec">
+            <h2>Hangi ekrana oturuyorsun?</h2>
+            <div class="acts">
+              <a class="btn" href="#kafe" data-git="kafe">Oyna</a>
+              <a class="btn blue" href="#yazilim" data-git="yazilim">Kodla</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- SAHNE 2: mod seç -->
-      <section class="scene s-mode" id="mod" data-scene style="--h: 210">
+      <!-- SAHNE 2: kafe — salon fotoğrafı ve üstünde donanım işaretleri -->
+      <section class="scene s-cafe" data-scene style="--h: 580">
+        <span class="durak" id="kafe"></span>
         <div class="stage">
-          <h2 class="tag"><span>02</span> Mod seç</h2>
-          <div class="bands">
-            <a class="band b-play" href="/kafe">
-              <b class="w" aria-hidden="true">OYNA</b>
-              <span class="meta"><i aria-hidden="true">P1</i><strong>Oyun merkezi</strong><span>240 Hz · RTX 4070 · 130+ oyun</span><em aria-hidden="true">Gir <u></u></em></span>
-            </a>
-            <span class="rule" aria-hidden="true"><u>ya da</u></span>
-            <a class="band b-code" href="/yazilim">
-              <span class="meta"><i aria-hidden="true">P2</i><strong>Yazılım</strong><span>{services.join(' · ')}</span><em aria-hidden="true">Gir <u></u></em></span>
-              <b class="w" aria-hidden="true">KODLA</b>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- SAHNE 3: kafe — salon fotoğrafı ve üstünde donanım işaretleri -->
-      <section class="scene s-cafe" id="kafe" data-scene style="--h: 300">
-        <div class="stage">
-          <h2 class="tag"><span>03</span> İnternet kafe</h2>
+          <div class="perde" aria-hidden="true"></div>
+          <canvas class="noktalar" aria-hidden="true" data-gorsel={parca.map((c) => `/assets/parca/${c.g}.webp`).join(',')} data-vip={`${priceVip} ₺`} data-gold={`${priceGold} ₺`}></canvas>
+          <h2 class="tag"><span>02</span> İnternet kafe</h2>
           <div class="tiers" role="group" aria-label="Masa türü">
             <button type="button" data-tier-pick="vip" aria-pressed="true">VIP masa</button>
             <button type="button" data-tier-pick="gold" aria-pressed="false">Gold masa</button>
           </div>
-          <div class="rig" aria-hidden="true">
-            <div class="rig-ph v">
-              <img src="/assets/kafe-vip.jpg" alt="" width="2400" height="1350" loading="lazy" />
-              {spots.map((c, i) => (
-                <div class="spot" data-side={c.side} style={`--i: ${i}; --x: ${c.x}%; --y: ${c.y}%`}><i>{i + 1}</i><p><b>{c.v}</b><span>{c.l}</span></p></div>
-              ))}
-            </div>
-            <div class="rig-ph g">
-              <img src="/assets/kafe-salon.jpg" alt="" width="2000" height="1500" loading="lazy" />
-              {spots.map((c, i) => (
-                <div class="spot" data-side={c.gside} style={`--i: ${i}; --x: ${c.gx}%; --y: ${c.gy}%`}><i>{i + 1}</i><p><b>{c.g}</b><span>{c.l}</span></p></div>
-              ))}
+          <div class="parcalar">
+            {parca.map((c) => (
+              <div class="parca">
+                <img src={`/assets/parca/${c.g}.webp`} alt="" width="420" height="420" loading="lazy" />
+                <p><b><span data-t="vip">{c.v}</span><span data-t="gold">{c.gv}</span></b><span data-t="vip">{c.a}</span><span data-t="gold">{c.ga}</span></p>
+              </div>
+            ))}
+            <div class="parca son">
+              <p><b>Otur, oyna.</b><span><span data-t="vip">VIP masanın</span><span data-t="gold">Gold masanın</span> saati <span class="ucret"><span data-t="vip">{priceVip} ₺</span><span data-t="gold">{priceGold} ₺</span></span></span></p>
+              <ul class="facts">{facts.map((c) => <li><b>{c.v}</b><span>{c.l}</span></li>)}</ul>
+              <div class="acts">
+                <a class="btn" href={whatsappLink('Merhaba, masa ayırtmak istiyorum.')} target="_blank" rel="noopener">Masa ayırt</a>
+                <a class="ghost" href="/kafe">Kafeyi gez</a>
+              </div>
             </div>
           </div>
-          <div class="rig-gap" aria-hidden="true"></div>
-          <ol class="rig-list">
-            {spots.map((c, i) => <li style={`--i: ${i}`}><b><span data-t="vip">{c.v}</span><span data-t="gold">{c.g}</span></b> <span>{c.l}</span></li>)}
-          </ol>
-          <ul class="facts">
-            {facts.map((c) => <li><b>{c.v}</b><span>{c.l}</span></li>)}
-          </ul>
           <p class="sr">Kurulu oyunlardan bazıları: {GAMES.join(', ')}.</p>
-          <div class="acts">
-            <a class="btn" href="/kafe">Kafeyi gez</a>
-            <a class="ghost" href={whatsappLink('Merhaba, masa ayırtmak istiyorum.')} target="_blank" rel="noopener">Masa ayırt</a>
-          </div>
         </div>
       </section>
 
-      <!-- SAHNE 4: yazılım — taslak çizilir, renklenir, üç cihaza yerleşir -->
+      <!-- SAHNE 4: yazılım — Sophram: taslak çizilir, renklenir, gerçek ürüne dönüşür ve üç cihaza yerleşir -->
       <section class="scene s-code" id="yazilim" data-scene style="--h: 300">
         <div class="stage">
-          <h2 class="tag"><span>04</span> Yazılım</h2>
+          <h2 class="tag"><span>03</span> Yazılım</h2>
           <p class="lede">Aklındaki fikri çalışan programa çeviriyoruz.</p>
           <ol class="steps3" aria-hidden="true"><li>Fikir</li><li>Tasarım</li><li>Çalışan ürün</li></ol>
           <div class="forge" aria-hidden="true">
             <div class="dev laptop">
               <span class="scr">
                 <svg viewBox="0 0 320 200">
-                  <defs>
-                    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="3.2" /></filter>
-                    <linearGradient id="heroG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F2A900" /><stop offset=".55" stop-color="#FF6A2B" /><stop offset="1" stop-color="#FF3D7F" /></linearGradient>
-                  </defs>
-                  <g class="ui">
-                    <rect width="320" height="200" fill="#0f1424" /><rect width="320" height="26" fill="#19213a" />
-                    <circle cx="16" cy="13" r="6" fill="#F2A900" /><rect x="230" y="11" width="20" height="4" rx="2" fill="#aab3cc" /><rect x="258" y="11" width="20" height="4" rx="2" fill="#aab3cc" /><rect x="286" y="11" width="20" height="4" rx="2" fill="#aab3cc" />
-                    <rect x="16" y="40" width="150" height="90" rx="8" fill="url(#heroG)" /><circle cx="124" cy="68" r="14" fill="#fff" fill-opacity=".85" /><path d="M16 130l46-44 34 28 28-20 42 36z" fill="#161B2B" fill-opacity=".55" />
-                    <rect x="182" y="45" width="118" height="10" rx="5" fill="#fff" /><rect x="182" y="63" width="108" height="6" rx="3" fill="#8f99b5" /><rect x="182" y="79" width="80" height="6" rx="3" fill="#8f99b5" />
-                    <rect x="182" y="100" width="72" height="24" rx="12" fill="#5B8CFF" /><rect x="200" y="110" width="36" height="4" rx="2" fill="#fff" />
-                    <g fill="#1b2442"><rect x="16" y="146" width="88" height="40" rx="8" /><rect x="116" y="146" width="88" height="40" rx="8" /><rect x="216" y="146" width="88" height="40" rx="8" /></g>
-                    <g fill="#5B8CFF"><rect x="26" y="156" width="22" height="6" rx="3" /><rect x="226" y="156" width="22" height="6" rx="3" /></g><rect x="126" y="156" width="22" height="6" rx="3" fill="#F2A900" />
-                    <g fill="#6f7a99"><rect x="26" y="170" width="60" height="4" rx="2" /><rect x="126" y="170" width="60" height="4" rx="2" /><rect x="226" y="170" width="60" height="4" rx="2" /></g>
-                  </g>
-                  <g class="wire" filter="url(#rough)"><path d="M0 26H320" pathLength="1" style="--i: 0" /><circle cx="16" cy="13" r="6" pathLength="1" style="--i: 1" /><path d="M230 13h20M258 13h20M286 13h20" pathLength="1" style="--i: 2" /><rect x="16" y="40" width="150" height="90" rx="4" pathLength="1" style="--i: 3" /><path d="M16 40L166 130M166 40L16 130" pathLength="1" style="--i: 4" /><path d="M182 50H300" pathLength="1" style="--i: 5" /><path d="M182 66H290" pathLength="1" style="--i: 6" /><path d="M182 82H262" pathLength="1" style="--i: 7" /><rect x="182" y="100" width="72" height="24" rx="6" pathLength="1" style="--i: 8" /><rect x="16" y="146" width="88" height="40" rx="4" pathLength="1" style="--i: 9" /><rect x="116" y="146" width="88" height="40" rx="4" pathLength="1" style="--i: 10" /><rect x="216" y="146" width="88" height="40" rx="4" pathLength="1" style="--i: 11" /></g>
+                  <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="2.2" /></filter></defs>
+                  <g class="ui"><rect x="0" y="0" width="320" height="200" rx="0" fill="#FBF7F0" /><rect x="0" y="17" width="320" height="0.6" rx="0" fill="#E6DDCB" /><circle cx="32" cy="7" r="3.6" fill="#C8913A" /><rect x="40" y="5" width="29" height="4.5" rx="2" fill="#24392F" /><rect x="76" y="7.5" width="150" height="2.4" rx="1.2" fill="#B9AE9F" /><rect x="258" y="4" width="36" height="9.6" rx="4.8" fill="#2F5A47" /><rect x="26" y="32" width="60" height="7" rx="3.5" fill="#DCE8DF" /><rect x="26" y="47" width="112" height="14" rx="3" fill="#24392F" /><rect x="26" y="67" width="96" height="14" rx="3" fill="#B4532A" /><rect x="26" y="83.5" width="98" height="1.8" rx="0" fill="#F0C987" /><rect x="187" y="40" width="101" height="2.6" rx="1.3" fill="#8B8074" /><rect x="187" y="47" width="101" height="2.6" rx="1.3" fill="#8B8074" /><rect x="187" y="54" width="99" height="2.6" rx="1.3" fill="#8B8074" /><rect x="187" y="64" width="55" height="12" rx="6" fill="#B4532A" /><rect x="245.4" y="64.2" width="47.6" height="11.6" rx="5.8" fill="none" stroke="#2F5A47" stroke-width=".6" /><rect x="26" y="96.5" width="268" height="110" rx="4" fill="#FFFFFF" /><rect x="26" y="96.5" width="268" height="10" rx="4" fill="#F5EEE0" /><rect x="26" y="106.5" width="39" height="94" rx="0" fill="#24392F" /><rect x="28.6" y="119" width="34" height="8" rx="2" fill="#F0C987" /><rect x="69.2" y="110.5" width="53.4" height="16.4" rx="3" fill="#F6DCCD" /><rect x="125" y="110.5" width="53.4" height="16.4" rx="3" fill="#DCE8DF" /><rect x="180.8" y="110.5" width="53.4" height="16.4" rx="3" fill="#F5E6BD" /><rect x="236.6" y="110.5" width="53.4" height="16.4" rx="3" fill="#FBF7F0" /><rect x="72.4" y="140.4" width="21.8" height="12.8" rx="2.4" fill="#B4532A" /><rect x="96" y="140.4" width="21.8" height="12.8" rx="2.4" fill="#F2E9DB" /><rect x="119.6" y="140.4" width="21.8" height="12.8" rx="2.4" fill="#B4532A" /><rect x="143.2" y="140.4" width="21.8" height="12.8" rx="2.4" fill="#F2E9DB" /><rect x="166.8" y="140.4" width="21.8" height="12.8" rx="2.4" fill="#FFFFFF" /><rect x="190.4" y="140.4" width="21.8" height="12.8" rx="2.4" fill="#B4532A" /><rect x="72.4" y="155" width="21.8" height="12.8" rx="2.4" fill="#F2E9DB" /><rect x="96" y="155" width="21.8" height="12.8" rx="2.4" fill="#B4532A" /><rect x="119.6" y="155" width="21.8" height="12.8" rx="2.4" fill="#2F5A47" /><rect x="143.2" y="155" width="21.8" height="12.8" rx="2.4" fill="#F2E9DB" /><rect x="166.8" y="155" width="21.8" height="12.8" rx="2.4" fill="#B4532A" /><rect x="190.4" y="155" width="21.8" height="12.8" rx="2.4" fill="#2F5A47" /><rect x="221.6" y="141" width="32" height="2" rx="1" fill="#A79C8E" /><rect x="221.6" y="147.6" width="34" height="2" rx="1" fill="#A79C8E" /><rect x="221.6" y="154.2" width="30" height="2" rx="1" fill="#A79C8E" /><rect x="221.6" y="160.8" width="31" height="2" rx="1" fill="#A79C8E" /><rect x="221.6" y="167.4" width="28" height="2" rx="1" fill="#A79C8E" /></g>
+                  <g class="wire" filter="url(#rough)"><path d="M0 17H320" pathLength="1" style="--i: 0" /><circle cx="32" cy="8" r="4" pathLength="1" style="--i: 1" /><path d="M76 9H226" pathLength="1" style="--i: 1" /><rect x="258" y="4" width="36" height="9" rx="4" pathLength="1" style="--i: 2" /><path d="M26 54H138" pathLength="1" style="--i: 3" /><path d="M26 74H122" pathLength="1" style="--i: 4" /><path d="M26 84H124" pathLength="1" style="--i: 4" /><path d="M187 41H288" pathLength="1" style="--i: 5" /><path d="M187 48H288" pathLength="1" style="--i: 5" /><path d="M187 55H270" pathLength="1" style="--i: 6" /><rect x="187" y="64" width="55" height="12" rx="5" pathLength="1" style="--i: 6" /><rect x="246" y="64" width="47" height="12" rx="5" pathLength="1" style="--i: 7" /><rect x="26" y="97" width="268" height="110" rx="4" pathLength="1" style="--i: 8" /><path d="M26 107H294" pathLength="1" style="--i: 9" /><path d="M65 107V200" pathLength="1" style="--i: 9" /><rect x="69" y="111" width="53" height="16" rx="3" pathLength="1" style="--i: 10" /><rect x="125" y="111" width="53" height="16" rx="3" pathLength="1" style="--i: 10" /><rect x="181" y="111" width="53" height="16" rx="3" pathLength="1" style="--i: 10" /><rect x="237" y="111" width="53" height="16" rx="3" pathLength="1" style="--i: 10" /><rect x="69" y="131" width="146" height="70" rx="3" pathLength="1" style="--i: 11" /><rect x="218" y="131" width="73" height="70" rx="3" pathLength="1" style="--i: 11" /><rect x="72.4" y="140.4" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="96" y="140.4" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="119.6" y="140.4" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="143.2" y="140.4" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="166.8" y="140.4" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="190.4" y="140.4" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="72.4" y="155" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="96" y="155" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="119.6" y="155" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="143.2" y="155" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="166.8" y="155" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /><rect x="190.4" y="155" width="21" height="12" rx="2" pathLength="1" style="--i: 12" /></g>
                 </svg>
+                <img class="real" src="/assets/sophram-site.webp" alt="" width="1280" height="800" loading="lazy" />
               </span>
               <b>Web sitesi</b>
             </div>
             <div class="dev phone">
               <span class="scr">
-                <svg viewBox="0 0 90 170">
-                  <rect width="90" height="170" fill="#0f1424" /><rect width="90" height="20" fill="#19213a" /><circle cx="12" cy="10" r="4.5" fill="#F2A900" /><rect x="66" y="8" width="14" height="4" rx="2" fill="#aab3cc" />
-                  <rect x="8" y="28" width="74" height="50" rx="7" fill="url(#heroG)" /><rect x="8" y="88" width="60" height="7" rx="3.5" fill="#fff" /><rect x="8" y="101" width="74" height="4" rx="2" fill="#8f99b5" /><rect x="8" y="110" width="50" height="4" rx="2" fill="#8f99b5" />
-                  <rect x="8" y="124" width="74" height="18" rx="9" fill="#5B8CFF" /><rect x="8" y="150" width="34" height="14" rx="5" fill="#1b2442" /><rect x="48" y="150" width="34" height="14" rx="5" fill="#1b2442" />
-                </svg>
+                <img src="/assets/sophram-telefon.webp" alt="" width="468" height="884" loading="lazy" />
               </span>
-              <b>Mobil uygulama</b>
+              <b>Telefonda</b>
             </div>
             <div class="dev pos">
               <span class="scr">
-                <svg viewBox="0 0 200 140">
-                  <rect width="200" height="140" fill="#0f1424" /><rect width="42" height="140" fill="#19213a" /><circle cx="21" cy="16" r="7" fill="#F2A900" />
-                  <g fill="#aab3cc"><rect x="9" y="38" width="24" height="4" rx="2" /><rect x="9" y="52" width="24" height="4" rx="2" /><rect x="9" y="66" width="24" height="4" rx="2" /><rect x="9" y="80" width="24" height="4" rx="2" /></g>
-                  <rect x="54" y="12" width="60" height="8" rx="4" fill="#fff" /><rect x="156" y="10" width="34" height="12" rx="6" fill="#5B8CFF" />
-                  <g><rect x="54" y="34" width="42" height="42" rx="7" fill="#17402f" /><rect x="102" y="34" width="42" height="42" rx="7" fill="#4a2a1c" /><rect x="150" y="34" width="42" height="42" rx="7" fill="#17402f" /><rect x="54" y="84" width="42" height="42" rx="7" fill="#4a2a1c" /><rect x="102" y="84" width="42" height="42" rx="7" fill="#17402f" /><rect x="150" y="84" width="42" height="42" rx="7" fill="#4a3b12" /></g>
-                  <g fill="#39d98a"><rect x="60" y="41" width="14" height="4" rx="2" /><rect x="156" y="41" width="14" height="4" rx="2" /><rect x="108" y="91" width="14" height="4" rx="2" /></g><g fill="#ff7a45"><rect x="108" y="41" width="14" height="4" rx="2" /><rect x="60" y="91" width="14" height="4" rx="2" /></g><rect x="156" y="91" width="14" height="4" rx="2" fill="#F2A900" />
-                </svg>
+                <img src="/assets/sophram-masalar.webp" alt="" width="690" height="483" loading="lazy" />
               </span>
-              <b>İşletme programı</b>
+              <b>Yönetim paneli</b>
             </div>
           </div>
-          <p class="case">Örnek: bir restoran için yazdığımız sipariş ve kasa programı bugün kullanılıyor. <a href="/projeler/restaurant-bill">Programı gör →</a></p>
+          <p class="case">Örnek: Sophram, geliştirdiğimiz restoran yönetim sistemi. <a href="/projeler/restaurant-bill">Sophram’ı incele →</a></p>
           <div class="acts">
             <a class="btn blue" href="/yazilim">Yazılıma git</a>
             <a class="ghost" href={whatsappLink('Merhaba, yazılım projem hakkında konuşmak istiyorum.')} target="_blank" rel="noopener">Projeni anlat</a>
@@ -225,7 +221,7 @@ const levels = [
 
       <!-- SON: sıra sende -->
       <section class="end" id="iletisim" data-end>
-        <p class="tag"><span>05</span> İletişim</p>
+        <p class="tag"><span>04</span> İletişim</p>
         <h2 class="glitch" data-text="Sıra sende.">Sıra sende.</h2>
         <div class="doors">
           <a class="door d1" href={SITE.mapsUrl} target="_blank" rel="noopener">
@@ -256,6 +252,9 @@ const levels = [
     </footer>
 
     <script>
+      import { map, css, rect, frame as kadraj, between, project, inv, at as nokta, seg, ease as yumusak, FOTO, V3, V4, V5, type Quad } from '../scripts/kamera';
+      import { parcalar } from '../scripts/parcalar';
+
       const root = document.documentElement;
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -286,50 +285,124 @@ const levels = [
       };
       requestAnimationFrame(fpsLoop);
 
+      // ---- açılış kamerası: p = 0'da VIP4'ün ekranı görüntüyü doldurur, p büyüdükçe kamera geri çekilir
+      const hero = document.querySelector<HTMLElement>('.s-hero')!;
+      const hs = hero.querySelector<HTMLElement>('.stage')!, foto = hero.querySelector<HTMLElement>('.foto')!, ekran = hero.querySelector<HTMLElement>('.ekran')!, yuz = hero.querySelector<HTMLElement>('.yuz')!;
+      const isiklar = [...hero.querySelectorAll<HTMLElement>('[data-isik]')];
+      const yanlar: Record<string, Quad> = { kafe: V3, yazilim: V5 };
+      hero.querySelectorAll<HTMLElement>('.yan').forEach((e) => { e.style.transform = css(map(rect(0, 0, 900, 570), yanlar[e.dataset.ekran!])); });
+      let VW = 0, VH = 0, EW = 0, EH = 0, bas: Quad, son: Quad, heroP = 0, dalis = false;
+      let ekranM = [1, 0, 0, 0, 1, 0, 0, 0, 1], kucuk = 1;   // ekranın görüntüdeki dönüşümü ve kaç kat küçüldüğü (logo çizimi kullanır)
+      const olc = () => {
+        VW = hs.clientWidth; VH = hs.clientHeight;
+        const dik = VW < VH;
+        EW = Math.max(VW, VH * 1.48); EH = EW / 1.48;   // monitörün fotoğraftaki oranı
+        ekran.style.width = EW + 'px'; ekran.style.height = EH + 'px';
+        yuz.style.width = VW + 'px'; yuz.style.height = VH + 'px';
+        bas = rect((VW - EW) / 2, (VH - EH) / 2, EW, EH);
+        // geniş ekranda kafe sahnesinin fotoğrafıyla aynı kadraj (geçişte fotoğraf yerinde durur); telefonda VIP4 ortada
+        const k = dik ? (VW * 0.52) / 494 : Math.max(VW / FOTO.w, VH / FOTO.h);
+        son = dik ? kadraj(V4, k, VW / 2 - 1030 * k, VH * 0.4 - 680 * k) : kadraj(V4, k, (VW - FOTO.w * k) / 2, (VH - FOTO.h * k) / 2);
+      };
+      const yerles = (m: number[]) => {
+        const q = project(m, V4);
+        foto.style.transform = css(m);
+        ekranM = map(rect(0, 0, EW, EH), q);
+        ekran.style.transform = css(ekranM);
+        kucuk = EW / Math.max(1, q[1][0] - q[0][0]);
+      };
+      const kamera = (p: number) => {
+        heroP = p;
+        if (dalis) return;
+        yerles(map(V4, between(bas, son, yumusak(seg(p, 0.015, 0.62)))));
+        isiklar.forEach((e) => e.classList.toggle('yanik', p >= +e.dataset.isik!));
+        hero.style.setProperty('--k', String(seg(p, 0, 0.04)));
+        hero.style.setProperty('--s', String(seg(p, 0.63, 0.71)));
+        hero.classList.toggle('uzak', p > 0.06);   // küçülen butonlar tıklanmaz
+        hero.classList.toggle('sec-acik', p > 0.63);
+      };
+      olc(); addEventListener('resize', () => { olc(); if (!dalis) kamera(heroP); });
+      kamera(0);
+
+      // ---- kafe sahnesi: kaydırma hangi parçada olduğumuzu belirler, çizimi aşağıdaki nokta döngüsü yapar
+      const cafeEl = document.querySelector<HTMLElement>('.s-cafe')!;
+      const parcaEl = [...cafeEl.querySelectorAll<HTMLElement>('.parca')];
+      const GEC = [[0.015, 0.145], [0.22, 0.3], [0.38, 0.46], [0.54, 0.62], [0.69, 0.77]];   // dönüşümlerin başladığı ve bittiği yerler
+      let kafeP = 0, kafeT = 0;
+      const kafe = (p: number) => {
+        kafeP = p;
+        kafeT = GEC.reduce((t, [a, b]) => t + seg(p, a, b), 0);
+        cafeEl.classList.toggle('acik', p > 0.001);   // açılışın üstünde bekler, sırası gelince görünür
+        cafeEl.classList.toggle('hazir', p > 0.07);
+        const k = Math.floor(kafeT), a = kafeT - k, n = a < 0.12 ? k - 1 : a > 0.62 ? k : -1;   // dönüşüm sürerken yazı yok: iki yazı üst üste binmez
+        parcaEl.forEach((e, i) => e.classList.toggle('on', i === n));
+      };
+
       // ---- sahneler: her sahnenin ilerlemesi --p'ye yazılır
       const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
-      const loadEl = document.querySelector<HTMLElement>('[data-load]');
       const levelLinks = [...document.querySelectorAll<HTMLElement>('[data-level]')];
       const levelTargets = levelLinks.map((a) => document.getElementById(a.dataset.level!));
       let vel = 0, lastY = scrollY;
 
-      const update = () => {
+      // Tekerlek sayfayı 100'er piksel atlatır; sahneler bu atlamayı aynen izlerse titrer.
+      // O yüzden --p hedefe her karede biraz yaklaşır (üstel yumuşatma), hareket kayar gibi olur.
+      const stages = scenes.map((s) => s.querySelector<HTMLElement>('.stage')!);
+      const cur: (number | null)[] = scenes.map(() => null);
+      let prev = 0;
+      const update = (now = performance.now()) => {
         const vh = innerHeight;
-        scenes.forEach((s) => {
+        const ease = 1 - Math.exp(-clamp(now - prev, 1, 50) / (fine ? 95 : 55));
+        prev = now;
+        let moving = false;
+        scenes.forEach((s, i) => {
           const r = s.getBoundingClientRect();
-          const p = clamp(-r.top / Math.max(1, r.height - vh));
-          s.style.setProperty('--p', p.toFixed(4));
-          if (s === scenes[0]) s.classList.toggle('deep', p > 0.9);   // siyah perde kapandıktan sonra dev fotoğraf katmanını bırak
+          // yükseklik sahnenin kendisinden okunur: telefonda adres çubuğu gizlenince innerHeight değişir, sahne sıçrardı
+          const goal = clamp(-r.top / Math.max(1, r.height - stages[i].offsetHeight));
+          const was = cur[i];
+          let p = was === null ? goal : was + (goal - was) * ease;
+          if (Math.abs(goal - p) < 0.0002) p = goal; else moving = true;
+          cur[i] = p;
+          if (p !== was) s.style.setProperty('--p', p.toFixed(5));
+          if (i === 0) kamera(p);
+          else if (i === 1) kafe(p);
           s.style.setProperty('--in', clamp(1 - r.top / vh).toFixed(4));
-          if (s === scenes[0] && loadEl) loadEl.textContent = Math.round(clamp((p - 0.5) / 0.42) * 100) + '%';
         });
         // seviye göstergesi: ekranın ortasındaki bölüm
-        let cur = 0;
-        levelTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= vh * 0.5) cur = i; });
-        levelLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+        let at = 0;
+        levelTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= vh * 0.5) at = i; });
+        levelLinks.forEach((a, i) => a.classList.toggle('on', i === at));
+        return moving;
       };
 
       if (calm) {
         levelLinks[0]?.classList.add('on');
       } else {
         let queued = false;
+        const step = (now: number) => { if (update(now)) requestAnimationFrame(step); else queued = false; };
         const ask = () => {
           vel += scrollY - lastY; lastY = scrollY;
-          if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); }
+          if (!queued) { queued = true; prev = performance.now() - 8; requestAnimationFrame(step); }
         };
         addEventListener('scroll', ask, { passive: true });
         addEventListener('resize', ask);
+        // sekmeye dönünce sahne yarım kalan hareketi oynatmaz, doğrudan bulunduğu yere oturur
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) { cur.fill(null); queued = false; ask(); } });
         update();
       }
 
-      // ---- giriş: yıldız tüneli → logo → içinden geçiş (zamana bağlı, yaklaşık 3 saniye)
-      // Her parçacığın üç hali var: tünelde uçan nokta, logodaki yeri, dağılırkenki yönü.
+      // logonun sayfadaki yeri ve boyu (CSS pikseli): giriş animasyonu ile canlı logo aynı yeri kullanır
+      const logoYeri = () => ({ x: VW / 2, y: VH * (VW < VH ? 0.36 : VH < 780 ? 0.365 : 0.38), S: Math.min(VW * 0.66, VH * (VH < 780 ? 0.47 : 0.53)) });
+      let vurus = -1e9;   // logonun yerine oturduğu an: canlı logo bu anda parlar
+      let hazirNoktalar: { x: number; y: number; amber: boolean; tw: number }[] | null = null;
+
+      // ---- giriş: yıldız tüneli → noktalar toplanır → logo yerine oturur ve parlar (yaklaşık 2 saniye)
+      // Her parçacığın iki hali var: tünelde uçan nokta ve logodaki yeri. Oturunca aynı noktaları canlı logo devralır.
       const intro = document.querySelector<HTMLElement>('[data-intro]');
       const wc = intro?.querySelector('canvas');
       const wx = wc?.getContext('2d');
       if (intro && wc && wx && root.classList.contains('booting')) {
-        const dpr = Math.min(devicePixelRatio || 1, 1.5);
-        const N = innerWidth < 700 ? 1400 : 3600;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const N = innerWidth < 700 ? 2600 : 7000;
         const ease = (t: number) => t * t * (3 - 2 * t);
         // logonun geometrisi (100×100 kutuda): iki kare ve kalın bir ok
         const logoPoint = (i: number): { x: number; y: number; amber: boolean } => {
@@ -351,11 +424,12 @@ const levels = [
           const ang = Math.random() * 6.283, rad = 0.25 + Math.random() * 1.6;
           return {
             sx: Math.cos(ang) * rad, sy: Math.sin(ang) * rad, sz: Math.random() * 2 + 0.05,   // tünel
-            tx: (g.x - 52) / 100, ty: (g.y - 50) / 100, tz: (Math.random() - 0.5) * 0.09,     // logo
+            tx: (g.x - 50) / 100, ty: (g.y - 50) / 100, tz: (Math.random() - 0.5) * 0.09,     // logo
             amber: g.amber, lag: Math.random() * 0.35, tw: Math.random() * 6.283,
           };
         });
-        const DUR = 3200;
+        hazirNoktalar = ps.map((q) => ({ x: q.tx, y: q.ty, amber: q.amber, tw: q.tw }));
+        const TOPLA = 1650, VUR = 2050;   // ms: noktalar toplandı, logo yerine oturdu
         let W = 0, H = 0, t0 = performance.now(), start = t0, done = false;
         const size = () => { W = wc.width = Math.round(innerWidth * dpr); H = wc.height = Math.round(innerHeight * dpr); };
         size();
@@ -363,29 +437,28 @@ const levels = [
         const finish = () => {
           if (done) return;
           done = true;
+          vurus = performance.now();
           root.classList.remove('booting');
           root.classList.add('play');
           intro.remove();
         };
         // tıklama, tuş ya da kaydırma girişi atlar
-        const skip = () => { start = Math.min(start, performance.now() - DUR * 0.72); };
+        const skip = () => { start = Math.min(start, performance.now() - VUR + 260); };
         ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((ev) => addEventListener(ev, skip, { once: true, passive: true }));
         const frame = (now: number) => {
           if (done) return;
           const dt = Math.min(50, now - t0) / 1000; t0 = now;
-          const T = (now - start) / DUR;
-          if (T >= 1) return finish();
-          const p = T;
-          const gather = clamp(T / 0.42), leave = ease(clamp((T - 0.68) / 0.32));
+          const t = now - start;
+          if (t >= VUR) return finish();
+          const gather = clamp(t / TOPLA), otur = clamp((t - TOPLA) / (VUR - TOPLA));
           const speed = 1.6 - gather;
-          // logo içinden geçilirken açılış alttan belirir ve harfler düşmeye başlar
-          if (T > 0.74) root.classList.add('play');
-          intro.style.opacity = String(1 - clamp((T - 0.78) / 0.22));
-          const S = Math.min(W, H) * 0.92, cx = W / 2, cy = H / 2;
-          const rot = (p - 0.5) * 0.9 + Math.sin(now / 1700) * 0.12, cr = Math.cos(rot), sr = Math.sin(rot);
+          // önce biraz büyük ve hafif dönük durur, sonra hızlanarak yerine oturur
+          const in3 = otur * otur * otur, bol = 1.13 - 0.13 * in3;
+          const yer = logoYeri(), S = Math.min(W, H) * 0.46, LS = yer.S * dpr;
+          const rot = (0.16 + (1 - gather) * 0.5) * (1 - in3), cr = Math.cos(rot), sr = Math.sin(rot);
           // tam silmek yerine hafifçe karart: noktalar arkalarında iz bırakır
           wx.globalCompositeOperation = 'source-over';
-          wx.fillStyle = `rgba(5, 6, 10, ${0.14 + gather * 0.5})`;
+          wx.fillStyle = `rgba(7, 8, 13, ${0.14 + gather * 0.5 + otur * 0.36})`;
           wx.fillRect(0, 0, W, H);
           wx.globalCompositeOperation = 'lighter';
           for (const q of ps) {
@@ -393,17 +466,15 @@ const levels = [
             if (q.sz < 0.05) q.sz += 2;
             const a = ease(clamp((gather - q.lag) / (1 - q.lag)));
             // logodaki yer: hafif dönüş derinlik hissi verir
-            const lx = q.tx * cr + q.tz * sr, lz = 1 + (-q.tx * sr + q.tz * cr) * 0.9, ly = q.ty;
-            let x = q.sx + (lx - q.sx) * a, y = q.sy + (ly - q.sy) * a, z = q.sz + (lz - q.sz) * a;
-            // çıkış: kamera logonun içinden geçer
-            z = z * (1 - leave) + 0.02 * leave + (1 - a) * 0;
-            const k = 1 / Math.max(0.03, z - leave * 0.6 * q.lag);
-            const px = cx + x * k * S * (a * 0.62 + (1 - a) * 0.5), py = cy + y * k * S * (a * 0.62 + (1 - a) * 0.5);
+            const tz = q.tz * (1 - in3), lx = q.tx * cr + tz * sr, lz = 1 + (-q.tx * sr + tz * cr) * 0.9, ly = q.ty;
+            const x = q.sx + (lx - q.sx) * a, y = q.sy + (ly - q.sy) * a, z = q.sz + (lz - q.sz) * a;
+            const k = 1 / Math.max(0.03, z), boy = a * LS * bol + (1 - a) * S;
+            const px = W / 2 + (yer.x * dpr - W / 2) * a + x * k * boy, py = H / 2 + (yer.y * dpr - H / 2) * a + y * k * boy;
             if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
-            const sz = Math.min(26, (1.5 + a * 0.2) * k * dpr * (1 + leave * 2));
-            const alpha = Math.min(1, (0.5 + a * 0.5) * (0.7 + 0.3 * Math.sin(now / 400 + q.tw)) * Math.min(1, k * 0.9)) * (1 - leave * 0.75);
+            const sz = Math.min(26, (1.5 + a * (q.amber ? 0.45 : 0.2)) * k * dpr);
+            const alpha = Math.min(1, (0.5 + a * 0.5) * (0.75 + 0.25 * Math.sin(now / 500 + q.tw)) * Math.min(1, k));
             wx.globalAlpha = alpha;
-            wx.fillStyle = q.amber ? '#FFB81F' : (a > 0.5 ? '#F4F5F8' : '#8FB0FF');
+            wx.fillStyle = q.amber ? '#F2A900' : (a > 0.5 ? '#E9ECF5' : '#8FB0FF');
             wx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
           }
           wx.globalAlpha = 1;
@@ -411,7 +482,7 @@ const levels = [
         };
         requestAnimationFrame(frame);
         // sekme arka plandaysa kareler çalışmaz; giriş takılı kalmasın
-        setTimeout(finish, DUR + 2500);
+        setTimeout(finish, VUR + 2500);
       } else {
         intro?.remove();
         root.classList.remove('booting');
@@ -468,53 +539,15 @@ const levels = [
         addEventListener('mousemove', (e) => {
           tx = e.clientX; ty = e.clientY;
           ring.classList.add('show');
-          ring.classList.toggle('hot', !!(e.target as HTMLElement).closest?.('a, button'));
+          ring.classList.toggle('hot', !!(e.target as HTMLElement).closest?.('a, button, .sec-acik .yan'));
         });
         const follow = () => { x += (tx - x) * 0.18; y += (ty - y) * 0.18; ring.style.transform = `translate(${x}px, ${y}px)`; requestAnimationFrame(follow); };
         requestAnimationFrame(follow);
       } else ring?.remove();
 
-      // ---- ikili tünel: monitörün içine girince siyah boşlukta 0'lar ve 1'ler üstüne doğru gelir
-      const tc = document.querySelector<HTMLCanvasElement>('.tunnel');
-      const heroEl = document.querySelector<HTMLElement>('.s-hero');
-      if (tc && heroEl && !calm) {
-        const tx = tc.getContext('2d')!;
-        const FAR = 12, NEAR = 0.5;
-        let TW = 0, TH = 0;
-        const tsize = () => { const d = Math.min(devicePixelRatio || 1, 1.5); TW = tc.clientWidth; TH = tc.clientHeight; tc.width = TW * d; tc.height = TH * d; tx.setTransform(d, 0, 0, d, 0, 0); };
-        tsize(); addEventListener('resize', tsize);
-        const bits = Array.from({ length: innerWidth < 700 ? 150 : 280 }, (_, i) => {
-          // ortayı boş bırak: yükleme çubuğu orada duruyor
-          const ang = Math.random() * 6.283, rad = 0.16 + Math.random() * 0.9;
-          return { x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, z: Math.random() * FAR, ph: Math.random() * 10, rate: 0.3 + Math.random() * 1.2, amber: i % 7 === 0 };
-        });
-        tx.textAlign = 'center'; tx.textBaseline = 'middle';
-        const tdraw = (now: number) => {
-          requestAnimationFrame(tdraw);
-          const p = parseFloat(heroEl.style.getPropertyValue('--p')) || 0;
-          if (p < 0.49 || p >= 1) return;
-          const t = now / 1000, cam = p * 34 + t * 0.5;
-          tx.fillStyle = '#05060a'; tx.fillRect(0, 0, TW, TH);
-          tx.textAlign = 'center'; tx.textBaseline = 'middle';
-          const span = Math.max(TW, TH) * 0.62;
-          for (const g of bits) {
-            const z = (((g.z - cam) % FAR) + FAR) % FAR;
-            if (z < NEAR) continue;
-            const a = Math.pow(1 - z / FAR, 1.6) * Math.min(1, (z - NEAR) * 2);
-            if (a < 0.02) continue;
-            const x = TW / 2 + (g.x * span) / z, y = TH / 2 + (g.y * span) / z;
-            if (x < -60 || x > TW + 60 || y < -60 || y > TH + 60) continue;
-            tx.font = `700 ${Math.min(110, 26 / z + 7).toFixed(1)}px ui-monospace, Consolas, Menlo, monospace`;
-            tx.fillStyle = g.amber ? `rgba(242,169,0,${a * 0.9})` : `rgba(214,222,240,${a * 0.6})`;
-            tx.fillText(Math.floor(t * g.rate + g.ph) % 2 ? '1' : '0', x, y);
-          }
-        };
-        requestAnimationFrame(tdraw);
-      }
-
-      // ---- canlı logo: ışık noktalarından oluşur; fareden kaçar, kaydırınca içinden geçilir
+      // ---- canlı logo: ışık noktalarından oluşur; fareden kaçar; kamera geri çekilince ekranda küçülür ama canlı kalır
       const lc = document.querySelector<HTMLCanvasElement>('.livelogo');
-      if (lc && !calm) {
+      if (lc) {
         const lx = lc.getContext('2d')!;
         const ldpr = Math.min(devicePixelRatio || 1, 2);
         const LN = innerWidth < 700 ? 2600 : 7000;
@@ -529,59 +562,157 @@ const levels = [
           if (up ? y > 50 : y < 50) return pt(i);
           return { x, y, amber: true };
         };
-        const dots = Array.from({ length: LN }, (_, i) => {
+        const dots = hazirNoktalar ? hazirNoktalar.map((g) => ({ hx: g.x, hy: g.y, x: g.x, y: g.y, vx: 0, vy: 0, amber: g.amber, tw: g.tw, d: 0.6 + Math.random() * 0.8 })) : Array.from({ length: LN }, (_, i) => {
           const g = pt(i);
           return { hx: (g.x - 50) / 100, hy: (g.y - 50) / 100, x: (g.x - 50) / 100 + (Math.random() - 0.5) * 0.9, y: (g.y - 50) / 100 + (Math.random() - 0.5) * 0.9, vx: 0, vy: 0, amber: g.amber, tw: Math.random() * 6.283, d: 0.6 + Math.random() * 0.8 };
         });
         // sayfa aşağıda açıldıysa (yenileme) noktalar baştan yerinde dursun
-        if (scrollY > 40) for (const q of dots) { q.x = q.hx; q.y = q.hy; }
-        let LW = 0, LH = 0, mx = -9, my = -9;
-        const lsize = () => { LW = lc.width = Math.round(innerWidth * ldpr); LH = lc.height = Math.round(innerHeight * ldpr); };
+        if (calm || scrollY > 40) for (const q of dots) { q.x = q.hx; q.y = q.hy; }
+        let LW = 0, LH = 0, mx = -9999, my = -9999;
+        const lsize = () => { LW = lc.width = Math.round(VW * ldpr); LH = lc.height = Math.round(VH * ldpr); };
         lsize();
         addEventListener('resize', lsize);
-        addEventListener('mousemove', (e) => { mx = e.clientX * ldpr; my = e.clientY * ldpr; });
-        const hero = scenes[0];
+        addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
         const ldraw = (now: number) => {
-          requestAnimationFrame(ldraw);
-          const p = parseFloat(hero.style.getPropertyValue('--p') || '0');
-          if (!root.classList.contains('play')) return;
-          if (p >= 0.7) {
-            // görünmezken de noktalar yuvasına oturmaya devam eder: yukarı dönünce logo dağınık çıkmasın
-            lx.clearRect(0, 0, LW, LH);
-            for (const q of dots) { q.vx = (q.vx + (q.hx - q.x) * 0.012 * q.d) * 0.9; q.vy = (q.vy + (q.hy - q.y) * 0.012 * q.d) * 0.9; q.x += q.vx; q.y += q.vy; }
-            return;
-          }
-          const k = clamp(p / 0.5), zoom = 1 + k * k * k * 26;
-          const cx = LW / 2, cy = LH * 0.4, S = Math.min(LW * 0.62, LH * 0.56), R = 110 * ldpr;
+          if (!calm) requestAnimationFrame(ldraw);
+          if (!calm && !root.classList.contains('play')) return;
+          if (heroP >= 0.995 || document.hidden) return;   // sonraki sahne üstünü örttü
+          // fare görüntüde, noktalar küçülmüş ekranda: fareyi ekranın içine çevir
+          const [ex, ey] = nokta(inv(ekranM), [mx, my]);
+          const fx = (ex - (EW - VW) / 2) * ldpr, fy = (ey - (EH - VH) / 2) * ldpr;
+          const yer = logoYeri(), cx = yer.x * ldpr, cy = yer.y * ldpr, S = yer.S * ldpr, R = 110 * ldpr * Math.min(2.4, kucuk);
+          const kalin = Math.min(4.2, Math.pow(kucuk, 0.92));   // ekran küçülünce noktalar kalınlaşır, logo sönmez
           lx.clearRect(0, 0, LW, LH);
-          lx.globalCompositeOperation = 'lighter';
-          for (const q of dots) {
+          lx.globalCompositeOperation = kucuk < 1.05 ? 'lighter' : 'source-over';   // küçükken üst üste binen noktalar toplanırsa sarı limona döner
+          const cok = kucuk > 2 ? dots.length >> 1 : dots.length;   // küçük logoda noktaların yarısı yeter
+          for (let n = 0; n < cok; n++) {
+            const q = dots[n];
             // yuvaya dönen yay + fareden kaçış (birim: logo kutusu)
             const px0 = cx + q.x * S, py0 = cy + q.y * S;
-            const ddx = px0 - mx, ddy = py0 - my, dist = Math.hypot(ddx, ddy);
+            const ddx = px0 - fx, ddy = py0 - fy, dist = Math.hypot(ddx, ddy);
             if (dist < R && dist > 0.01) { const f = (1 - dist / R) * 0.012; q.vx += (ddx / dist) * f; q.vy += (ddy / dist) * f; }
             q.vx += (q.hx - q.x) * 0.012 * q.d; q.vy += (q.hy - q.y) * 0.012 * q.d;
             q.vx *= 0.9; q.vy *= 0.9;
             q.x += q.vx; q.y += q.vy;
             const wob = Math.sin(now / 900 + q.tw) * 0.0035;
-            const px = cx + (q.x + wob) * S * zoom, py = cy + (q.y + wob) * S * zoom;
+            const px = cx + (q.x + wob) * S, py = cy + (q.y + wob) * S;
             if (px < -20 || px > LW + 20 || py < -20 || py > LH + 20) continue;
-            const sz = 1.7 * ldpr * (1 + k * 1.2) + (q.amber ? 0.25 * ldpr : 0);
-            lx.globalAlpha = (0.75 + 0.25 * Math.sin(now / 500 + q.tw)) * (1 - k) * (1 - k);
+            const sz = (1.7 + (q.amber ? 0.25 : 0)) * ldpr * kalin;
+            lx.globalAlpha = 0.75 + 0.25 * Math.sin(now / 500 + q.tw);
             lx.fillStyle = q.amber ? '#F2A900' : '#E9ECF5';
             lx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
           }
           lx.globalAlpha = 1;
+          // oturma anı: logo bir an tek parça parlar, çevresine ışık yayılır, sonra yine noktalara döner
+          const v = (now - vurus) / 900;
+          if (v >= 0 && v < 1) {
+            const son = (1 - v) * (1 - v) * (1 - v);
+            lx.save();
+            lx.globalCompositeOperation = 'lighter';
+            const hr = S * (0.35 + 1.5 * (1 - son)), h = lx.createRadialGradient(cx, cy, 0, cx, cy, hr);
+            h.addColorStop(0, `rgba(242,169,0,${0.34 * son})`); h.addColorStop(0.7, `rgba(242,169,0,${0.2 * son})`); h.addColorStop(1, 'rgba(242,169,0,0)');
+            lx.fillStyle = h; lx.fillRect(0, 0, LW, LH);
+            lx.globalCompositeOperation = 'source-over';
+            lx.translate(cx - S / 2, cy - S / 2); lx.scale(S / 100, S / 100);
+            lx.globalAlpha = Math.min(1, son * 1.25);
+            lx.fillStyle = '#FFFFFF'; lx.fillRect(6, 20, 22, 22); lx.fillRect(6, 58, 22, 22);
+            lx.strokeStyle = '#FFC233'; lx.lineWidth = 22; lx.lineJoin = 'miter'; lx.miterLimit = 10;
+            lx.beginPath(); lx.moveTo(44, 10); lx.lineTo(92, 50); lx.lineTo(44, 90); lx.stroke();
+            lx.restore();
+          }
         };
         requestAnimationFrame(ldraw);
       }
 
+      // ---- seçilen ekranın içine gir: kamera ekrana dalar, 0'lar ve 1'ler arasından geçilir, ilgili bölüm açılır
+      const gecis = document.querySelector<HTMLElement>('.gecis'), gc = gecis?.querySelector('canvas'), yuk = document.querySelector<HTMLElement>('[data-load]');
+      const dal = (hedef: string) => {
+        if (dalis || !gecis || !gc) return;
+        dalis = true;
+        const gx = gc.getContext('2d')!, d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, mavi = hedef === 'yazilim';
+        gc.width = w * d; gc.height = h * d; gx.setTransform(d, 0, 0, d, 0, 0);
+        const bits = Array.from({ length: w < 700 ? 150 : 280 }, (_, i) => { const a = Math.random() * 6.283, r = 0.16 + Math.random() * 0.9; return { x: Math.cos(a) * r, y: Math.sin(a) * r, z: Math.random() * 12, ph: Math.random() * 10, renkli: i % 4 === 0 }; });
+        const q = yanlar[hedef], ilk = project(map(V4, between(bas, son, yumusak(seg(heroP, 0.015, 0.62)))), q);
+        // telefonda ekranın tamamı değil, üstündeki kelime ortalanır
+        const gen = VW * 1.5, dolu = VW < VH ? rect(VW / 2 - gen * (mavi ? 0.5 : 0.335), VH * 0.4 - gen * 0.19, gen, gen / 1.48) : rect((VW - EW) / 2, (VH - EH) / 2, EW, EH);
+        const t0 = performance.now(), DAL = 850, TUN = 1150, CIK = 450;
+        let vardi = false;
+        hero.classList.add('daliyor'); gecis.dataset.hedef = hedef;
+        const kare = (now: number) => {
+          const t = now - t0;
+          if (!vardi) yerles(map(q, between(ilk, dolu, yumusak(Math.min(1, t / DAL)))));
+          const giris = seg(t, DAL * 0.62, DAL), l = yumusak(seg(t, DAL * 0.8, DAL + TUN * 0.9));
+          gecis.style.opacity = String(giris * (1 - seg(t, DAL + TUN, DAL + TUN + CIK)));
+          gecis.style.setProperty('--l', String(l)); if (yuk) yuk.textContent = Math.round(l * 100) + '%';
+          gx.fillStyle = '#05060a'; gx.fillRect(0, 0, w, h); gx.textAlign = 'center'; gx.textBaseline = 'middle';
+          const cam = Math.pow(t / 1000, 1.6) * 5, span = Math.max(w, h) * 0.62;
+          if (giris > 0) for (const b of bits) {
+            const z = (((b.z - cam) % 12) + 12) % 12; if (z < 0.5) continue;
+            const a = Math.pow(1 - z / 12, 1.6) * Math.min(1, (z - 0.5) * 2), x = w / 2 + (b.x * span) / z, y = h / 2 + (b.y * span) / z;
+            if (a < 0.02 || x < -60 || x > w + 60 || y < -60 || y > h + 60) continue;
+            gx.font = `700 ${Math.min(110, 26 / z + 7).toFixed(1)}px ui-monospace, Consolas, Menlo, monospace`;
+            gx.fillStyle = b.renkli ? (mavi ? `rgba(120,160,255,${a})` : `rgba(242,169,0,${a})`) : `rgba(214,222,240,${a * 0.6})`;
+            gx.fillText(Math.floor(t / 300 + b.ph) % 2 ? '1' : '0', x, y);
+          }
+          if (!vardi && t >= DAL + 120) {   // ekran kapalıyken bölüme atla
+            vardi = true;
+            const e = document.getElementById(hedef)!;
+            scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+            cur.fill(null); dalis = false; hero.classList.remove('daliyor'); update(); dalis = true;
+            history.replaceState(null, '', '#' + hedef);
+          }
+          if (t < DAL + TUN + CIK) requestAnimationFrame(kare);
+          else { dalis = false; gecis.style.opacity = '0'; kamera(heroP); }
+        };
+        requestAnimationFrame(kare);
+      };
+      if (!calm) {
+        document.querySelectorAll<HTMLAnchorElement>('[data-git]').forEach((a) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); dal(a.dataset.git!); }));
+        hero.querySelectorAll<HTMLElement>('.yan').forEach((e) => e.addEventListener('click', () => { if (hero.classList.contains('sec-acik')) dal(e.dataset.ekran!); }));
+      }
+
+      // ---- kafe sahnesinin noktaları: logo ekrandan kalkar, masanın parçalarına dönüşür
+      const nc = cafeEl.querySelector<HTMLCanvasElement>('.noktalar')!;
+      let sahne: Awaited<ReturnType<typeof parcalar>> = null;
+      const logoNoktasi = (i: number) => {
+        // ekrandaki logo (100x100 kutuda) → sayfa → VIP4'ün ekranı
+        let x = 0, y = 0; const amber = i % 5 > 1, u = Math.random(), v = Math.random();
+        if (!amber) { x = 6 + u * 22; y = (i % 5 ? 20 : 58) + v * 22; }
+        else { const ust = Math.random() < 0.5, t = u; x = 44 + 48 * t; y = (ust ? 10 + 40 * t : 90 - 40 * t) + (v - 0.5) * 24; }
+        const Y = logoYeri(), m = map(rect(0, 0, EW, EH), son);
+        const [px, py] = nokta(m, [Y.x + ((x - 50) / 100) * Y.S + (EW - VW) / 2, Y.y + ((y - 50) / 100) * Y.S + (EH - VH) / 2]);
+        return { x: px, y: py, amber };
+      };
+      const parcaYeri = () => {
+        if (VW < VH || VW < 900) {   // telefonda parça başlığın altında kalır; ücret, altındaki bilgilere yer açmak için biraz yukarıda
+          const s = Math.min(VW * 0.88, VH * 0.43), y = Math.max(VH * 0.43, 180 + s / 2);
+          return { x: VW / 2, y: y + (VH * 0.42 - y) * seg(kafeT, 4, 5), s };
+        }
+        return { x: VW * 0.69, y: VH * 0.535, s: Math.min(VW * 0.46, VH * 0.74) };
+      };
+      if (!calm) parcalar(nc, nc.dataset.gorsel!.split(','), innerWidth < 700 ? 11000 : 26000).then((z) => {
+        if (!z) { cafeEl.classList.add('resimli'); return; }   // WebGL yoksa görsellerin kendisi görünür
+        sahne = z;
+        z.ucret(nc.dataset[cafeEl.dataset.tier === 'gold' ? 'gold' : 'vip']!);
+        const boy = () => { z.boyut(VW, VH); z.logo(logoNoktasi); };
+        boy(); addEventListener('resize', boy);
+        let mx = -9999, my = -9999;
+        if (fine) addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+        const dongu = (now: number) => {
+          requestAnimationFrame(dongu);
+          if (kafeP <= 0.001 || document.hidden || cafeEl.getBoundingClientRect().bottom < 0) return;
+          z.ciz({ t: kafeT, yer: parcaYeri(), mx, my, guc: logoYeri().S, now, gorunur: seg(kafeP, 0.001, 0.02) });
+        };
+        requestAnimationFrame(dongu);
+      }).catch(() => cafeEl.classList.add('resimli'));
+
       // ---- VIP / Gold masa geçişi
-      const cafeEl = document.querySelector<HTMLElement>('.s-cafe');
       const tierBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-tier-pick]')];
       tierBtns.forEach((b) => b.addEventListener('click', () => {
-        cafeEl?.setAttribute('data-tier', b.dataset.tierPick!);
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        cafeEl.setAttribute('data-tier', b.dataset.tierPick!);
         tierBtns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        sahne?.ucret(nc.dataset[b.dataset.tierPick!]!);
       }));
     </script>
   </body>
@@ -617,6 +748,9 @@ const levels = [
   html.booting .intro { position: fixed; inset: 0; z-index: 300; display: block; background: var(--black); }
   .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   html.booting { overflow: hidden; }
+  /* yan parçalar logo oturduktan sonra yumuşakça gelir */
+  .dust, .levels, .kaydir-ic { transition: opacity .9s ease .5s; }
+  html.booting :is(.dust, .levels, .kaydir-ic) { opacity: 0; }
 
   /* ---------- sabit katmanlar ---------- */
   .dust { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
@@ -625,7 +759,7 @@ const levels = [
   .ring.show { opacity: .9; }
   .ring.hot { left: -32px; top: -32px; width: 64px; height: 64px; background: rgba(242, 169, 0, .16); }
 
-  .hud { position: fixed; inset: 10px 10px auto 10px; z-index: 100; display: flex; align-items: center; gap: 22px; height: var(--hud); padding: 0 12px 0 6px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; background: rgba(11, 14, 23, .62); backdrop-filter: blur(16px); transform: translateY(-140%); transition: transform .9s cubic-bezier(.2, .8, .2, 1) .5s; }
+  .hud { position: fixed; inset: 10px 10px auto 10px; z-index: 100; display: flex; align-items: center; gap: 22px; height: var(--hud); padding: 0 12px 0 6px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; background: rgba(11, 14, 23, .62); backdrop-filter: blur(16px); transform: translateY(-140%); transition: transform .9s cubic-bezier(.2, .8, .2, 1) .25s; }
   html.play .hud, html:not(.js) .hud { transform: none; }
   .logo img { width: auto; height: 50px; }
   .meters { display: flex; gap: 22px; margin-right: auto; padding-left: 18px; border-left: 1px solid rgba(255, 255, 255, .12); }
@@ -642,14 +776,22 @@ const levels = [
 
   .levels { position: fixed; right: 16px; top: 50%; z-index: 90; display: grid; gap: 14px; transform: translateY(-50%); }
   .levels a { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-family: var(--head); font-size: 12px; letter-spacing: .1em; text-decoration: none; color: rgba(244, 245, 248, .4); transition: color .3s ease; }
-  .levels span { opacity: 0; transform: translateX(8px); transition: opacity .3s ease, transform .3s ease; text-transform: uppercase; }
+  .levels span { padding: 3px 9px; border-radius: 6px; background: rgba(5, 6, 10, .85); opacity: 0; transform: translateX(8px); transition: opacity .3s ease, transform .3s ease; text-transform: uppercase; pointer-events: none; }
   .levels b { position: relative; padding-right: 22px; }
   .levels b::after { content: ''; position: absolute; right: 0; top: 50%; width: 14px; height: 2px; background: currentColor; transition: width .3s ease; transform-origin: right; }
   .levels a:hover, .levels a.on { color: var(--amber); }
-  .levels a:hover span, .levels a.on span { opacity: 1; transform: none; }
+  .levels a:is(:hover, :focus-visible) span { opacity: 1; transform: none; }
 
   /* ---------- sahne iskeleti ---------- */
   .scene { --p: 0; position: relative; height: calc(var(--h) * 1svh); }
+  /* sonraki sahne, önceki daha ekranda dururken üstüne kayar: arada boş siyah ekran kalmaz */
+  .s-code { margin-top: -60svh; }
+  .s-code::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 46svh; background: linear-gradient(transparent, var(--deep)); pointer-events: none; }
+  /* kafe, açılışın son karesinin tam üstünde başlar: salon kararırken noktalar ekrandan kalkar */
+  .s-cafe { margin-top: -160svh; }
+  html.js .s-cafe:not(.acik) > .stage { visibility: hidden; }
+  .s-cafe { pointer-events: none; } .s-cafe.hazir { pointer-events: auto; }
+  .durak { position: absolute; top: 80svh; }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
   .tag { display: flex; align-items: baseline; gap: 14px; font-family: var(--head); font-weight: 700; font-size: clamp(30px, 4.6vw, 68px); line-height: 1; letter-spacing: -.01em; }
   .tag span { font-size: 14px; font-weight: 600; letter-spacing: .16em; color: var(--amber); }
@@ -662,154 +804,128 @@ const levels = [
   .ghost { border: 1.5px solid rgba(255, 255, 255, .32); background: rgba(5, 6, 10, .4); backdrop-filter: blur(8px); }
   .ghost:hover { border-color: var(--white); }
 
-  /* ---------- sahne 1: ekranın içine dalış ---------- */
-  .s-hero {
-    --k: clamp(0, var(--p) / .34, 1);                 /* cümlenin sönmesi */
-    --g: clamp(0, (var(--p) - .42) / .3, 1);          /* yükleme yazısının belirmesi */
-    --b: clamp(0, (var(--p) - .68) / .2, 1);          /* kararma */
-    --l: clamp(0, (var(--p) - .5) / .42, 1);          /* yükleme çubuğu */
-    --o: clamp(0, (var(--p) - .93) / .07, 1);         /* yükleme yazısının sönmesi */
-  }
-  .s-hero .stage { background: radial-gradient(50% 46% at 50% 40%, rgba(242, 169, 0, .15), transparent 70%), radial-gradient(40% 40% at 32% 46%, rgba(91, 140, 255, .1), transparent 70%); }
-  .s-hero :is(.black, .load, .scroll) { pointer-events: none; }
-  /* logonun arkasında kafenin gerçek salonu; logonun içinden geçilir, sonra öndeki ekrana girilir */
-  .photo { position: absolute; inset: 0; z-index: -3; transform-origin: 72% 52%; transform: scale(calc(1 + var(--p) * var(--p) * 11)); }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-  /* karartma filtreyle değil üstteki siyah katmanla yapılır: 12 kat büyüyen bir görüntüde filtre, tarayıcının çizim belleğini taşırıp ekranı bozuyordu */
-  .photo::after { content: ''; position: absolute; inset: 0; --lit: clamp(0, (var(--p) - .14) / .36, 1); background: var(--black); opacity: calc(.74 - var(--lit) * .3); }
-  .livelogo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-  .s-hero.deep :is(.photo, .livelogo) { visibility: hidden; }
-  @media (max-aspect-ratio: 1/1) {
-    .photo { transform-origin: 50% 54%; }
-    .photo img { object-position: 84% 50%; }
-  }
-  .lead { position: absolute; left: var(--pad); right: var(--pad); bottom: 15svh; text-align: center; opacity: calc(1 - var(--k) * 2); transform: translateY(calc(var(--k) * 60px)); text-shadow: 0 2px 24px #000, 0 0 60px #000; }
-  .kicker { font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.2vw, 18px); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
-  h1 { max-width: 24ch; margin: 10px auto 0; font-family: var(--head); font-weight: 600; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.12; text-wrap: balance; }
-  html.js .lead { transition: clip-path 1s cubic-bezier(.7, 0, .2, 1) 1s; clip-path: inset(0 50% 0 50%); }
-  html.play .lead { clip-path: inset(-20% -5% -20% -5%); }
-  .scroll { position: absolute; left: 50%; bottom: 5svh; display: grid; justify-items: center; gap: 8px; transform: translateX(-50%); font-family: var(--head); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); opacity: calc(1 - var(--k) * 4); }
-  .scroll i { width: 1.5px; height: 40px; background: linear-gradient(var(--amber), transparent); animation: fall 1.6s ease-in-out infinite; transform-origin: top; }
-  @keyframes fall { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1) translateY(40px); opacity: 0; } }
-  .black { position: absolute; inset: 0; background: var(--black); opacity: var(--b); }
-  /* monitörün camından geçince: siyah boşlukta 0'lar ve 1'ler. çizimi script yapar, görünürlüğü --p belirler */
-  .tunnel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: calc(clamp(0, (var(--p) - .5) / .14, 1) * (1 - var(--o))); }
-  .load { position: absolute; left: 50%; top: 50%; width: min(420px, 78vw); transform: translate(-50%, -50%); opacity: calc(var(--g) * (1 - var(--o))); font-family: var(--head); letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 0 18px var(--black), 0 0 6px var(--black); }
-  .load p { display: flex; justify-content: space-between; font-size: 14px; }
-  .load b { color: var(--amber); font-variant-numeric: tabular-nums; }
-  .load i { display: block; height: 6px; margin-top: 12px; border: 1px solid rgba(255, 255, 255, .5); padding: 1px; }
-  .load i::after { content: ''; display: block; height: 100%; background: var(--amber); transform-origin: left; transform: scaleX(var(--l)); box-shadow: 0 0 16px var(--amber); }
+  /* ---------- sahne 1: ekrandan salona ---------- */
+  .s-hero .stage { background: var(--black); }
+  .foto, .ekran { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .foto { width: 2400px; height: 1350px; }
+  .foto > * { position: absolute; left: 0; top: 0; max-width: none; }
+  .isik { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .isik.yanik { opacity: 1; animation: tutus .55s linear; }
+  .tavan, .tavan.yanik { transition: opacity .9s ease; animation: none; }
+  /* floresan gibi: bir iki kez kırpar, sonra yanar */
+  @keyframes tutus { 0% { opacity: 0; } 8% { opacity: .8; } 14% { opacity: .1; } 30% { opacity: .15; } 36% { opacity: .9; } 46% { opacity: .45; } 60%, 100% { opacity: 1; } }
+  .yan { width: 900px; height: 570px; transform-origin: 0 0; overflow: hidden; opacity: 0; transition: opacity .35s ease .25s, filter .25s ease; font-family: var(--head); color: var(--white); background: var(--black); }
+  .yan.yanik { opacity: 1; }
+  .sec-acik .yan { cursor: pointer; } .sec-acik .yan:hover { filter: brightness(1.25); }
+  .yan > :is(img, pre) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .yan > img { object-fit: cover; object-position: 60% 50%; opacity: .9; }
+  .yan::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(5, 6, 10, .9) 46%, rgba(5, 6, 10, .2) 80%); }
+  .yan > :is(.w, span) { position: relative; z-index: 2; display: block; }
+  .yan .w { --fs: 212px; width: max-content; margin: 58px 0 0 44px; }
+  .yan span { margin: 20px 0 0 48px; font-weight: 700; font-size: 60px; line-height: 1; }
+  .y-kodla { background: #0a1230; text-align: center; }
+  .y-kodla::before { background: radial-gradient(70% 60% at 50% 26%, rgba(6, 12, 36, .88) 30%, transparent); }
+  .y-kodla .w { --fs: 224px; margin: 54px auto 0; background-image: url('/assets/fill-kodla.svg'); } .y-kodla span { margin: 18px 0 0; }
+  .yan pre { height: auto; padding: 20px 34px; text-align: left; font: 600 27px/1.5 ui-monospace, Consolas, monospace; color: #7FA0F5; animation: aksin 22s linear infinite paused; }
+  .yan.yanik pre { animation-play-state: running; }
+  @keyframes aksin { to { transform: translateY(-50%); } }
 
-  /* ---------- sahne 2: mod seç ---------- */
-  .s-mode {
-    --q: calc(var(--p) + var(--in, 1) * .22);             /* sahne ekrana girerken de ilerler: boş gelmez */
-    --a: clamp(0, var(--q) / .38, 1);
-    --c: clamp(0, (var(--q) - .16) / .38, 1);
-    --t: clamp(0, var(--q) / .15, 1);
-    --z: clamp(0, (var(--p) - .76) / .24, 1);
+  .ekran { display: grid; place-items: center; overflow: hidden; background: #07080D; }
+  .yuz { position: relative; flex: none; }
+  .livelogo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .uzak .ekran { pointer-events: none; }
+  .lead { position: absolute; left: var(--pad); right: var(--pad); bottom: 10.5svh; text-align: center; }
+  .kicker { font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.2vw, 18px); letter-spacing: .04em; color: var(--amber); }
+  h1 { max-width: 24ch; margin: 8px auto 0; font-family: var(--head); font-weight: 600; font-size: clamp(24px, min(3.2vw, 5.2svh), 50px); line-height: 1.12; text-wrap: balance; }
+  .lead .acts { justify-content: center; margin-top: clamp(14px, 2.6svh, 26px); }
+  html.js .lead { transition: clip-path .9s cubic-bezier(.7, 0, .2, 1) .35s; clip-path: inset(0 50% 0 50%); }
+  html.play .lead { clip-path: inset(-20% -5% -20% -5%); }
+  .scroll { position: absolute; left: 50%; bottom: 2.4svh; translate: -50% 0; font-family: var(--head); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: var(--dim); opacity: calc(1 - var(--k, 0)); pointer-events: none; }
+  .kaydir-ic { display: flex; align-items: center; gap: 10px; }
+  .scroll i { width: 2px; height: 24px; background: linear-gradient(var(--amber), transparent); animation: fall 1.6s ease-in-out infinite; transform-origin: top; }
+  @keyframes fall { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); } }
+  .sec { position: absolute; inset: auto 0 0; display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 120px var(--pad) clamp(24px, 5svh, 56px); background: linear-gradient(0deg, rgba(5, 6, 10, .94) 20%, transparent); opacity: var(--s, 0); visibility: hidden; pointer-events: none; }
+  .sec-acik .sec { visibility: visible; } .sec a { pointer-events: auto; }
+  .sec h2 { font-family: var(--head); font-weight: 700; font-size: clamp(30px, 4.2vw, 66px); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+  .sec .btn { justify-content: center; min-width: 136px; }
+  .daliyor .sec { opacity: 0; transition: opacity .25s ease; }
+  @media (max-aspect-ratio: 1/1) {
+    /* telefonda fotoğraf ortada bir bant: üstü altı karanlığa karışır, seçim alttaki iki büyük düğmede */
+    .foto { -webkit-mask: linear-gradient(180deg, transparent 2%, #000 22%, #000 84%, transparent); mask: linear-gradient(180deg, transparent 2%, #000 22%, #000 84%, transparent); }
+    h1 { font-size: clamp(26px, 7.4vw, 52px); }
+    .lead { bottom: 13svh; } .scroll { bottom: 4svh; }
+    .sec { flex-direction: column; align-items: stretch; background: none; padding-bottom: 8svh; }
+    .sec .btn { flex: 1; min-height: 64px; font-size: 20px; }
   }
-  .s-mode .stage { display: grid; grid-template-rows: auto 1fr; gap: clamp(18px, 3svh, 36px); padding: calc(var(--hud) + 34px) var(--pad) clamp(24px, 5svh, 56px); }
-  .s-mode .tag { opacity: calc(var(--t) * (1 - var(--z))); transform: translateY(calc((1 - var(--t)) * 30px)); }
-  /* üst üste iki dev kelime; harflerin içinde o işin deseni akar */
-  .bands { display: flex; flex-direction: column; min-height: 0; }
-  .band { --col: var(--amber); position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: clamp(16px, 3vw, 56px); text-decoration: none; color: var(--white); outline: none; transition: flex-grow .6s cubic-bezier(.2, .9, .2, 1); }
-  /* çıkışta iki kelime eşit davranır: geldikleri yöne geri çekilir (OYNA sola, KODLA sağa), çizgi kapanır */
-  .b-play { opacity: calc(var(--a) * (1 - var(--z) * 1.6)); transform: translateX(calc((1 - var(--a)) * -60vw - var(--z) * 45vw)); }
-  .b-code { --col: var(--blue); opacity: calc(var(--c) * (1 - var(--z) * 1.6)); transform: translateX(calc((1 - var(--c)) * 60vw + var(--z) * 45vw)); }
+
+  /* ---------- ekranın içine geçiş ---------- */
+  .gecis { --col: var(--amber); position: fixed; inset: 0; z-index: 95; opacity: 0; pointer-events: none; }
+  .gecis[data-hedef='yazilim'] { --col: var(--blue); }
+  .gecis canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .load { position: absolute; left: 50%; top: 50%; width: min(420px, 78vw); transform: translate(-50%, -50%); font-family: var(--head); font-weight: 600; text-shadow: 0 0 18px var(--black), 0 0 6px var(--black); }
+  .load p { display: flex; justify-content: space-between; font-size: 16px; }
+  .load b { color: var(--col); font-variant-numeric: tabular-nums; }
+  .load i { display: block; height: 6px; margin-top: 12px; border: 1px solid rgba(255, 255, 255, .5); padding: 1px; }
+  .load i::after { content: ''; display: block; height: 100%; background: var(--col); transform-origin: left; transform: scaleX(var(--l, 0)); }
+
+  /* ---------- desenli dev kelimeler (OYNA, KODLA, GEL, ANLAT) ---------- */
   .w { flex: none; font-family: var(--head); font-weight: 700; --fs: min(23vw, 31svh); font-size: var(--fs); line-height: .82; letter-spacing: -.03em; color: transparent; background: url('/assets/fill-oyna.svg') 0 0 / calc(var(--fs) * 2.46) calc(var(--fs) * .82) repeat; -webkit-background-clip: text; background-clip: text; transition: filter .4s ease, scale .6s cubic-bezier(.2, .9, .2, 1); transform-origin: 0 50%; }
-  .b-code .w { background-image: url('/assets/fill-kodla.svg'); transform-origin: 100% 50%; }
   @keyframes fill-run { to { background-position: calc(var(--fs) * -2.46) 0; } }
-  @media (prefers-reduced-motion: no-preference) { .w { animation: fill-run 26s linear infinite; } .b-code .w { animation-duration: 34s; animation-direction: reverse; } }
+  @media (prefers-reduced-motion: no-preference) { .w { animation: fill-run 26s linear infinite; } }
   .meta { display: grid; justify-items: start; gap: 8px; min-width: 0; }
-  .b-play .meta { justify-items: end; text-align: right; padding-right: clamp(0px, 5vw, 80px); }
   .meta i { padding: 4px 11px; border: 1.5px solid var(--col); border-radius: 8px; font-family: var(--head); font-style: normal; font-weight: 700; font-size: 13px; letter-spacing: .12em; color: var(--col); transition: background .25s ease, color .25s ease; }
   .meta strong { font-family: var(--head); font-weight: 700; font-size: clamp(24px, 3.2vw, 52px); line-height: 1; letter-spacing: -.01em; transition: color .25s ease; }
   .meta > span { color: var(--dim); font-size: clamp(14px, 1.2vw, 18px); }
   .meta em { display: inline-flex; align-items: center; gap: 12px; margin-top: 6px; font-family: var(--head); font-style: normal; font-weight: 700; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--col); }
   .meta em u { position: relative; width: 44px; height: 2px; background: var(--col); transition: width .3s ease; }
   .meta em u::after { content: ''; position: absolute; right: 0; top: -4px; width: 10px; height: 10px; border-top: 2px solid var(--col); border-right: 2px solid var(--col); transform: rotate(45deg); }
-  .rule { flex: none; position: relative; height: 1px; margin: clamp(4px, 1svh, 12px) 0; background: linear-gradient(90deg, var(--amber), rgba(255, 255, 255, .25), var(--blue)); opacity: calc(var(--c) * (1 - var(--z) * 4)); transform: scaleX(calc(var(--c) * (1 - var(--z) * 2.5))); }
-  .rule u { position: absolute; left: 50%; top: 50%; padding: 2px 14px; translate: -50% -50%; background: var(--black); font-family: var(--head); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--dim); }
-  .band:is(:hover, :focus-visible) { flex-grow: 1.45; }
-  .band:is(:hover, :focus-visible) .w { scale: 1.08; filter: brightness(1.12) saturate(1.15) drop-shadow(0 0 50px color-mix(in srgb, var(--col) 55%, transparent)); }
-  .band:is(:hover, :focus-visible) .meta strong { color: var(--col); }
-  .band:is(:hover, :focus-visible) .meta i { background: var(--col); color: var(--black); }
-  .band:is(:hover, :focus-visible) .meta em u { width: 84px; }
-  .bands:has(.band:is(:hover, :focus-visible)) .band:not(:hover, :focus-visible) .w { filter: grayscale(1) brightness(.45); }
-  .bands:has(.band:is(:hover, :focus-visible)) .band:not(:hover, :focus-visible) .meta { opacity: .4; }
   .meta { transition: opacity .3s ease; }
-  @media (max-width: 900px) {
-    .band { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; }
-    .b-code { flex-direction: column-reverse; align-items: flex-end; }
-    .b-code .meta { justify-items: end; text-align: right; }
-    .b-play .meta { justify-items: start; text-align: left; padding-right: 0; }
     .w { --fs: min(30vw, 19svh); }
     .meta { gap: 5px; } .meta em { display: none; }
-  }
+  @media (max-width: 900px) { .w { --fs: min(30vw, 19svh); } .meta { gap: 5px; } .meta em { display: none; } }
 
-  /* ---------- sahne 3: kafe — salon fotoğrafı ve üstünde donanımı gösteren işaretler ---------- */
-  .s-cafe {
-    --t: clamp(0, (var(--p) + var(--in, 1) * .3) / .12, 1);   /* sahne ekrana girerken hazır gelir */
-    --e: clamp(0, (var(--p) - .5) / .12, 1);
-    --s: clamp(0, (var(--p) - .78) / .1, 1);
-  }
-  .s-cafe .stage { display: grid; grid-template-rows: auto 1fr auto auto; gap: clamp(8px, 1.6svh, 18px); padding: calc(var(--hud) + 34px) var(--pad) clamp(24px, 5svh, 56px); background: var(--black); }
-  .s-cafe .tag { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); }
-  .s-cafe .acts { justify-content: center; opacity: calc(var(--e) * (1 - var(--s))); transform: translateY(calc((1 - var(--e)) * 24px)); }
-  .rig { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-  .rig-ph { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78svh); aspect-ratio: 16 / 9; transform: translate(-50%, -50%) scale(calc(1.1 - var(--t) * .1)); opacity: calc(var(--t) * (1 - var(--s))); }
-  .rig-ph img { width: 100%; height: 100%; object-fit: cover; }
-  .rig-ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5, 6, 10, .88), rgba(5, 6, 10, .5) 28%, rgba(5, 6, 10, .5) 62%, rgba(5, 6, 10, .94)); }
-  .spot { --d: clamp(0, (var(--p) + var(--in, 1) * .3 - .34 - var(--i) * .07) / .08, 1); position: absolute; left: var(--x); top: var(--y); z-index: 1; }
-  .spot i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 2px solid var(--amber); border-radius: 50%; background: rgba(5, 6, 10, .6); font-size: 0; scale: var(--d); box-shadow: 0 0 0 0 rgba(242, 169, 0, .5); }
-  .spot i::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--amber); }
-  .spot p { position: absolute; top: 0; display: grid; gap: 5px; width: max-content; max-width: 24ch; padding: 10px 16px 12px; translate: 0 -50%; opacity: var(--d); border-radius: 12px; background: rgba(5, 6, 10, .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 40px -10px #000; }
-  .spot p::before { content: ''; position: absolute; top: 50%; width: clamp(28px, 4vw, 64px); height: 2px; background: var(--amber); scale: var(--d) 1; }
-  .spot[data-side='l'] p { right: calc(clamp(28px, 4vw, 64px) + 22px); text-align: right; justify-items: end; }
-  .spot[data-side='l'] p::before { left: calc(100% + 8px); transform-origin: right; }
-  .spot[data-side='r'] p { left: calc(clamp(28px, 4vw, 64px) + 22px); }
-  .spot[data-side='r'] p::before { right: calc(100% + 8px); transform-origin: left; }
-  .spot b { font-family: var(--head); font-weight: 700; font-size: clamp(26px, 3.4vw, 54px); line-height: .95; letter-spacing: -.01em; color: var(--white); }
-  .spot p > span { font-size: clamp(13px, 1.1vw, 16px); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--amber); }
-  .spot[data-side='l'] p { border-right: 3px solid var(--amber); }
-  .spot[data-side='r'] p { border-left: 3px solid var(--amber); }
-  /* VIP / Gold: her masanın kendi fotoğrafı ve kendi işaretleri var */
-  .rig-ph.g { width: max(100vw, 133.34svh); aspect-ratio: 4 / 3; display: none; }
-  .s-cafe[data-tier='gold'] .rig-ph.v { display: none; }
-  .s-cafe[data-tier='gold'] .rig-ph.g { display: block; }
+  /* ---------- sahne 2: kafe — noktalar masanın parçalarına dönüşür ---------- */
+  .s-cafe { --t: clamp(0, (var(--p) - .05) / .05, 1); --kar: clamp(0, var(--p) / .075, 1); }
+  .s-cafe .stage { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; padding: calc(var(--hud) + 34px) var(--pad) clamp(24px, 5svh, 56px); }
+  .perde { position: absolute; inset: 0; z-index: -2; background: radial-gradient(46% 52% at 69% 54%, rgba(242, 169, 0, .09), transparent 75%), var(--black); opacity: var(--kar); }
+  .noktalar { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  .s-cafe .tag { opacity: var(--t); }
   .s-cafe [data-t='gold'], .s-cafe[data-tier='gold'] [data-t='vip'] { display: none; }
   .s-cafe[data-tier='gold'] [data-t='gold'] { display: inline; }
-  .tiers { position: absolute; z-index: 2; right: var(--pad); top: calc(var(--hud) + 40px); display: flex; padding: 4px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(5, 6, 10, .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: calc(var(--t) * (1 - var(--s))); }
-  .tiers button { padding: 9px 20px; border: 0; border-radius: 999px; background: none; font: 700 15px/1 var(--head); letter-spacing: .04em; color: var(--dim); cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .tiers { display: flex; margin-top: 18px; padding: 4px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(5, 6, 10, .7); opacity: var(--t); }
+  .tiers button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; font: 700 15px/1 var(--head); letter-spacing: .04em; color: var(--dim); cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .tiers button:hover { color: var(--white); }
   .tiers button[aria-pressed='true'] { background: var(--amber); color: var(--black); }
   .tiers button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
-  @media (prefers-reduced-motion: no-preference) { .spot i { animation: spot-ping 2.4s ease-out infinite; animation-delay: calc(var(--i) * .4s); } }
-  @keyframes spot-ping { 0% { box-shadow: 0 0 0 0 rgba(242, 169, 0, .55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(242, 169, 0, 0); } }
-  .rig-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 64px); opacity: calc(var(--e) * (1 - var(--s))); transform: translateY(calc((1 - var(--e)) * 24px)); }
-  .facts li { display: flex; align-items: baseline; gap: 10px; }
-  .facts b { font-family: var(--head); font-weight: 700; font-size: clamp(20px, 2.2vw, 34px); color: var(--amber); white-space: nowrap; }
-  .facts span { font-size: clamp(13px, 1.05vw, 16px); color: var(--dim); }
-  @media (max-aspect-ratio: 1/1) {
-    .s-cafe .stage { grid-template-rows: auto auto auto 1fr auto auto; }
-    .tiers { position: static; justify-self: start; }
-    .tiers button { padding: 8px 16px; font-size: 14px; }
-    .rig { position: relative; inset: auto; z-index: 0; border-radius: 14px; }
-    .rig-ph, .rig-ph.g { position: relative; left: auto; top: auto; width: 100%; transform: none; }
-    .rig-ph::after { background: rgba(5, 6, 10, .3); }
-    .rig-gap, .spot p { display: none; }
-    .spot i { left: -11px; top: -11px; width: 22px; height: 22px; display: grid; place-items: center; background: var(--amber); font-family: var(--head); font-style: normal; font-weight: 700; font-size: 12px; color: var(--black); }
-    .spot i::after { content: none; }
-    .rig-list { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: grid; align-content: center; gap: 8px; counter-reset: rig; }
-    .rig-list li { --d: clamp(0, (var(--p) + var(--in, 1) * .3 - .34 - var(--i) * .07) / .08, 1); display: flex; align-items: baseline; gap: 10px; opacity: var(--d); translate: calc((1 - var(--d)) * -20px) 0; counter-increment: rig; }
-    .rig-list li::before { content: counter(rig); flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--amber); font-family: var(--head); font-weight: 700; font-size: 11px; color: var(--black); translate: 0 -2px; }
-    .rig-list b { font-family: var(--head); font-weight: 700; font-size: 20px; white-space: nowrap; }
-    .rig-list span { font-size: 13px; color: var(--dim); } .rig-list b span { font-size: inherit; color: inherit; }
-    .facts { justify-content: flex-start; gap: 6px 18px; }
-    .facts b { font-size: 16px; } .facts span { font-size: 12px; }
+  .parcalar { position: relative; align-self: stretch; width: min(46vw, 640px); }
+  .parca { position: absolute; left: 0; right: 0; top: 50%; translate: 0 calc(-50% + 22px); opacity: 0; visibility: hidden; transition: opacity .18s ease, translate .5s cubic-bezier(.2, .8, .2, 1), visibility 0s .2s; }
+  .parca.on { opacity: 1; visibility: visible; translate: 0 -50%; transition-delay: .06s, .06s, 0s; }
+  .parca > img { display: none; }
+  .parca p { display: grid; gap: clamp(8px, 1.4svh, 16px); }
+  .parca p > b { font-family: var(--head); font-weight: 700; font-size: clamp(46px, 6.6vw, 116px); line-height: .95; letter-spacing: -.025em; white-space: nowrap; }
+  .parca p > span { font-family: var(--head); font-weight: 600; font-size: clamp(18px, 1.7vw, 28px); line-height: 1.25; color: var(--amber); }
+  .s-cafe[data-tier='gold'] .parca p > b:has(+ [data-t]) { font-size: clamp(42px, 5.4vw, 96px); }
+  html.js .s-cafe:not(.resimli) .ucret { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .facts { display: grid; gap: 10px; margin: clamp(18px, 3.4svh, 36px) 0; }
+  .facts li { display: flex; align-items: baseline; gap: 12px; }
+  .facts b { font-family: var(--head); font-weight: 700; font-size: clamp(20px, 1.9vw, 30px); white-space: nowrap; }
+  .facts li > span { font-size: clamp(14px, 1.1vw, 17px); color: var(--dim); }
+  /* WebGL yoksa noktaların yerine görselin kendisi */
+  .parca > img { mix-blend-mode: lighten; }
+  .resimli .parca > img { display: block; position: fixed; left: 69vw; top: 53svh; width: min(46vw, 74svh); translate: -50% -50%; }
+  @media (max-width: 899px), (max-aspect-ratio: 1/1) {
+    .perde { background: radial-gradient(80% 34% at 50% 43%, rgba(242, 169, 0, .09), transparent 75%), var(--black); }
+    .tiers { margin-top: 12px; }
+    .parcalar { width: 100%; }
+    .parca { top: auto; bottom: 3svh; translate: 0 22px; } .parca.on { translate: none; }
+    .parca p > b { font-size: clamp(40px, 13vw, 92px); } .s-cafe[data-tier='gold'] .parca p > b:has(+ [data-t]) { font-size: clamp(34px, 11.4vw, 84px); }
+    .parca:not(.son) { bottom: 9svh; }
+    .son p > b { font-size: clamp(32px, 9.4vw, 64px); }
+    .facts { gap: 4px; margin: 14px 0 16px; } .facts b { font-size: 18px; }
+    .resimli .parca > img { left: 50vw; top: 40svh; width: min(80vw, 42svh); }
   }
 
-  /* ---------- sahne 4: yazılım ---------- */
+  /* ---------- sahne 3: yazılım ---------- */
   .s-code {
     --t: clamp(0, (var(--p) + var(--in, 1) * .14) / .14, 1);        /* sahne girerken hazır gelir */
     --dr: clamp(0, (var(--p) + var(--in, 1) * .1 - .04) / .24, 1);  /* taslağın çizilmesi */
@@ -817,17 +933,17 @@ const levels = [
     --dv: clamp(0, (var(--p) - .56) / .2, 1);                       /* telefon ve kasa ekranının çıkması */
     --e: clamp(0, (var(--p) - .8) / .1, 1);
   }
-  .s-code .stage { display: grid; grid-template-rows: auto auto auto 1fr auto auto; justify-items: center; gap: clamp(8px, 1.6svh, 18px); padding: calc(var(--hud) + 24px) var(--pad) clamp(20px, 4svh, 52px); background: radial-gradient(70% 60% at 50% 60%, rgba(91, 140, 255, .2), transparent 70%), var(--deep); }
+  .s-code .stage { display: grid; grid-template-rows: auto auto auto 1fr auto auto; justify-items: center; gap: clamp(8px, 1.6svh, 18px); padding: calc(var(--hud) + 24px) var(--pad) clamp(20px, 4svh, 52px); background: linear-gradient(transparent 78%, var(--black)), radial-gradient(70% 60% at 50% 60%, rgba(91, 140, 255, .2), transparent 70%), var(--deep); }
   .s-code .tag { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); }
   .s-code .tag span { color: var(--blue); }
-  .lede { max-width: 30ch; font-family: var(--head); font-weight: 700; font-size: clamp(20px, 2.5vw, 38px); line-height: 1.1; letter-spacing: -.01em; color: var(--white); opacity: var(--t); text-align: center; }
+  .lede { max-width: 44ch; text-wrap: balance; font-family: var(--head); font-weight: 700; font-size: clamp(20px, 2.5vw, 38px); line-height: 1.1; letter-spacing: -.01em; color: var(--white); opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); text-align: center; }
   /* fikir → tasarım → çalışan ürün: hangi aşamadaysak o yanar */
   .steps3 { display: flex; align-items: center; gap: clamp(10px, 2vw, 26px); opacity: var(--t); font-family: var(--head); font-weight: 700; font-size: clamp(12px, 1.1vw, 15px); letter-spacing: .14em; text-transform: uppercase; }
   .steps3 li { --a: calc(1 - var(--f)); display: flex; align-items: center; gap: clamp(10px, 2vw, 26px); color: var(--white); opacity: calc(.3 + var(--a) * .7); }
   .steps3 li:nth-child(2) { --a: calc(var(--f) - var(--dv)); } .steps3 li:nth-child(3) { --a: var(--dv); }
   .steps3 li + li::before { content: ''; width: clamp(18px, 3vw, 44px); height: 2px; background: var(--blue); }
   /* cihazlar: ortada dizüstü (önce taslak çizilir, sonra renklenir), sonra arkasından telefon ve kasa ekranı çıkar */
-  .forge { position: relative; align-self: center; width: min(100%, 1080px, calc((100svh - 510px) * 2.1)); aspect-ratio: 2.1 / 1; opacity: var(--t); }
+  .forge { position: relative; align-self: center; width: min(100%, 1080px, calc((100svh - 440px) * 2.1)); aspect-ratio: 2.1 / 1; opacity: var(--t); }
   .dev { position: absolute; display: grid; justify-items: center; gap: clamp(6px, 1svh, 12px); }
   .dev .scr { display: block; width: 100%; overflow: hidden; border: clamp(4px, .5vw, 7px) solid #1d2439; border-radius: 12px; background: #0b0f1c; box-shadow: 0 40px 90px -30px rgba(91, 140, 255, .7); }
   .dev svg { display: block; width: 100%; height: auto; }
@@ -838,19 +954,20 @@ const levels = [
   .laptop b { order: 2; }
   .phone { left: 5%; bottom: 6%; width: 11.5%; opacity: var(--dv); transform: translateX(calc((1 - var(--dv)) * 170%)) scale(calc(.6 + var(--dv) * .4)); }
   .phone .scr { border-radius: clamp(10px, 1.4vw, 20px); }
-  .pos { right: 1%; bottom: 6%; width: 22%; opacity: var(--dv); transform: translateX(calc((1 - var(--dv)) * -120%)) scale(calc(.6 + var(--dv) * .4)); }
+  .pos { right: -5%; bottom: 2%; width: 30%; z-index: 3; opacity: var(--dv); transform: translateX(calc((1 - var(--dv)) * -120%)) scale(calc(.6 + var(--dv) * .4)); }
   .pos::after { content: ''; order: 1; width: 34%; height: clamp(8px, 1vw, 14px); margin-top: calc(clamp(6px, 1svh, 12px) * -1); background: linear-gradient(#2c3454, #151a2c); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
   .pos b { order: 2; }
-  .wire { fill: none; stroke: #dfe5f5; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: calc(1 - var(--f)); }
+  .wire { fill: none; stroke: #dfe5f5; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: calc(1 - var(--f)); }
   .wire > * { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, var(--dr) * 2.3 - var(--i) * .1, 1)); }
   .laptop .ui { opacity: var(--f); }
-  .case { max-width: 70ch; text-align: center; font-size: clamp(13px, 1.15vw, 16px); color: var(--dim); opacity: var(--e); }
+  .laptop .real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--dv); }
+  .case { max-width: 90ch; text-wrap: balance; text-align: center; font-size: clamp(13px, 1.15vw, 16px); color: var(--dim); opacity: var(--e); }
   .case a { color: var(--blue); font-weight: 600; white-space: nowrap; }
   @media (max-aspect-ratio: 1/1) {
     .forge { width: 100%; aspect-ratio: 1 / 1.17; }
     .laptop { left: 13%; width: 74%; }
-    .phone { left: 9%; bottom: 0; width: 17%; }
-    .pos { right: 6%; bottom: 0; width: 46%; }
+    .phone { left: 6%; bottom: 0; width: 17%; }
+    .pos { right: 2%; bottom: 0; width: 58%; }
     .lede { font-size: 20px; }
   }
   .s-code .acts { justify-content: center; opacity: var(--e); transform: translateY(calc((1 - var(--e)) * 24px)); }
@@ -879,7 +996,7 @@ const levels = [
   .door.d2 { --col: var(--blue); flex-direction: row-reverse; }
   .door .w { --fs: min(19vw, 25svh); transform-origin: 0 55%; }
   .door.d2 .w { background-image: url('/assets/fill-kodla.svg'); animation-duration: 34s; animation-direction: reverse; transform-origin: 100% 55%; }
-  .door .meta { flex: 0 1 34ch; }
+  .door .meta { flex: 0 1 44ch; }
   .door.d1 .meta { justify-items: end; text-align: right; }
   .door .meta > span { line-height: 1.45; }
   .door:is(:hover, :focus-visible) .w { scale: 1.06; filter: brightness(1.12) saturate(1.15) drop-shadow(0 0 50px color-mix(in srgb, var(--col) 55%, transparent)); }
@@ -906,17 +1023,24 @@ const levels = [
     .logo img { height: 42px; }
     .call { padding: 9px 12px; font-size: 14px; }
     .hud { gap: 12px; }
-    .s-code .acts .ghost, .s-cafe .acts .ghost { display: none; }
+    .acts { gap: 10px; }
+    .btn, .ghost { min-height: 50px; padding: 0 18px; font-size: 16px; }
   }
 
   /* hareket istemeyenler için: sahneler sabitlenmez, her şey yerinde durur */
   @media (prefers-reduced-motion: reduce) {
-    .dust, .crt, .ring, .intro, .scroll, .black, .tunnel, .load { display: none !important; }
-    .scene { height: auto; }
+    .dust, .crt, .ring, .intro, .scroll, .gecis, .sec, .foto { display: none !important; }
+    .scene { height: auto; margin-top: 0; }
     .stage { position: relative; height: auto; min-height: 80svh; }
-    .s-hero { --p: 0; }
+    .s-cafe .stage { min-height: 100svh; }
+    .s-hero .stage { min-height: 100svh; }
     .s-code { --p: 1; }
-    .s-mode, .s-cafe { --p: .7; }
+    .s-cafe { --p: 1; pointer-events: auto; } html.js .s-cafe:not(.acik) > .stage { visibility: visible; min-height: 0; }
+    .noktalar, .s-code::before { display: none; } .durak { top: 0; }
+    .parcalar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; width: 100%; margin-top: 32px; }
+    .parca, .parca.on { position: static; translate: none; opacity: 1; visibility: visible; } .parca > img, .resimli .parca > img { display: block; position: static; width: 240px; translate: none; }
+    .parca p > b, .s-cafe[data-tier='gold'] .parca p > b:has(+ [data-t]) { font-size: 40px; } .son { grid-column: 1 / -1; }
+    html.js .s-cafe:not(.resimli) .ucret { position: static; clip-path: none; }
     .hud { transform: none; transition: none; }
     html.js .lead { clip-path: none; transition: none; }
     .scroll i, .meters i.on { animation: none; }
