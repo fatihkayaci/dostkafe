@@ -41,6 +41,18 @@ export const GAMES = [
   'Euro Truck Simulator 2', 'Dead by Daylight', 'It Takes Two', 'Age of Empires 2', 'Mount & Blade: Warband', 'Zula',
 ];
 
+// Ana sayfadaki Oyunlar bölümü: türe göre dört kare ve altındaki liste.
+export const OYUNLAR = {
+  fps: ['Counter-Strike 2', 'Valorant', 'PUBG', 'Call of Duty', 'Apex Legends', 'Rainbow Six Siege'],
+  moba: ['Dota 2'],
+  yaris: ['Forza Horizon 5', 'Euro Truck Simulator 2'],
+  spor: ['eFootball 2024', 'FIFA 23'],
+  diger: [
+    'GTA V', 'Red Dead Redemption 2', 'Cyberpunk 2077', 'Rust', 'The Forest', 'Dead by Daylight', 'It Takes Two',
+    'Human Fall Flat', 'Age of Empires 2', 'Mount & Blade: Warband', 'Zula',
+  ],
+};
+
 export const CAFE_EXTRAS = [
   { t: 'Oyun hesabın yoksa sorun değil', d: 'Kafenin hesaplarıyla oturup doğrudan oynarsın.' },
   { t: 'Mutfak bizim', d: 'Tost ve atıştırmalıklar dışarıdan gelmiyor, burada hazırlanıyor.' },

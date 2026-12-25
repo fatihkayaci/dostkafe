@@ -15,6 +15,9 @@ npm run build    # çıktı: dist/  (hosting'e bu klasör yüklenir)
 | Telefon, adres, saatler, e-posta, sosyal medya | `src/data/site.ts` |
 | Renkler, fontlar, boşluklar | `src/styles/global.css` (`:root` token'ları) |
 | Kafe fiyatları, sistemler, menü, oyunlar | `src/pages/kafe.astro` (üstteki diziler) |
+| Ana sayfa: metinler | `src/pages/index.astro` |
+| Ana sayfa: ücretler ve oyun listesi | `src/data/home.ts` (`RIGS`, `OYUNLAR`) |
+| Ana sayfa: hareketler, stil, görsel ve videolar | `src/scripts/anasayfa.js`, `src/styles/anasayfa.css`, `public/assets/anasayfa/` |
 | Projeler | `src/content/projeler/*.md` |
 | Blog yazıları | `src/content/blog/*.md` (`draft: true` olanlar yayına çıkmaz) |
 | Görseller | `public/assets/` |
