@@ -175,7 +175,7 @@ const ISIK=[0.21,0.20,0.21,0.22,0.23,0.25,0.29,0.29,0.29,0.29,0.29,0.29,0.30,0.3
 // Yükleme sırası: 1) ilk resim  2) açılışın katmanları ve film  3) aşağıdaki bölümlerin resimleri.
 // HTML'de data-g="1" ve "2" olanlar sırası gelince iner. Dar ekranda filmin yalnız ortası olan küçük dosya kullanılır.
 const ilk=$('#ilk'),darmi=matchMedia('(max-aspect-ratio:58/100)'),yukle=g=>$$(`[data-g="${g}"]`).forEach(e=>{const y=e.dataset.src;if(y){delete e.dataset.src;e.tagName==='VIDEO'?e.poster=y:e.src=y}});
-const filmKoy=()=>{vid.classList.remove('hazir');delete vid.dataset.ad;delete vid.dataset.b;kaynak(vid,DOSYA+(darmi.matches?'adalar-dar.mp4':'adalar.mp4'))};
+const filmKoy=()=>{vid.classList.remove('hazir');delete vid.dataset.ad;delete vid.dataset.b;kaynak(vid,DOSYA+(darmi.matches?'kapi-film-dar.mp4':'kapi-film.mp4'))};
 // açılışın resimleri inince içerideki dünya canlanır (dunya.js); kart kaybolursa aynı resimler hareketsiz kalır
 let DN=null;function canlandir(){
   const yeni=ad=>{const i=new Image();i.src=DOSYA+ad;return i},R=[...dny,yeni('adalar-akis.webp'),yeni('adalar-egri.webp')];
