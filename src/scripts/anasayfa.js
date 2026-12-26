@@ -1,4 +1,4 @@
-// Ana sayfanın bütün hareketi: açılış filmi, kapıdan giriş, salonlar, maket, okçu, sayfa içi görünümler.
+import{dunyaKur}from'./dunya.js';
 // Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
 // ---- Değiştirmesi kolay bilgiler ----
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
@@ -61,7 +61,7 @@ let son=0,dt_=.016;
 const kaynak=(v,ad)=>{if(v.dataset.ad)return;v.dataset.ad=ad;v.addEventListener('error',async()=>{if(v.dataset.b)return;v.dataset.b=1;try{v.src=URL.createObjectURL(new Blob([await(await fetch(ad)).blob()],{type:'video/mp4'}))}catch(e){}});v.preload='auto';v.src=ad};
 const vv=$('#vv'),vkat=$('#vip'),vcaps=caps(vkat,'.cap');let vp=0,vdene=0;
 function vipTick(n){
-  const H=innerHeight;if(ust[VI]<H*2.5)kaynak(vv,DOSYA+'vip.mp4');
+  const H=innerHeight;if(ust[VI]<H*2.5){yukle(2);kaynak(vv,DOSYA+'vip.mp4')};
   const gor=ust[VI]<H*.1&&ort[VI]<1;if(gor&&!calm){if(vv.paused&&n>vdene){vdene=n+1500;vv.play().catch(()=>{})}}else if(!vv.paused)vv.pause();
   if(!gor)return;const t=cl((-ust[VI]-H)/(vkat.offsetHeight-2*H));vp=Math.abs(t-vp)>.5||calm?t:vp+(t-vp)*(1-Math.exp(-dt_/.12));fade(vcaps,vp);
   const W=vkat.clientWidth;if(W<H){const w=H*.72*16/9;yaz(vv,'transform',`translate3d(${(-(w-W)*(.3+.55*sm(vp))).toFixed(1)}px,0,0)`)}else yaz(vv,'transform','')
@@ -159,7 +159,7 @@ function camKir(){
 }
 let okOyn=false;
 function oyunTick(){
-  const H=innerHeight;if(ust[SV]<H&&sayfa==='ana'){kaynak(okb,DOSYA+'okcu-bekle.mp4');kaynak(oka,DOSYA+'okcu-ucus.mp4')}
+  const H=innerHeight;if(ust[SV]<H&&sayfa==='ana'){kaynak(okb,DOSYA+'okcu-bekle.mp4');kaynak(oka,DOSYA+'okcu-ucus.mp4');$$('#v-oyunlar img[loading]').forEach(e=>e.loading='eager')}
   const gor=ust[OY]<0&&ort[OY]<1,h=-ust[OY]/H,o=calm?+(h>.3):sm(cl((h-.36)/.3));
   const oyn=gor&&o>0&&!calm;if(oyn!==okOyn){okOyn=oyn;oyn?okb.play().catch(()=>{okOyn=false}):okb.pause()}
   if(!gor){if(OK.d)okBasa();return}
@@ -172,12 +172,25 @@ function oyunTick(){
 const perde=$('#perde'),ana=$('#ana'),vid=perde.querySelector('video'),isik=$('#isik'),yazi=$('#ad'),parla=$('#ad h1 span');
 // filmin parlaklığı, saniyede 7,5 örnek
 const ISIK=[0.21,0.20,0.21,0.22,0.23,0.25,0.29,0.29,0.29,0.29,0.29,0.29,0.30,0.31,0.31,0.31,0.31,0.32,0.31,0.31,0.32,0.31,0.32,0.31,0.31,0.31,0.31,0.32,0.31,0.31,0.30,0.30,0.31,0.30,0.30,0.30,0.29,0.31,0.29,0.29,0.24,0.24,0.24,0.25,0.27,0.27,0.28,0.29,0.29,0.29,0.28,0.27,0.27,0.25];
-const film_=DOSYA+'adalar.mp4';
-vid.addEventListener('error',async()=>{if(vid.dataset.b)return;vid.dataset.b=1;try{vid.src=URL.createObjectURL(new Blob([await(await fetch(film_)).blob()],{type:'video/mp4'}))}catch(e){}});
-vid.src=film_;let dene=0;
+// Yükleme sırası: 1) ilk resim  2) açılışın katmanları ve film  3) aşağıdaki bölümlerin resimleri.
+// HTML'de data-g="1" ve "2" olanlar sırası gelince iner. Dar ekranda filmin yalnız ortası olan küçük dosya kullanılır.
+const ilk=$('#ilk'),darmi=matchMedia('(max-aspect-ratio:58/100)'),yukle=g=>$$(`[data-g="${g}"]`).forEach(e=>{const y=e.dataset.src;if(y){delete e.dataset.src;e.tagName==='VIDEO'?e.poster=y:e.src=y}});
+const filmKoy=()=>{vid.classList.remove('hazir');delete vid.dataset.ad;delete vid.dataset.b;kaynak(vid,DOSYA+(darmi.matches?'adalar-dar.mp4':'adalar.mp4'))};
+// açılışın resimleri inince içerideki dünya canlanır (dunya.js); kart kaybolursa aynı resimler hareketsiz kalır
+let DN=null;function canlandir(){
+  const yeni=ad=>{const i=new Image();i.src=DOSYA+ad;return i},R=[...dny,yeni('adalar-akis.webp'),yeni('adalar-egri.webp')];
+  Promise.all(R.map(i=>i.decode())).then(()=>{DN=dunyaKur(canli,R);if(DN)dny.forEach(e=>yaz(e,'opacity','0'))}).catch(()=>{});
+  canli.addEventListener('webglcontextlost',()=>{DN=null});
+}
+let basladi=false;function filmBasla(){
+  if(basladi)return;basladi=true;const sira=()=>{yukle(1);canlandir();if(calm)return yukle(2);const son_=()=>yukle(2);vid.addEventListener('canplaythrough',son_,{once:true});setTimeout(son_,6000);filmKoy();darmi.addEventListener('change',filmKoy)};
+  ilk.complete?sira():(ilk.onload=ilk.onerror=sira);
+}
+vid.addEventListener('playing',()=>vid.classList.add('hazir'));
+let dene=0;
 // Kamera adalara doğru uçar. Adalar uzakta, taş kapı ve adam yakında: kapı daha hızlı büyüyüp yanlardan geçer.
 // Film karesindeki ekranın ortası 1187.7,421.5, eni 134; masa resminde ortası 1140.5,308, eni 659
-const dunya=$('#dunya'),uzak=$('#uzak'),tas=$('#tas'),cevre=$('#cevre'),tam=$('#tam'),masa=$('#masa'),pg=$('#perdegolge'),soz=$('#soz'),soz2=$('#soz2'),ustr=$('#ust'),renk=$('#renk'),yumus=t=>t*t*t*(t*(6*t-15)+10);
+const dunya=$('#dunya'),uzak=$('#uzak'),tas=$('#tas'),dny=$$('.dny'),gokk=$('#gok'),canli=$('#canli'),masa=$('#masa'),pg=$('#perdegolge'),soz=$('#soz'),soz2=$('#soz2'),ustr=$('#ust'),renk=$('#renk'),yumus=t=>t*t*t*(t*(6*t-15)+10);
 const ORAN=134/659,KAPI=.55;
 function kameralar(W,H){
   const dik=W<H;let bas,m,ks;
@@ -197,8 +210,8 @@ function sahne(g,n){
   const[b0,bx,by]=KAM[0],M=KAM[1],son=M[0]/ORAN,a=b0*Math.pow(son/b0,t),z=1-b0/a,u=z/(1-b0/son);
   // hedef ekranın görüntüdeki yeri
   const X=bx+1187.7*b0,Y=by+421.5*b0,px=X+(M[1]+1140.5*M[0]-X)*sm(u),py=Y+(M[2]+308*M[0]-Y)*sm(u),b=a*(1-.0755*t);
-  const ic=t<1;yaz(uzak,'visibility',ic?'visible':'hidden');
-  if(ic){yaz(uzak,'transform',kon(px-1187.7*a,py-421.5*b,a,b));yaz(cevre,'opacity',cl((v-.1)/.12).toFixed(3));yaz(tam,'opacity',sm(cl((a/b0-1.7)/.7)).toFixed(3))}
+  const ic=t<1;yaz(uzak,'visibility',ic?'visible':'hidden');yaz(gokk,'visibility',ic?'visible':'hidden');yaz(canli,'visibility',ic&&DN?'visible':'hidden');
+  if(ic){const ux=px-1187.7*a,uy=py-421.5*b,T_=kon(ux,uy,a,b),n_=cl((v-.08)/.16);yaz(uzak,'transform',T_);yaz(gokk,'transform',T_);if(DN){if(!DN.b)DN.b=n;DN.ciz(ux,uy,a,b,calm?0:n/1000,sm(cl((a*ORAN/M[0]-.36)/.24)),sm(n_),calm?1:sm(cl((n-DN.b)/700)))}else dny.forEach(e=>yaz(e,'opacity',n_.toFixed(3)))}
   // kapı önümüzden geçer; büyürken filmin yerini kendi resmi alır
   const kz=z/KAPI,kac=ic&&kz<.86;yaz(tas,'visibility',kac?'visible':'hidden');
   if(kac){const f=b0/(1-kz);yaz(tas,'transform',kon(px-1187.7*f,py-421.5*f,f));yaz(tas,'opacity',Math.min(cl((v-.02)/.08),cl((.86-kz)/.1)).toFixed(3))}
@@ -207,7 +220,7 @@ function sahne(g,n){
   // masada kamera hafifçe nefes alır
   const nf=calm||ic?0:cl((v-2.1)/.4)*(1-cl(cikis*3));if(nf){const q=1+.012*nf*(1+Math.sin(n/2600));K=[K[0]*q,K[1]-(q-1)*1140*K[0]+Math.sin(n/3100)*3*nf,K[2]-(q-1)*308*K[0]]}
   yaz(dunya,'transform',kon(K[1],K[2],K[0]));
-  const y=K[0]/M[0],m=ic?sm(cl((y-.6)/.1)):1,ac=sm(cl((y-.66)/.27)),son_=cl((y-.93)/.07);if(ic)yaz(uzak,'opacity',(1-sm(cl((y-.78)/.15))).toFixed(3));
+  const y=K[0]/M[0],m=ic?sm(cl((y-.6)/.1)):1,ac=sm(cl((y-.66)/.27)),son_=cl((y-.93)/.07);if(ic){const uo=(1-sm(cl((y-.78)/.15))).toFixed(3);yaz(uzak,'opacity',uo);yaz(gokk,'opacity',uo);yaz(canli,'opacity',uo)}
   yaz(masa,'visibility',m>0?'visible':'hidden');yaz(masa,'opacity',m.toFixed(3));if(masa._ac!==ic){masa._ac=ic;masa.classList.toggle('acil',ic)}
   yaz(dunya,'--alt',(ic?son_:1).toFixed(3));
   if(ic&&m>0){yaz(masa,'--mx',(650+460*ac+700*son_).toFixed(0));yaz(masa,'--my',(430+400*ac+400*son_).toFixed(0))}
@@ -218,7 +231,7 @@ function sahne(g,n){
 }
 function perdeTick(n,acik){
   const gor=acik&&ort[0]<1,oyna=gor&&sahneV<2;
-  if(oyna&&!calm){if(vid.paused&&n>dene){dene=n+1500;vid.play().catch(()=>{})}}else if(!vid.paused)vid.pause();
+  if(oyna&&!calm&&vid.dataset.ad){if(vid.paused&&n>dene){dene=n+1500;vid.play().catch(()=>{})}}else if(!vid.paused)vid.pause();
   if(!gor)return;const t=vid.currentTime*7.5,i=Math.floor(t),a=ISIK[i%ISIK.length],b=ISIK[(i+1)%ISIK.length];
   const g=vid.paused?0:a+(b-a)*(t-i);sahne(g,n)
 }
@@ -266,7 +279,7 @@ const SAYFA=['ana','oyunlar','hakkimizda','fiyatlar','iletisim'],px=$$('[data-px
 function menu(a){document.body.classList.toggle('acik',a);$('#menu').setAttribute('aria-expanded',a);$('#menu').textContent=a?'Kapat':'Menü'}
 $('#menu').onclick=()=>menu(!document.body.classList.contains('acik'));
 function goster(h){
-  sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
+  if(h==='ana')filmBasla();sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
   $$('nav a:not(.cta)').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 // oyunlardan geri tuşuyla dönünce okçunun yanına döner, menüden gelince sayfanın başına
