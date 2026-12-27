@@ -17,9 +17,9 @@ header nav a::before,#alt nav a::before{content:"";position:absolute;left:4px;to
 header nav a:hover::before,header nav a[aria-current]::before,#alt nav a:hover::before,#alt nav a[aria-current]::before{opacity:1;translate:0 0}
 header .cta{white-space:nowrap;flex:none;display:grid;place-items:center;min-height:48px;padding:2px 22px 0;background:var(--y);color:#120d00;border-radius:4px;text-decoration:none;font:900 clamp(25px,1.75vw,33px)/1 var(--d);transition:background .2s,color .2s}header .cta:hover{background:#ffd451}
 #menu{display:none;min-height:48px;padding:2px 0 0;background:none;color:var(--w);border:0;font:900 30px/1 var(--d)}
-.sarida header::before,.acik header::before{opacity:0}.sarida header nav a{color:#120d00}.sarida header nav a::before{background:#120d00}.sarida header .cta{background:var(--k);color:var(--y)}.sarida #menu,.acik #menu{color:#120d00}
+.acik header::before{opacity:0}.sarida:not(.acik) header::before{height:86px;background:linear-gradient(180deg,var(--y) 52%,rgba(245,189,24,.7) 74%,rgba(245,189,24,0))}.sarida header nav a{color:#120d00}.sarida header nav a::before{background:#120d00}.sarida header .cta{background:var(--k);color:var(--y)}.sarida #menu,.acik #menu{color:#120d00}
 .sarida header .logo img,.acik header .logo img{opacity:0}.sarida header .logo .koyu,.acik header .logo .koyu{opacity:1}
-@media(min-width:901px){.asagi header:not(:focus-within) nav{opacity:0;translate:0 -14px;visibility:hidden}.asagi header:not(:focus-within)::before{opacity:0}}
+@media(min-width:901px){.asagi header:not(:focus-within) nav{opacity:0;translate:0 -14px;visibility:hidden}.asagi:not(.sarida) header:not(:focus-within)::before{opacity:0}}
 .altta:not(.acik) header:not(:focus-within){opacity:0;translate:0 -20px}.altta:not(.acik) header:not(:focus-within)>*{pointer-events:none}
 @media(max-width:900px){header{gap:16px}#menu{display:block;z-index:2;order:3}header .cta{min-height:44px;padding:2px 13px 0;font-size:24px}.acik header .cta{visibility:hidden}header .logo{z-index:2}
 header nav{position:fixed;inset:0;background:var(--y);padding:104px 20px 24px;flex-direction:column;gap:2px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}.acik header nav{visibility:visible;opacity:1}

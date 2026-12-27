@@ -4,12 +4,12 @@ import{dunyaKur}from'./dunya.js';
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
 const DOSYA='/assets/anasayfa/',VERI=document.querySelector('#go').dataset,PRICE={Gold:+VERI.gold,VIP:+VERI.vip};
 const ZONES={
-  on:{ad:'Ön salon',tip:'Gold',yazi:'Kapıdan girince sağda, 7 bilgisayar.',c:[82.59,28.08],z:2.7,dar:3.5},
-  ps:{ad:'PlayStation',tip:null,yazi:'İki geniş koltuk, karşısında televizyon. Arkadaşlar için 4 tabure. Ücreti için bize yaz.',c:[63.51,26.42],z:3,dar:3.6},
-  vip:{ad:'VIP',tip:'VIP',yazi:'Kendi odasında, perdeli 6 bilgisayar.',c:[47.29,60.68],z:3,dar:3.9},
-  arka:{ad:'Arka salon',tip:'Gold',yazi:'En büyük bölüm, 11 bilgisayar. Kalabalık gelenlere uygun.',c:[20.76,55.84],z:1.75,dar:2.55}};
+  on:{ad:'Ön salon',tip:'Gold',yazi:'Kapıdan girince sağda, 7 bilgisayar.',c:[80.85,27.96],z:2.7,dar:3.5},
+  ps:{ad:'PlayStation',tip:null,yazi:'İki geniş koltuk, karşısında televizyon. Arkadaşlar için 4 tabure. Ücreti için bize yaz.',c:[60.6,26.21],z:3,dar:3.6},
+  vip:{ad:'VIP',tip:'VIP',yazi:'Kendi odasında, perdeli 6 bilgisayar.',c:[43.37,62.58],z:3,dar:3.9},
+  arka:{ad:'Arka salon',tip:'Gold',yazi:'En büyük bölüm, 11 bilgisayar. Kalabalık gelenlere uygun.',c:[19.2,54],z:1.38,dar:2.55}};
 // masaların maket üzerindeki yeri, yüzde olarak [soldan, üstten]
-const DESKS={"7":[74.55,20.29],"6":[78.88,18.86],"5":[83.22,17.43],"4":[87.55,15.99],"1":[81.92,34.52],"2":[86.26,33.08],"3":[90.59,31.65],"13":[7.61,34.94],"14":[9.25,43.66],"15":[10.89,52.38],"16":[12.52,61.1],"17":[14.16,69.82],"18":[15.8,78.54],"12":[25.63,28.31],"11":[26.94,35.32],"21":[31.16,57.76],"20":[32.6,65.45],"19":[34.02,73.01],"VIP5":[40.76,51.59],"VIP4":[42.39,60.28],"VIP3":[44.01,68.91],"VIP6":[50.51,48.37],"VIP1":[52.14,57.06],"VIP2":[53.76,65.68]};
+const DESKS={"7":[72.32,19.7],"6":[76.92,18.17],"5":[81.52,16.65],"4":[86.12,15.13],"1":[80.15,34.8],"2":[84.75,33.28],"3":[89.35,31.76],"13":[9.24,32.6],"14":[10.98,41.86],"15":[12.72,51.12],"16":[14.46,60.38],"17":[16.2,69.64],"18":[17.94,78.9],"12":[20.37,28.21],"11":[21.76,35.65],"21":[26.24,59.48],"20":[27.77,67.64],"19":[29.28,75.68],"VIP5":[36.43,52.93],"VIP4":[38.17,62.16],"VIP3":[39.89,71.32],"VIP6":[46.79,49.51],"VIP1":[48.52,58.73],"VIP2":[50.24,67.89]};
 const zoneOf=n=>n.startsWith('VIP')?'vip':+n<8?'on':'arka',ad=n=>n.startsWith('VIP')?n.replace('VIP','VIP '):'Masa '+n;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>x*x*(3-2*x);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=innerWidth<700;
@@ -70,12 +70,12 @@ function vipTick(n){
 // Kareler eşit hareket aralığıyla dizili, bu yüzden her kaydırma aynı miktarda yol aldırır
 const gv=$('#gv');let gdene=0;
 function goldTick(n){if(ust[GO]<innerHeight*2.5)kaynak(gv,DOSYA+'gold.mp4');const gor=ust[GO]<innerHeight*.1&&ort[GO]<1;if(gor&&!calm){if(gv.paused&&n>gdene){gdene=n+1500;gv.play().catch(()=>{})}}else if(!gv.paused)gv.pause()}
-const ucv=$('#ucus'),ug=ucv.getContext('2d',{alpha:false}),KN=129,YOL=1.9,U={p:0,q:0,b:[],im:[],bekle:new Set(),son:'',basla:false,W:0,H:0,ph:0};
+const ucv=$('#ucus'),ug=ucv.getContext('2d',{alpha:false}),KN=144,YOL=1.9,U={p:0,q:0,b:[],im:[],bekle:new Set(),son:'',basla:false,W:0,H:0,ph:0};
 // kareler dört dosyada: önce seyrek olanlar iner, sonra araları dolar. Çözme işi ufak parçalara bölünür, kaydırma takılmaz
 async function indir(){
   if(U.basla)return;U.basla=true;
   for(const[ad,m]of phone?[['a',0],['b',2]]:[['a',0],['b',2],['c',1],['d',3]])try{
-    const L=await(await fetch(`${DOSYA}cikis-${ad}.json`)).json();
+    const L=await(await fetch(`${DOSYA}cikis2-${ad}.json`)).json();
     for(let k=0;k<L.length;k++){const t=atob(L[k]),u=new Uint8Array(t.length);for(let n=0;n<u.length;n++)u[n]=t.charCodeAt(n);U.b[m+k*4]=new Blob([u],{type:'image/webp'});if(k%2)await new Promise(ok=>setTimeout(ok,4))}
   }catch(e){}
 }
@@ -318,7 +318,7 @@ function tick(n=0){
   dt_=cl((n-son)/1000,.001,.05);son=n;
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
   if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();salonTick();oyunTick();kapiTick()}else{vv.pause();gv.pause()}
-  const sari=sayfa==='ana'?U.p>.03&&ust[OY]>innerHeight*-.12:sayfa==='fiyatlar'&&$('.fust').getBoundingClientRect().bottom>40;if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
+  const sari=sayfa==='ana'?U.p>.2&&ust[OY]>innerHeight*-.12:sayfa==='fiyatlar'?$('.fust').getBoundingClientRect().bottom>40:sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=innerHeight;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);
 }
