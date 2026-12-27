@@ -71,11 +71,14 @@ function vipTick(n){
 const gv=$('#gv');let gdene=0;
 function goldTick(n){if(ust[GO]<innerHeight*2.5)kaynak(gv,DOSYA+'gold.mp4');const gor=ust[GO]<innerHeight*.1&&ort[GO]<1;if(gor&&!calm){if(gv.paused&&n>gdene){gdene=n+1500;gv.play().catch(()=>{})}}else if(!gv.paused)gv.pause()}
 const ucv=$('#ucus'),ug=ucv.getContext('2d',{alpha:false}),KN=144,YOL=1.9,U={p:0,q:0,b:[],im:[],bekle:new Set(),son:'',basla:false,W:0,H:0,ph:0};
+// her karenin toplam hareketteki yeri (binde): kareler tam eşit aralıklı değil, kaydırma yine de hep aynı hızda yürüsün
+const ESIT=[0,6,14,19,25,29,34,40,46,52,58,64,71,79,86,94,102,110,118,127,131,136,143,151,160,170,181,194,202,211,219,232,244,252,260,268,280,291,302,313,324,334,344,353,362,371,379,388,396,403,411,418,425,432,440,446,453,460,467,474,481,488,495,502,509,516,523,530,536,543,549,556,562,569,576,582,589,595,602,608,614,621,627,633,640,646,652,658,664,670,676,681,687,693,698,704,710,715,721,726,732,737,742,748,753,758,763,768,773,783,788,792,802,807,816,821,825,834,838,847,851,859,867,875,882,889,896,903,910,916,922,928,933,939,944,949,954,962,970,973,982,988,995,1000];
+const karesi=f=>{const v=f*1000;let i=1;while(i<KN-1&&ESIT[i]<v)i++;return i-1+cl((v-ESIT[i-1])/(ESIT[i]-ESIT[i-1]))};
 // kareler dört dosyada: önce seyrek olanlar iner, sonra araları dolar. Çözme işi ufak parçalara bölünür, kaydırma takılmaz
 async function indir(){
   if(U.basla)return;U.basla=true;
   for(const[ad,m]of phone?[['a',0],['b',2]]:[['a',0],['b',2],['c',1],['d',3]])try{
-    const L=await(await fetch(`${DOSYA}cikis2-${ad}.json`)).json();
+    const L=await(await fetch(`${DOSYA}cikis3-${ad}.json`)).json();
     for(let k=0;k<L.length;k++){const t=atob(L[k]),u=new Uint8Array(t.length);for(let n=0;n<u.length;n++)u[n]=t.charCodeAt(n);U.b[m+k*4]=new Blob([u],{type:'image/webp'});if(k%2)await new Promise(ok=>setTimeout(ok,4))}
   }catch(e){}
 }
@@ -88,7 +91,7 @@ function ucusTick(){
   if(!yakin){U.p=ust[SV]<0?1:0;if(U.canli){U.canli=false;U.im.forEach((_,i)=>birak(i));U.im=[];U.son=''}return}
   // bir bölüm ya da masa seçiliyken ufak kaydırmalar seçimi bozmasın
   U.canli=true;const t=S.z&&free&&ust[SV]<-H*1.5?1:cl(-ust[SV]/(H*YOL)),eski=U.p;U.p=calm?+(t>0):Math.abs(t-U.p)>.6?t:U.p+(t-U.p)*(1-Math.exp(-dt_/.07));if(Math.abs(t-U.p)<.0004)U.p=t;
-  const p=U.p,ay=phone||innerWidth<H?.7:.8,x=(p<ay?p/ay*.945:.945+(p-ay)/(1-ay)*.055)*(KN-1),c=Math.round(x),yon=p<eski?-1:1,on=phone?14:24,ar=phone?6:10;
+  const p=U.p,ay=phone||innerWidth<H?.7:.8,x=karesi(p<ay?p/ay*.945:.945+(p-ay)/(1-ay)*.055),c=Math.round(x),yon=p<eski?-1:1,on=phone?14:24,ar=phone?6:10;
   U.im.forEach((_,i)=>{const d=(i-c)*yon;if(i%16&&i!==KN-1&&(d>on+6||d<-ar-6))birak(i)});
   for(let d=0;d<=on&&U.bekle.size<5;d++){ac(c+d*yon);if(d<=ar)ac(c-d*yon)}
   if(!U.bekle.size)for(let i=0;i<KN;i+=16)if(U.b[i]&&!U.im[i]){ac(i);break}
