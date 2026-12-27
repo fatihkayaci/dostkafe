@@ -318,8 +318,14 @@ function tick(n=0){
   dt_=cl((n-son)/1000,.001,.05);son=n;
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
   if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();salonTick();oyunTick();kapiTick()}else{vv.pause();gv.pause()}
-  const sari=sayfa==='ana'&&U.p>.03&&ust[OY]>innerHeight*-.12;if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
+  const sari=sayfa==='ana'?U.p>.03&&ust[OY]>innerHeight*-.12:sayfa==='fiyatlar'&&$('.fust').getBoundingClientRect().bottom>40;if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=innerHeight;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);
 }
 yol();yerlestir();show();tick();
+// ---- Üst menü ve tabela: aşağı inerken menü yazıları çekilir, yukarı çıkınca gelir; en altta tabela yanar ----
+{const alt=$('#alt');let son_=scrollY,yon=0;
+addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-son_;son_=y;yon=Math.sign(d)===Math.sign(yon)?yon+d:d;
+  if(y<80||yon<-24)document.body.classList.remove('asagi');else if(yon>24)document.body.classList.add('asagi')},{passive:true});
+new IntersectionObserver(([e])=>alt.classList.toggle('yan',e.isIntersecting),{rootMargin:'0px 0px -22% 0px'}).observe(alt);
+new IntersectionObserver(([e])=>document.body.classList.toggle('altta',e.isIntersecting),{rootMargin:'0px 0px -45% 0px'}).observe(alt)}
