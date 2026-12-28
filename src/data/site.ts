@@ -42,7 +42,6 @@ export const NAV = [
   { href: '/', label: 'Ana Sayfa' },
   { href: '/kafe', label: 'Kafe' },
   { href: '/yazilim', label: 'Yazılım' },
-  { href: '/teknik', label: 'Teknik Destek' },
   { href: '/projeler', label: 'Projeler' },
   { href: '/hakkimizda', label: 'Hakkımızda' },
   { href: '/blog', label: 'Blog' },

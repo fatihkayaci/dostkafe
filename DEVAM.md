@@ -8,7 +8,7 @@ Yeni oturumda bu dosyayı oku, sonra kaldığımız yerden devam et.
 - Ana sayfa: `src/pages/index.astro`, `src/scripts/anasayfa.js`, `src/styles/anasayfa.css`.
 
 ## Ana sayfanın akışı
-Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölüm yanar), VIP, okçu ve oyun karakterleri, şimşek, sokak filmi (adam yağmurda dükkana yürür, kasaya adım adım döner), kamera tabeladaki DOST yazısına yaklaşır, o yazı footer'daki logonun üstüne oturur, salon ışıkları ve ıslak zemindeki yansıma belirir.
+Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölüm yanar), VIP, okçu ve oyun karakterleri, mutfak (Acıktın mı?), şimşek, sokak filmi (adam yağmurda dükkana yürür, kasaya adım adım döner), kamera tabeladaki DOST yazısına yaklaşır, o yazı footer'daki logonun üstüne oturur, salon ışıkları ve ıslak zemindeki yansıma belirir.
 
 ## Sokak filmi ve alt kısım
 - `kapiTick()`: 226 kare, `sokak5-a..d.json` (telefon yalnız a ve b), son kare `sokak5-son.webp`. `SBIT=3.45`, `#kapi` yüksekliği 545svh; biri değişirse öbürü de değişmeli.
@@ -19,6 +19,10 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Adamın bacakları ve paltonun altı 143. kareden sonra yeniden yapıldı (`araclar/sokak/bacak.py`, `yaz.py`).
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
+## Yemek
+- Ana sayfada `#mutfak` sahnesi (`mutfakTick`), detay `#yemek` sayfası. Bilgiler `src/data/yemek.ts`; `fiyat` boşken görünmez.
+- Teknik destek kaldırıldı (`/teknik` ana sayfaya yönlenir).
+
 ## Fatih'in tercihleri
 - Türkçe, kısa, sade anlat. Büyük değişiklikte önce öner, adım adım git.
 - Küçük düzeltme isteyince yalnız onu değiştir, bütün resmi yeniden üretme.
@@ -28,6 +32,6 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Güvenlik kameraları, müşteri yüzleri siteye girmez.
 
 ## Sırada
-1. İçerikler ve yazılar (Fatih "içeriklere geleceğiz" dedi). Doğrulanacaklar: 500 mü 130 mu oyun, VIP kasanın parçaları, PlayStation ücreti.
+1. İçerikler ve yazılar (Fatih "içeriklere geleceğiz" dedi). Doğrulanacaklar: 500 mü 130 mu oyun, VIP kasanın parçaları, PlayStation ücreti, yemek fiyatları ve malzemeleri.
 2. Gerçek telefonda deneme.
 3. VIP videosunun kalitesi, Yazılım/Kafe/Projeler sayfalarının yeni görünüme uydurulması, www.dostkafe.com alan adı.

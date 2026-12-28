@@ -23,8 +23,8 @@ const ease=(a,b,k)=>calm||Math.abs(b-a)>.5?b:Math.abs(b-a)<.0004?b:a+(b-a)*k;
 
 // ---- Üst üste binen bölümler ----
 // Sıra önemli. giris: '' alttan düz çıkar, 'sol'/'sag' eğik kenarla çıkar, 'perde' ortadan ikiye açılır, 'yan' sağdan kayar
-const KAT=['#ana','#vip','#gold','#salon','#oyun','#kapi'].map($),GIRIS=['','perde','don','kucul','sonme','karar'],SV=KAT.indexOf($('#salon')),VI=1,GO=2,OY=SV+1,KP=SV+2;
-const IC=KAT.map(e=>e.querySelector('.stage,#perde,#gsah,#st,#osah,#ksah')||e),ust=KAT.map(()=>1e6),ort=KAT.map(()=>0);
+const KAT=['#ana','#vip','#gold','#salon','#oyun','#mutfak','#kapi'].map($),GIRIS=['','perde','don','kucul','sonme','','karar'],SV=KAT.indexOf($('#salon')),VI=1,GO=2,OY=SV+1,YE=SV+2,KP=SV+3;
+const IC=KAT.map(e=>e.querySelector('.stage,#perde,#gsah,#st,#osah,#msah,#ksah')||e),ust=KAT.map(()=>1e6),ort=KAT.map(()=>0);
 const GOLGE=IC.map((e,i)=>{if(!i&&0)return;const g=document.createElement('div');g.className='golge';e.append(g);return g});
 // siyah bölümlerin eğik kenarına ince sarı çizgi
 const gimg=$('#gv'),gsoz=$('#gsoz');
@@ -46,7 +46,7 @@ function katTick(){
   I.film=!calm&&(I.film&&I.p>0||I.im.some(Boolean));const So=calm?+(ust[OY]<0):I.film?cl(I.p/.05):sm(cl(-ust[OY]/(H*.42)));
   KAT.forEach((e,i)=>{
     const g=GIRIS[i+1],t=ust[i+1],c=i===KP?0:g==='perde'?P:g==='don'?Dn:g==='kucul'?Q:g==='sonme'?So:g==='karar'?Ka:cl(1-t/H);ort[i]=c>.999?1:c;
-    gizle(e,ort[i]===1);yaz(GOLGE[i],'opacity',(i===GO||i===VI||i===SV||i===OY?0:c*(i?.62:.35)).toFixed(3));
+    gizle(e,ort[i]===1);yaz(GOLGE[i],'opacity',(i===GO||i===VI||i===SV||i===YE?0:c*(i?.62:.35)).toFixed(3));
   });
   const st=IC[VI],ac=P>=.999;yaz(st,'clipPath',ac?'none':`inset(0 ${((1-P)*50).toFixed(2)}%)`);yaz(st,'pointerEvents',ac?'auto':'none');gizle(st,P<=0);
   // VIP odasından Gold salona: kamera sağa döner. Sonra kamera salondan yükselir, bütün dükkan görünür
@@ -213,6 +213,25 @@ function oyunTick(){
   yaz(osah,'pointerEvents',so>.5?'auto':'none');
 }
 
+// ---- Mutfak: kamera klavyeden tosta yaklaşır, üstünden buhar çıkar ----
+const msah=$('#msah'),mimg=$('#mfoto img'),myaz=$('#myaz'),bcv=$('#buhar'),bg_=bcv.getContext('2d'),MYOL=1.75,M={p:null,z:[],son:0,leke:null};
+function buharLeke(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),d=g.createRadialGradient(64,64,0,64,64,64);d.addColorStop(0,'rgba(255,240,218,.5)');d.addColorStop(.45,'rgba(255,238,214,.17)');d.addColorStop(1,'rgba(255,236,210,0)');g.fillStyle=d;g.fillRect(0,0,128,128);return c}
+function mutfakTick(n){
+  const H=innerHeight,t=ust[YE];if(t>=H||ort[YE]===1){M.p=null;return}
+  const W=msah.clientWidth,dik=W<H*.95,hd=calm?.6:cl((H-t)/(H*(1+MYOL)));M.p=M.p===null||calm?hd:M.p+(hd-M.p)*(1-Math.exp(-dt_/.12));
+  // resmin yeri: genişte bütün sahne, darda üst yarı; (tx,ty) tostun resimdeki yeri
+  const p=M.p,h=dik?H*.5:H,o=Math.max(W/1664,h/936)*(dik?1:1.02+.3*p),iw=1664*o,ih=936*o,tx=.68,ty=.52,X=dik?cl(W*.5-iw*(.42+.3*p),W-iw,0):cl(W*(.66+.04*(1-p))-iw*tx,W-iw,0),Y=dik?0:cl(h*(.6-.1*p)-ih*ty,h-ih,0);
+  yaz(mimg,'width',iw.toFixed(1)+'px');yaz(mimg,'transform',`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`);
+  const y=calm?1:sm(cl((M.p-.27)/.14));yaz(myaz,'opacity',y.toFixed(3));yaz(myaz,'transform',calm?'':`translateY(${((1-y)*40).toFixed(1)}px)`);yaz(myaz,'pointerEvents',y>.5?'auto':'none');
+  if(calm)return;const dt=cl((n-M.son)/1000,0,.05);M.son=n;M.leke||=buharLeke();
+  const bw=Math.round(W/3),bh=Math.round(h/3);if(bcv.width!==bw||bcv.height!==bh){bcv.width=bw;bcv.height=bh}
+  bg_.clearRect(0,0,bw,bh);if(M.z.length<34&&Math.random()<dt*11)M.z.push({x:.47+.36*Math.random(),y:.36+.14*Math.random(),t:0,o:3+2.6*Math.random(),b:.055+.06*Math.random(),f:6.3*Math.random()});
+  M.z=M.z.filter(z=>(z.t+=dt)<z.o);
+  for(const z of M.z){const k=z.t/z.o,r=z.b*(1+2.1*k)*iw,sx=(X+(z.x+.018*Math.sin(z.f+z.t*1.3)*(1+2*k)+.02*k)*iw-r)/3,sy=(Y+(z.y-.42*k)*ih-r*1.35)/3;bg_.globalAlpha=Math.sin(Math.PI*Math.min(1,k*1.05))**1.4*.2;bg_.drawImage(M.leke,sx,sy,r*2/3,r*2.7/3)}
+}
+// yemeğe basınca Yemek sayfasında o yemeğin yanına iner; geri tuşu mutfağa döndürür
+$$('[data-ye]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();OK.don=scrollY;history.pushState(null,'','#yemek');goster('yemek');boyOlc();const y=a.dataset.ye&&$('#y-'+a.dataset.ye);scrollTo(0,y?y.getBoundingClientRect().top+scrollY-Math.max(0,(innerHeight-y.offsetHeight)/2):0)}));
+
 // ---- Açılış filmi: sürekli döner, patlamanın ışığı yazıya da vurur ----
 const perde=$('#perde'),ana=$('#ana'),vid=perde.querySelector('video'),isik=$('#isik'),yazi=$('#ad'),parla=$('#ad h1 span');
 // filmin parlaklığı, saniyede 7,5 örnek
@@ -325,7 +344,7 @@ $('#go').onclick=()=>{
 $$('[data-pick]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();if(sayfa!=='ana'){history.pushState(null,'','#ana');goster('ana');yerlestir();boyOlc()}menu(false);mp=1;free=true;U.p=1;scrollTo(0,yer(salon)+(salon.offsetHeight-innerHeight)*.95);open(a.dataset.pick||null)});
 
 // ---- Sayfalar: #ana, #oyunlar, #hakkimizda, #fiyatlar, #iletisim ----
-const SAYFA=['ana','oyunlar','hakkimizda','fiyatlar','iletisim'],px=$$('[data-px]');let sayfa='';
+const SAYFA=['ana','oyunlar','yemek','hakkimizda','fiyatlar','iletisim'],px=$$('[data-px]');let sayfa='';
 function menu(a){document.body.classList.toggle('acik',a);$('#menu').setAttribute('aria-expanded',a);$('#menu').textContent=a?'Kapat':'Menü'}
 $('#menu').onclick=()=>menu(!document.body.classList.contains('acik'));
 function goster(h){
@@ -396,12 +415,12 @@ function kapiTick(){
 let boyH=0;const boyOlc=()=>{boyH=sayfa==='ana'?$('#v-ana').offsetHeight:0};
 addEventListener('resize',()=>{const h=$('#v-ana').offsetHeight;if(sayfa==='ana'&&boyH&&h&&Math.abs(h-boyH)>4&&scrollY>0)scrollTo(0,scrollY*h/boyH);boyOlc()});
 addEventListener('hashchange',yol);
-$$('a[href^="#"]:not([data-pick])').forEach(a=>a.addEventListener('click',()=>{OK.don=0;if(a.getAttribute('href').slice(1)===sayfa){menu(false);scrollTo({top:0,behavior:calm?'auto':'smooth'})}}));
+$$('a[href^="#"]:not([data-pick]):not([data-ye])').forEach(a=>a.addEventListener('click',()=>{OK.don=0;if(a.getAttribute('href').slice(1)===sayfa){menu(false);scrollTo({top:0,behavior:calm?'auto':'smooth'})}}));
 
 function tick(n=0){
   dt_=cl((n-son)/1000,.001,.05);son=n;
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
-  if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();kapiTick()}else{vv.pause();gv.pause();altBirak()}
+  if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();mutfakTick(n);kapiTick()}else{vv.pause();gv.pause();altBirak()}
   const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>innerHeight*-.12||I.film&&I.p<.36):sayfa==='fiyatlar'?$('.fust').getBoundingClientRect().bottom>40:sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=innerHeight;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);

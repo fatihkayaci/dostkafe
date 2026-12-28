@@ -1,5 +1,14 @@
 {
   "redirects": [
-    { "source": "/(tasarim-1|tasarim-2|tasarim-3|eski-anasayfa|karsilastir)", "destination": "/", "permanent": false }
+    {
+      "source": "/(tasarim-1|tasarim-2|tasarim-3|eski-anasayfa|karsilastir)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/teknik",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

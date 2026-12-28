@@ -1,5 +1,5 @@
 // Kavisli ekran sahnesi: fareyle eğilen ekran, özel imleç ve bölüm bazlı kaydırma takibi.
-// Tüm StageLayout sayfaları (giriş, kafe, yazılım, teknik) bunu kullanır.
+// Tüm StageLayout sayfaları (giriş, kafe, yazılım) bunu kullanır.
 
 interface StageOptions {
   /** İmlecin "üzerinde" haline geçtiği öğeler */
