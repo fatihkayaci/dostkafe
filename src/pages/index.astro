@@ -75,12 +75,13 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     <!-- Dükkanın ışıklı tabelası: solda kafe, sağda yazılım; altında ıslak yola yansıması -->
     <footer id="alt"><div class="yag" aria-hidden="true"></div>
       <div class="tabela">
+        <address><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.street}, Tarabya</a><a href={SITE.phoneHref}>{SITE.phone}</a><span>{SITE.hours.label}</span></address>
+        <nav aria-label="İnternet kafe"><div><a href="#oyunlar">Oyunlar</a><a href="#fiyatlar">Fiyatlar</a><a href="/kafe">Kafe</a></div><div><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></div></nav>
+        <nav aria-label="Yazılım"><div><a href="/yazilim">Neler yapıyoruz</a><a href="/projeler">Projeler</a></div><div><a href="/teknik">Teknik destek</a><a href="/blog">Blog</a></div></nav>
         <a class="isikli" href="#ana"><img src="/assets/anasayfa/logo.svg" alt="Dost, başa dön" width="560" height="124" loading="lazy"></a>
-        <nav aria-label="İnternet kafe"><h2>İnternet <b>kafe</b></h2><a href="#oyunlar">Oyunlar</a><a href="#fiyatlar">Fiyatlar</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a><a href="/kafe">Kafe</a></nav>
-        <nav aria-label="Yazılım"><h2><b>Yazılım</b></h2><a href="/yazilim">Neler yapıyoruz</a><a href="/projeler">Projeler</a><a href="/teknik">Teknik destek</a><a href="/blog">Blog</a></nav>
       </div>
-      <div class="yansi" aria-hidden="true"><img src="/assets/anasayfa/logo.svg" alt="" loading="lazy"></div>
-      <p>© {new Date().getFullYear()} {SITE.name}. {SITE.hours.label}.</p></footer>
+      <div class="yansi" aria-hidden="true"><img src="/assets/anasayfa/alt-yansi.webp" alt="" width="1600" height="354" loading="lazy"></div>
+      <p>© {new Date().getFullYear()} {SITE.name}</p></footer>
     <script>
       import '../scripts/anasayfa.js';
     </script>
