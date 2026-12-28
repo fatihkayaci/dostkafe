@@ -364,7 +364,7 @@ function kapiTick(){
     if(!KD.bekle.size){skAc(SN-1);for(let i=0;i<SN;i+=16)if(KD.b[i]&&!KD.im[i]){skAc(i);break}}
   }
   // görüntünün yeri: geniş ekranda bütün sayfa, dar ekranda üst kısım
-  const dik=W<Hs,ih=dik?Hs*.64:Hs,w=Math.max(W,ih*16/9),y=w*9/16,X=dik?cl(W/2-kadraj(x)*w,W-w,0):(W-w)/2,Y=-(y-ih)*(.2-.08*sm(f));
+  const dik=W<Hs,ih=dik?Hs*.64:Hs,w=Math.max(W,ih*16/9),y=w*9/16,X=dik?cl(W/2-kadraj(x)*w,W-w,0):(W-w)/2,Y=-(y-ih)*(.2+.16*sm(cl((f-.55)/.45)));
   yaz(sokilk,'width',w.toFixed(1)+'px');yaz(sokilk,'transform',`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`);
   let a=-1;if(!calm)for(let d=0;d<SN;d++){if(KD.im[c-d]){a=c-d;break}if(KD.im[c+d]){a=c+d;break}}
   yaz(sok,'visibility',a<0?'hidden':'visible');
@@ -382,9 +382,9 @@ function kapiTick(){
     }
   }
   yaz(kyag,'opacity',(.55*(1-cl(p*1.6))).toFixed(3));
-  const n=calm?+(v>.3):Math.min(cl((x-22)/16),cl((152-x)/16)),g=calm?.9:Math.min(n,.45+.55*cl((x-40)/60));
-  yaz(kgol,'opacity',(dik?Math.max(n,calm?0:.35*(1-p)):g*Math.min(1,n)).toFixed(3));
-  yaz(kson,'opacity',n.toFixed(3));yaz(kson,'visibility',n>0?'visible':'hidden');yaz(kson,'pointerEvents',n>.5?'auto':'none');yaz(kson,'transform',calm?'':`translateY(${((1-sm(cl((x-22)/40)))*36-sm(cl((x-136)/18))*30).toFixed(1)}px)`);
+  const z=dik?178:120,gir=cl((x-22)/16),n=calm?+(v>.3):Math.min(gir,cl((z+9-x)/9)),g=calm?.9:Math.min(gir,.45+.55*cl((x-40)/60),cl((z+30-x)/20));
+  yaz(kgol,'opacity',(dik?Math.max(n,calm?0:.35*(1-p)):g).toFixed(3));
+  yaz(kson,'opacity',n.toFixed(3));yaz(kson,'visibility',n>0?'visible':'hidden');yaz(kson,'pointerEvents',n>.5?'auto':'none');yaz(kson,'transform',calm?'':`translateY(${((1-sm(cl((x-22)/40)))*36-sm(cl((x-z)/9))*30).toFixed(1)}px)`);
 }
 let boyH=0;const boyOlc=()=>{boyH=sayfa==='ana'?$('#v-ana').offsetHeight:0};
 addEventListener('resize',()=>{const h=$('#v-ana').offsetHeight;if(sayfa==='ana'&&boyH&&h&&Math.abs(h-boyH)>4&&scrollY>0)scrollTo(0,scrollY*h/boyH);boyOlc()});
