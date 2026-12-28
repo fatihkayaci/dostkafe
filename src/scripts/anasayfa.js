@@ -75,6 +75,8 @@ const gv=$('#gv');let gdene=0;
 function goldTick(n){if(ust[GO]<innerHeight*2.5)kaynak(gv,DOSYA+'gold.mp4');const gor=ust[GO]<innerHeight*.1&&ort[GO]<1;if(gor&&!calm){if(gv.paused&&n>gdene){gdene=n+1500;gv.play().catch(()=>{})}}else if(!gv.paused)gv.pause()}
 const ucv=$('#ucus'),ug=ucv.getContext('2d',{alpha:false}),YOL=1.9,U={p:0,q:0,b:[],im:[],bekle:new Set(),son:'',basla:false,W:0,H:0,ph:0};
 const karesi=f=>{const v=f*1000;let i=1;while(i<KN-1&&ESIT[i]<v)i++;return i-1+cl((v-ESIT[i-1])/Math.max(.05,ESIT[i]-ESIT[i-1]))};
+// telefonda kareler küçültülerek açılır, bellek dolmasın
+const KUCUK=phone?{resizeWidth:1100,resizeHeight:653,resizeQuality:'medium'}:{};
 // kareler dört dosyada: önce seyrek olanlar iner, sonra araları dolar. Çözme işi ufak parçalara bölünür, kaydırma takılmaz
 async function indir(){
   if(U.basla)return;U.basla=true;
@@ -86,13 +88,13 @@ async function indir(){
 const birak=i=>{U.im[i]?.close?.();delete U.im[i]};
 const ac=i=>{if(i<0||i>=KN||U.im[i]||!U.b[i]||U.bekle.has(i))return;U.bekle.add(i);
   const biter=m=>{U.bekle.delete(i);if(U.canli)U.im[i]=m;else m?.close?.()};
-  (self.createImageBitmap?createImageBitmap(U.b[i]):new Promise((ok,no)=>{const m=new Image(),u=URL.createObjectURL(U.b[i]);m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u})).then(biter,()=>U.bekle.delete(i))};
+  (self.createImageBitmap?createImageBitmap(U.b[i],KUCUK):new Promise((ok,no)=>{const m=new Image(),u=URL.createObjectURL(U.b[i]);m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u})).then(biter,()=>U.bekle.delete(i))};
 function ucusTick(){
   const H=innerHeight,yakin=ust[SV]<H*1.5&&ort[SV]<1;if(ust[SV]<H*5)indir();
   if(!yakin){U.p=ust[SV]<0?1:0;if(U.canli){U.canli=false;U.im.forEach((_,i)=>birak(i));U.im=[];U.son=''}return}
   // bir bölüm ya da masa seçiliyken ufak kaydırmalar seçimi bozmasın
   U.canli=true;const t=S.z&&free&&ust[SV]<-H*1.5?1:cl(-ust[SV]/(H*YOL)),eski=U.p;U.p=calm?+(t>0):Math.abs(t-U.p)>.6?t:U.p+(t-U.p)*(1-Math.exp(-dt_/.07));if(Math.abs(t-U.p)<.0004)U.p=t;
-  const p=U.p,ay=phone||innerWidth<H?.7:.8,x=karesi(p<ay?p/ay*.945:.945+(p-ay)/(1-ay)*.055),c=Math.round(x),yon=p<eski?-1:1,on=phone?14:24,ar=phone?6:10;
+  const p=U.p,ay=phone||innerWidth<H?.7:.8,x=karesi(p<ay?p/ay*.945:.945+(p-ay)/(1-ay)*.055),c=Math.round(x),yon=p<eski?-1:1,on=phone?12:18,ar=phone?5:8;
   U.im.forEach((_,i)=>{const d=(i-c)*yon;if(i%16&&i!==KN-1&&(d>on+6||d<-ar-6))birak(i)});
   for(let d=0;d<=on&&U.bekle.size<5;d++){ac(c+d*yon);if(d<=ar)ac(c-d*yon)}
   if(!U.bekle.size)for(let i=0;i<KN;i+=16)if(U.b[i]&&!U.im[i]){ac(i);break}
@@ -100,7 +102,7 @@ function ucusTick(){
   const bit=sm(cl((p-.985)/.015));yaz(pan,'opacity',Math.max(bit,.004).toFixed(3));yaz(pan,'visibility',p>.5?'visible':'hidden');yaz(ucv,'visibility',p>=1?'hidden':'visible');if(p>=1)return;
   let a=-1;for(let d=0;d<KN;d++){if(U.im[c-d]){a=c-d;break}if(U.im[c+d]){a=c+d;break}}if(a<0)return;
   const[W,Hs,bw,cy]=yerles(),A=712/1200,w0=Math.max(W,Hs/A),u=1-Math.pow(1-cl((p-ay)/(1-ay)),1.5),w=w0*Math.pow(bw/w0,u),k=Math.abs(bw/w0-1)<.01?u:(w-w0)/(bw-w0);
-  const X=(W-w0)*(W<Hs*.95?.6:.5),Y=(Hs-w0*A)/2,x1=X+(W/2-bw/2-X)*k,y1=Y+(cy-bw*A/2-Y)*k,r=Math.min(devicePixelRatio||1,1200/w0*1.15),cw=Math.round(W*r),ch=Math.round(Hs*r),key=[a,cw,ch,Math.round(w*4)].join();
+  const X=(W-w0)*(W<Hs*.95?.6:.5),Y=(Hs-w0*A)/2,x1=X+(W/2-bw/2-X)*k,y1=Y+(cy-bw*A/2-Y)*k,r=Math.min(devicePixelRatio||1,1500/w0*1.15),cw=Math.round(W*r),ch=Math.round(Hs*r),key=[a,cw,ch,Math.round(w*4)].join();
   if(U.son===key)return;U.son=key;if(ucv.width!==cw||ucv.height!==ch){ucv.width=cw;ucv.height=ch}
   if(w<w0-.5||x1>0||y1>0){ug.fillStyle='#f5bd18';ug.fillRect(0,0,cw,ch)}ug.drawImage(U.im[a],x1*r,y1*r,w*r,w*A*r);
 }
@@ -113,7 +115,7 @@ async function inisIndir(){
     for(let k=0;k<L.length;k++){const t=atob(L[k]),u=new Uint8Array(t.length);for(let n=0;n<u.length;n++)u[n]=t.charCodeAt(n);I.b[m+k*4]=new Blob([u],{type:'image/webp'});if(k%2)await new Promise(ok=>setTimeout(ok,4))}
   }catch(e){}
 }
-const inAc=i=>{if(i<0||i>=INN||I.im[i]||!I.b[i]||I.bekle.has(i))return;I.bekle.add(i);createImageBitmap(I.b[i]).then(m=>{I.bekle.delete(i);if(I.canli)I.im[i]=m;else m.close()},()=>I.bekle.delete(i))};
+const inAc=i=>{if(i<0||i>=INN||I.im[i]||!I.b[i]||I.bekle.has(i))return;I.bekle.add(i);createImageBitmap(I.b[i],KUCUK).then(m=>{I.bekle.delete(i);if(I.canli)I.im[i]=m;else m.close()},()=>I.bekle.delete(i))};
 // dikdörtgeni (x,y,w,h) verilen dört köşeye oturtan css dönüşümü
 function dortgen(x,y,w,h,q){
   const[x0,y0,x1,y1,x2,y2,x3,y3]=q,a1=x1-x2,a2=x3-x2,s1=x0-x1+x2-x3,b1=y1-y2,b2=y3-y2,s2=y0-y1+y2-y3,D=a1*b2-a2*b1,g=(s1*b2-a2*s2)/D,k=(a1*s2-s1*b1)/D;
@@ -137,7 +139,7 @@ function inisTick(){
   if(I.film){const q=Q.map((n,i)=>{const e=i%2?Yy+n/100*w*A:X+n/100*w;return e+(hedef[i]-e)*s});const ic=s<1;yaz(okcu,'left',ic?bx.toFixed(1)+'px':'');yaz(okcu,'width',ic?bg.toFixed(1)+'px':'');yaz(okcu,'height',ic?bh.toFixed(1)+'px':'');yaz(okcu,'transform',ic?dortgen(0,0,bg,bh,q.map((n,i)=>n-(i%2?0:bx))):'');I.ok=cl((v/1000-.78)/.07)}else{for(const k of['left','width','height','transform'])yaz(okcu,k,'');I.ok=null}
   if(son_<=0)return;
   let a=-1;for(let d=0;d<INN;d++){if(I.im[c-d]){a=c-d;break}if(I.im[c+d]){a=c+d;break}}if(a<0)return;
-  const r=Math.min(devicePixelRatio||1,1200/w0*1.15),cw=Math.round(W*r),chh=Math.round(Hs*r),key=[a,cw,chh,Math.round(w*4),Math.round(X*2)].join();
+  const r=Math.min(devicePixelRatio||1,1500/w0*1.15),cw=Math.round(W*r),chh=Math.round(Hs*r),key=[a,cw,chh,Math.round(w*4),Math.round(X*2)].join();
   if(I.son===key)return;I.son=key;if(inc.width!==cw||inc.height!==chh){inc.width=cw;inc.height=chh}
   if(w<w0-.5){ig.fillStyle='#f5bd18';ig.fillRect(0,0,cw,chh)}ig.drawImage(I.im[a],X*r,Yy*r,w*r,w*A*r);
 }
