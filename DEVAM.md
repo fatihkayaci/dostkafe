@@ -11,8 +11,8 @@ Yeni oturumda bu dosyayı oku, sonra kaldığımız yerden devam et.
 Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölüm yanar), VIP, okçu ve oyun karakterleri, şimşek, sokak filmi (adam yağmurda dükkana yürür, kasaya adım adım döner), kamera geri çekilir, gece dükkan görünümü sayfanın altı olur.
 
 ## Sokak filmi ve alt kısım
-- `kapiTick()`: 226 kare, `sokak4-a..d.json` (telefon yalnız a ve b), son kare `sokak4-son.webp`. `SBIT=3.45`, `#kapi` yüksekliği 545svh; biri değişirse öbürü de değişmeli.
-- `sokak-veri.js`: `GEC`, gece fotoğrafını son film karesine oturtan eşleme. `alt-gece2.webp` değişirse yeniden hesaplanmalı.
+- `kapiTick()`: 226 kare, `sokak5-a..d.json` (telefon yalnız a ve b), son kare `sokak5-son.webp`. `SBIT=3.45`, `#kapi` yüksekliği 545svh; biri değişirse öbürü de değişmeli.
+- `sokak-veri.js`: `GEC`, gece fotoğrafını son film karesine oturtan eşleme. `alt-gece3.webp` değişirse yeniden hesaplanmalı.
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
 ## Fatih'in tercihleri
