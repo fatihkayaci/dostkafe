@@ -8,11 +8,14 @@ Yeni oturumda bu dosyayı oku, sonra kaldığımız yerden devam et.
 - Ana sayfa: `src/pages/index.astro`, `src/scripts/anasayfa.js`, `src/styles/anasayfa.css`.
 
 ## Ana sayfanın akışı
-Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölüm yanar), VIP, okçu ve oyun karakterleri, şimşek, sokak filmi (adam yağmurda dükkana yürür, kasaya adım adım döner), kamera geri çekilir, gece dükkan görünümü sayfanın altı olur.
+Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölüm yanar), VIP, okçu ve oyun karakterleri, şimşek, sokak filmi (adam yağmurda dükkana yürür, kasaya adım adım döner), kamera tabeladaki DOST yazısına yaklaşır, o yazı footer'daki logonun üstüne oturur, salon ışıkları ve ıslak zemindeki yansıma belirir.
 
 ## Sokak filmi ve alt kısım
 - `kapiTick()`: 226 kare, `sokak5-a..d.json` (telefon yalnız a ve b), son kare `sokak5-son.webp`. `SBIT=3.45`, `#kapi` yüksekliği 545svh; biri değişirse öbürü de değişmeli.
-- `sokak-veri.js`: `GEC`, gece fotoğrafını son film karesine oturtan eşleme. `alt-gece3.webp` değişirse yeniden hesaplanmalı.
+- Geçiş: `anasayfa.js` içinde `logoyaCiz()`; tabeladaki logonun yeri `sokak-veri.js` içindeki `LOG`.
+- Footer: `#alt`, çizen `src/scripts/su.js` (WebGL). Yansıma hazır resim değil, canlı hesaplanır. Logo `logo-isik.svg`, arkadaki ışıklar `gold-yeni.webp`den bulanıklaştırılır.
+- Fatih'in footer kararı: yansımalı büyük DOST. İstemedikleri: üstte boşluk, suda cetvel gibi çizgiler, göz alan beyaz logo.
+- Adamın bacakları ve paltonun altı 143. kareden sonra yeniden yapıldı (`araclar/sokak/bacak.py`, `yaz.py`).
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
 ## Fatih'in tercihleri

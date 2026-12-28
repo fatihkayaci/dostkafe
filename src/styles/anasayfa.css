@@ -149,24 +149,21 @@ header nav .dar{display:grid}header nav a{color:#120d00;place-items:center start
 .gir{position:relative;background:var(--y);overflow:hidden;min-height:60vh}.gir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}.gir p{position:absolute;left:24px;right:24px;bottom:24px;background:var(--k);padding:20px 24px;border-radius:6px;font-size:19px;max-width:420px}
 @media(max-width:860px){.ile{grid-template-columns:minmax(0,1fr)}.ile>div:first-child{padding:120px 20px 50px}}@media(max-width:480px){.ile dl>div{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start}}
 
-/* En alt: kamera geri çekilir, dükkan yağmurlu gecede karşı kaldırımdan görünür; linkler soldaki karanlık duvarda */
-#alt{position:relative;z-index:1;isolation:isolate;background:#000;overflow:clip;min-height:100vh;min-height:100svh}
+/* En alt: yanan logo, arkasında salonun bulanık ışıkları, altında ıslak zemin. Işıkları ve yansımayı src/scripts/su.js çizer */
+#alt{--g:min(90vw,176vh);position:relative;z-index:1;isolation:isolate;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#000}
 /* ana sayfada kapı sahnesinin son ekranının üstüne biner */
 body:has(#v-ana:not([hidden])) #alt{margin-top:-100vh;margin-top:-100svh}
+#alt canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#alt::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.5) 45%,rgba(0,0,0,.82));z-index:0;pointer-events:none}
 #alt .yag{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;opacity:.5}#alt .yag::before{content:"";position:absolute;left:0;right:0;top:-900px;height:calc(100% + 900px);background:url(/assets/anasayfa/yagmur.webp);animation:kyag .62s linear infinite paused}#alt.yan .yag::before{animation-play-state:running}
-#alt .gece{position:absolute;inset:0;overflow:hidden}#alt .gece>div{position:absolute;right:0;top:-4vh;top:-4svh;height:max(112vh,50vw);height:max(112svh,50vw);aspect-ratio:2}#alt .gece img{display:block;width:100%;height:100%}
-#alt .gece a{position:absolute;left:58.1%;top:12.7%;width:30.2%;height:9.4%}
-#alt .gece::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.42) 28%,transparent 50%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 20%);pointer-events:none}
-#alt .yazi{position:absolute;z-index:3;left:5vw;top:50%;translate:0 -50%;display:grid;grid-template-columns:auto auto;gap:clamp(20px,4.6vh,44px) clamp(36px,5vw,96px);justify-content:start}
-#alt h2{font-size:clamp(28px,2.6vw,46px);line-height:1;margin:0 0 8px;white-space:nowrap}#alt h2 b{font-weight:900;color:var(--y)}
-#alt nav{display:grid;justify-items:start;align-content:start}#alt address{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 28px;font-style:normal}
-#alt .yazi a,#alt address span{position:relative;display:flex;align-items:center;min-height:clamp(32px,5.1vh,44px);padding:0;font-weight:400;font-size:clamp(17px,1.25vw,21px);line-height:1.2;text-decoration:none;color:var(--w);white-space:nowrap}#alt nav a::before{display:none}#alt .yazi a:hover{color:var(--y)}
-#alt>p{position:absolute;z-index:3;left:5vw;bottom:18px;max-width:none;font-size:14px;color:var(--dim)}
-/* ana sayfada fotoğraf kameranın son hâliyle aynı yerdedir, önce o oturur, yazılar sonra belirir */
-#alt:not(.film) .yazi{opacity:0;transition:opacity .8s .2s}#alt.yan:not(.film) .yazi{opacity:1}
-@media (prefers-reduced-motion:reduce){#alt .yazi{opacity:1!important}}
-@media(max-width:900px){#alt{display:flex;flex-direction:column}#alt .gece{position:relative;inset:auto;flex:1 0 330px}#alt .gece>div{right:auto;left:50%;top:auto;bottom:0;height:max(100%,64vw);translate:-73.3% 0}#alt .gece::after{background:linear-gradient(0deg,#000,transparent 26%)}
-#alt .yazi{position:relative;left:auto;top:auto;translate:none;margin:6px 5vw 0;gap:14px 24px;grid-template-columns:1fr 1fr;justify-content:stretch}#alt h2{font-size:27px;margin-bottom:2px}#alt .yazi a,#alt address span{min-height:40px;font-size:17px}#alt address{gap:0 22px}#alt>p{position:relative;left:auto;bottom:auto;margin:4px 5vw 18px}}
+#alt .lg{display:block;position:relative;width:var(--g);margin:0 auto;padding-top:clamp(36px,9vh,90px)}#alt .lg img{display:block;width:100%;height:auto}
+#alt .al{position:absolute;z-index:4;left:50%;translate:-50% 0;width:var(--g);bottom:20px}
+#alt nav{display:flex;justify-content:space-between;gap:0 24px;text-shadow:0 2px 18px rgba(0,0,0,.7)}#alt nav a{font-family:var(--d);font-weight:900;letter-spacing:-.01em;line-height:1.08}#alt nav a:hover{color:var(--y)}
+#alt .kf a{font-size:min(6.1vw,10.6vh)}#alt .ik{display:flex;justify-content:space-between;align-items:center;gap:10px 32px;margin-top:1.4vh}#alt .yz{gap:0 2.4vw}#alt .yz a{font-size:min(3vw,5.2vh);color:var(--y)}#alt .yz a:hover{color:var(--w)}
+#alt .dg{display:flex;gap:10px}#alt .dg a{display:grid;place-items:center;min-height:50px;padding:0 24px;border-radius:4px;font-weight:700;background:var(--y);color:#120d00}#alt .dg a+a{background:rgba(0,0,0,.45);color:var(--w);box-shadow:inset 0 0 0 2px var(--w)}#alt .dg a:hover{background:#ffd451;color:#120d00}
+#alt .sat{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 32px;margin-top:1.6vh;padding-top:1vh;border-top:1px solid rgba(255,246,226,.28)}#alt address{display:contents}#alt .sat a,#alt .sat span,#alt small{display:flex;align-items:center;min-height:40px}#alt .sat a:hover{color:var(--y)}#alt small{font-size:15px;color:var(--dim)}
+#alt a{text-decoration:none}#alt nav a::before{display:none}
+@media(max-width:860px){#alt{--g:calc(100vw - 32px);height:auto;min-height:max(100svh,820px);display:flex;flex-direction:column}#alt .lg{margin:0 auto;padding-top:56px}#alt .al{position:relative;left:auto;translate:none;margin:230px auto 0}#alt nav{flex-wrap:wrap}#alt .kf{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}#alt .kf a{font-size:11.6vw}#alt .ik{flex-direction:column;align-items:stretch}#alt .yz{justify-content:flex-start;gap:4px 20px}#alt .yz a{font-size:8vw}#alt .dg a{flex:1;padding:0 8px}#alt .sat{justify-content:flex-start;gap:0 26px}#alt::before{height:64%}}
 
 /* gerçek iletişim bilgileri */
 #kson dd,.ile dd{font-size:18px;line-height:1.4}#kson dd a,.ile dd a{text-underline-offset:4px}
