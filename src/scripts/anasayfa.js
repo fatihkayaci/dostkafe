@@ -247,11 +247,16 @@ let mp=0,cam=null,free=null;
 const add=(cls,x,y,txt,label,fn)=>{const b=document.createElement('button');b.className=cls+' off';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',label);if(cls==='dk'){const s=document.createElement('span');s.textContent=txt;b.append(s)}else b.textContent=txt;b.onclick=fn;pan.append(b);return b};
 const zb=Object.entries(ZONES).map(([k,z])=>add('zn',...z.c,z.ad,z.ad+' bölümüne gir',()=>open(k)));
 const db=Object.entries(DESKS).map(([n,q])=>{const b=add('dk',...q,n,ad(n),()=>{S.d=n;$('#msg').textContent='';show()});b.dataset.d=n;return b});
-function open(k){S.z=k;S.d=null;$('#msg').textContent='';show()}
+function open(k){S.z=k;S.d=null;S.y=scrollY;$('#msg').textContent='';show()}
+// bölümden çıkış: Kuş bakışı düğmesi, makette boş bir yere dokunmak, Esc ya da kaydırmak
+const bol=$('#bol'),bb=[...bol.querySelectorAll('[data-bol]')];bb.forEach(b=>b.onclick=()=>open(b.dataset.bol));
 $('#back').onclick=()=>open(null);
+st.addEventListener('click',e=>{if(free&&S.z&&!e.target.closest('button,.panel'))open(null)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&free&&S.z)open(null)});
+addEventListener('scroll',()=>{if(free&&S.z&&Math.abs(scrollY-S.y)>(S.d?160:70))open(null)},{passive:true});
 function show(){
   const z=S.z&&ZONES[S.z];panel.classList.toggle('off',!free);
-  $('#back').hidden=!(z&&free);zb.forEach(b=>b.classList.toggle('off',!free||!!z));db.forEach(b=>{b.classList.toggle('off',!free||zoneOf(b.dataset.d)!==S.z);b.setAttribute('aria-pressed',b.dataset.d===S.d)});
+  bol.hidden=!(z&&free);st.classList.toggle('ice',!!(z&&free));bb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.bol===S.z));zb.forEach(b=>b.classList.toggle('off',!free||!!z));db.forEach(b=>{b.classList.toggle('off',!free||zoneOf(b.dataset.d)!==S.z);b.setAttribute('aria-pressed',b.dataset.d===S.d)});
   $('#pick').hidden=!S.d;$('#pt').textContent=S.d?ad(S.d):z?z.ad:'Nereye oturuyorsun?';
   const d=$('#pd');d.textContent=S.d?`${z.ad}, `:z?z.yazi+' ':'Makette bir bölüme dokun, içine gir ve masanı seç.';
   if(z&&z.tip){const b=document.createElement('b');b.textContent=S.d&&z.tip==='VIP'?`saati ${PRICE.VIP} TL`:`${z.tip}, saati ${PRICE[z.tip]} TL.`;d.append(b);if(!S.d)d.append(' Bir masaya dokun.')}
@@ -260,7 +265,7 @@ function show(){
 function salonTick(){
   if(ust[SV]>innerHeight||ort[SV]===1)return;
   const f=U.p>=.992;if(f!==free){free=f;if(!f){S.z=S.d=null;$('#msg').textContent=''}show()}
-  const W=st.clientWidth,H0=st.clientHeight,tall=W<H0*.95,ph=panel.offsetHeight+20,top=64,H=H0-top-ph,A=1425/2400;
+  const W=st.clientWidth,H0=st.clientHeight,tall=W<H0*.95,ph=panel.offsetHeight+20+(S.z?bol.offsetHeight+8:0),top=64,H=H0-top-ph,A=1425/2400;
   const bw=tall?W*1.0:Math.min(W*.94,H0*.8/A),k=free&&S.z&&ZONES[S.z];let t;
   if(k)t=[...k.c,tall?k.dar:k.z];else{let i=1;while(i<T.length-1&&mp>T[i][0])i++;const a=T[i-1],b=T[i],q=sm(cl((mp-a[0])/(b[0]-a[0])));t=[1,2,3].map(j=>a[j]+(b[j]-a[j])*q);if(tall)t[2]=1+(t[2]-1)*1.3}
   const fit=!k&&!tall?Math.min(1,H/(bw*A)):1,near=cl((t[2]-1)/.8);
