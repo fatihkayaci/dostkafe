@@ -342,7 +342,7 @@ addEventListener('resize',oyBoy);
 // ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
 const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .isikli img'),altk=$('#alt .kadro'),tson=new Image(),tlogo=new Image(),CAK=.12,SBIT=2.95,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
 async function sokIndir(){
-  if(KD.basla)return;KD.basla=true;tson.src=DOSYA+'tabela-son.webp';tlogo.src=DOSYA+'tabela-logo.webp';for(const i of[tson,tlogo,$('#alt .yansi img')])i.loading='eager',i.decode?.().catch(()=>{});
+  if(KD.basla)return;KD.basla=true;fetch(`${DOSYA}${SAD}-son.webp`).then(r=>r.ok&&r.blob()).then(b=>{if(b)KD.b[SN-1]=b},()=>{});tson.src=DOSYA+'tabela-son.webp';tlogo.src=DOSYA+'tabela-logo.webp';for(const i of[tson,tlogo,$('#alt .yansi img')])i.loading='eager',i.decode?.().catch(()=>{});
   for(const[ad,m]of phone?[['a',0],['b',2]]:[['a',0],['b',2],['c',1],['d',3]])try{
     const L=await(await fetch(`${DOSYA}${SAD}-${ad}.json`)).json();
     for(let k=0;k<L.length;k++){const t=atob(L[k]),u=new Uint8Array(t.length);for(let n=0;n<u.length;n++)u[n]=t.charCodeAt(n);KD.b[m+k*4]=new Blob([u],{type:'image/webp'});if(k%2)await new Promise(ok=>setTimeout(ok,4))}
@@ -354,12 +354,16 @@ const lcx=(LOG[0][0]+LOG[1][0])/2,KDR=[[0,.565],[60,.55],[120,.52],[165,.49],[19
 // son geçişte tabela: keskin çizimi film karesinin üstüne oturur, yazıları söner, logo düzleşerek alttaki dev logonun yerine gider
 const TL=[0.30042,0.12389,0.40958,0.69027],LK=[.30685,.16442,.39958,.62491];
 const afin=k=>{const[A,B,C,D]=k,ux=(B[0]-A[0]+C[0]-D[0])/2,uy=(B[1]-A[1]+C[1]-D[1])/2,vx=(D[0]-A[0]+C[0]-B[0])/2,vy=(D[1]-A[1]+C[1]-B[1])/2;return[ux,uy,vx,vy,(A[0]+B[0]+C[0]+D[0])/4-(ux+vx)/2,(A[1]+B[1]+C[1]+D[1])/4-(uy+vy)/2]};
+// tabelanın 0-1 kutusundan karedeki dört köşesine perspektif eşleme
+const PER=(()=>{const[[a,b],[c,d],[e,f],[g,h]]=TAB,X=a-c+e-g,Y=b-d+f-h,p=c-e,q=g-e,r=d-f,s=h-f,D=p*s-q*r,G=(X*s-q*Y)/D,K=(p*Y-X*r)/D;return(u,v)=>{const w=G*u+K*v+1;return[((c-a+G*c)*u+(g-a+K*g)*v+a)/w,((d-b+G*d)*u+(h-b+K*h)*v+b)/w]}})();
 function tabCiz(kare,yer,son,p,q,r){
-  const o=1-cl((p-.16)/.2),hz=tson.naturalWidth&&tlogo.naturalWidth;kare(!hz?o:p<.06?1:0);if(!hz)return;
-  const b=altl.getBoundingClientRect(),W=b.width*r/LK[2],H=b.height*r/LK[3],E=[W,0,0,H,b.left*r-LK[0]*W,b.top*r-LK[1]*H],S=afin(TAB.map(n=>son(n,b)));
-  sg.save();sg.setTransform(...afin(TAB.map(yer)).map((v,i)=>v+(E[i]-S[i])*q));
-  if(o>0){sg.globalAlpha=o*cl(p/.06);sg.drawImage(tson,0,0,1,1)}
-  sg.globalAlpha=cl(p/.06);sg.drawImage(tlogo,TL[0],TL[1],TL[2],TL[3]);sg.restore()
+  const o=1-cl((p-.16)/.2),hz=tson.naturalWidth&&tlogo.naturalWidth&&(KD.im[SN-1]||p>.06);kare(!hz?o:p<.06?1:0);if(!hz)return;
+  const b=altl.getBoundingClientRect(),W=b.width*r/LK[2],H=b.height*r/LK[3],ex=b.left*r-LK[0]*W,ey=b.top*r-LK[1]*H,
+    nk=(u,v)=>{const n=PER(u,v),a=yer(n),c=son(n,b);return[a[0]+(ex+u*W-c[0])*q,a[1]+(ey+v*H-c[1])*q]},
+    dilim=(im,x,y,w,h,n)=>{const sw=im.naturalWidth/n,sh=im.naturalHeight;for(let i=0;i<n;i++){const u=x+w*i/n,k=i<n-1?1.5:0,U=u+w/n*(1+k/sw);sg.setTransform(...afin([nk(u,y),nk(U,y),nk(U,y+h),nk(u,y+h)]));sg.drawImage(im,i*sw,0,sw+k,sh,0,0,1,1)}};
+  sg.save();const g=cl(p/.06);
+  if(o>0){sg.globalAlpha=o*g;dilim(tson,0,0,1,1,12)}
+  sg.globalAlpha=g;dilim(tlogo,...TL,6);sg.restore()
 }
 function altBirak(){if(KD.p===-1)return;KD.p=-1;for(const k of['transform','opacity','pointerEvents'])yaz(altb,k,'');yaz(altk,'opacity','');yaz(altk,'transform','');altb.classList.remove('film');if(sayfa==='ana')document.body.classList.remove('altta')}
 function kapiTick(){
@@ -369,6 +373,7 @@ function kapiTick(){
   KD.canli=!calm;const h=-ust[KP]/H;KD.v=KD.v===null||calm||Math.abs(h-KD.v)>1?h:KD.v+(h-KD.v)*(1-Math.exp(-dt_/.1));
   const v=KD.v,W=ksah.clientWidth,Hs=ksah.clientHeight,f=calm?0:cl((v-CAK)/(SBIT-CAK)),x=f*(SN-1),c=Math.round(x),p=calm?0:cl(v-SBIT),q=sm(cl(p/.6));
   if(!calm){
+    if(f>.5)skAc(SN-1);
     const on=phone?10:16;KD.im.forEach((m,i)=>{if(m&&i%16&&i!==SN-1&&Math.abs(i-c)>on+5){m.close();delete KD.im[i]}});
     for(let d=0;d<=on&&KD.bekle.size<5;d++){skAc(c+d);skAc(c-d)}
     if(!KD.bekle.size){skAc(SN-1);for(let i=0;i<SN;i+=16)if(KD.b[i]&&!KD.im[i]){skAc(i);break}}
