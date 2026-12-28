@@ -79,9 +79,9 @@ header nav .dar{display:grid}header nav a{color:#120d00;place-items:center start
 .pick .big{font-size:52px;color:var(--y);min-width:2.6em}#msg{flex-basis:100%;margin:0;max-width:none;border-top:1px solid #3a352a;padding-top:12px}#msg:empty{display:none}
 @media(max-width:640px){.panel{padding:16px 18px 18px;gap:12px}.panel .info{flex-basis:100%}.panel p{font-size:16px;line-height:1.4}.pick{width:100%;justify-content:space-between;gap:10px}.pick .big{font-size:42px;min-width:0}.pick .btn{width:100%}#pan .zn{font-size:21px;min-height:44px;padding:0 11px}#pan .zn:nth-of-type(2){margin-top:-62px}#pan .zn:nth-of-type(1){margin-left:-8px}}
 
-#oyun{z-index:5;height:270vh;height:270svh;margin-top:-100vh;margin-top:-100svh;background:none;pointer-events:none}
-#osah{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#osiyah,#okcu,#okcu video,#okcu img{position:absolute;inset:0;width:100%;height:100%}#osiyah{background:#000;will-change:opacity}
-#okcu{opacity:0;will-change:opacity;overflow:hidden}#okcu video,#okcu img{object-fit:cover;object-position:78% 0}#okat{opacity:0}#okcu::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),transparent 44%)}
+#oyun{z-index:5;height:395vh;height:395svh;margin-top:-100vh;margin-top:-100svh;background:none;pointer-events:none}
+#osah{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#osiyah,#inis,#okcu,#okcu video,#okcu img{position:absolute;inset:0;width:100%;height:100%}#osiyah{background:#000;will-change:opacity}
+#inis{pointer-events:none}#okcu{opacity:0;will-change:opacity;overflow:hidden;transform-origin:0 0}#okcu video,#okcu img{object-fit:cover;object-position:78% 0}#okat{opacity:0}#okcu::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),transparent 44%)}
 #okbas{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;background:none;padding:0;cursor:crosshair}#okbas:focus-visible{outline:3px solid var(--y);outline-offset:-8px}
 #oyaz{position:absolute;z-index:3;left:max(20px,5vw);bottom:clamp(44px,11vh,110px);display:grid;gap:16px;justify-items:start;pointer-events:none;transition:opacity .18s}#oyaz h2{font-size:clamp(58px,7.4vw,136px);line-height:.88}#oyaz p{font-size:clamp(18px,1.55vw,23px);max-width:24ch}
 #oyaz .btn{border:0;cursor:pointer;font:inherit;font-weight:700}#oyaz .btn{pointer-events:auto}#osah.atti #oyaz{opacity:0!important;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
