@@ -20,7 +20,7 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
 ## Yemek
-- Ana sayfada `#mutfak` sahnesi (`mutfakTick`), detay `#yemek` sayfası. Bilgiler `src/data/yemek.ts`; `fiyat` boşken görünmez.
+- Ana sayfada `#mutfak` sahnesi (`mutfakTick`): tost katman katman açılır, alttaki düğmeler katmanları değiştirir. Katman görselleri `tost-*.webp` (ChatGPT ile üretildi, gerçek fotoğraf değil). Detay `#yemek` sayfası gerçek fotoğraflarla. Bilgiler `src/data/yemek.ts`; `fiyat` boşken görünmez.
 - Teknik destek kaldırıldı (`/teknik` ana sayfaya yönlenir).
 
 ## Fatih'in tercihleri

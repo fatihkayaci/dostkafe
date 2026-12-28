@@ -8,7 +8,7 @@ import '../styles/anasayfa.css';
 import SeoHead from '../components/SeoHead.astro';
 import { SITE, whatsappLink } from '../data/site';
 import { HOME_DESCRIPTION, OYUNLAR, RIGS } from '../data/home';
-import { YEMEKLER } from '../data/yemek';
+import { YEMEKLER, KATMAN } from '../data/yemek';
 
 const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r) => r.vip)?.price);
 ---
@@ -46,10 +46,9 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     <div id="oyaz"><h2>500’den<br>fazla oyun</h2><p>Okçuya bas, camı kırsın, oyunlara gir.</p><button class="btn" id="okdug" type="button">Oku at</button></div>
     </div></section>
 
-    <section id="mutfak" class="kat"><div id="msah"><div id="mfoto"><img data-g="2" data-src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost" width="1664" height="936"><canvas id="buhar" aria-hidden="true"></canvas></div>
-    <div id="myaz"><h2>Acıktın mı?</h2><p>Tost da patates de dışarıdan gelmez, kendi mutfağımızda yapılır.</p>
-    <nav aria-label="Yemekler">{YEMEKLER.map((y) => <a href="#yemek" data-ye={y.id}><img data-g="2" data-src={`/assets/anasayfa/yemek-${y.id}.webp`} alt="" width="1000" height="800"><b>{y.ad}</b>{y.fiyat && <span>{y.fiyat} TL</span>}</a>)}</nav>
-    <a class="btn" href="#yemek" data-ye="">Yemeklere bak</a></div></div></section>
+    <section id="mutfak" class="kat"><div id="msah"><h2 id="mbas">Acıktın mı?</h2><canvas id="tost" role="img" aria-label="Izgaradan çıkmış tost havada katman katman açılıyor: ekmek, kaşar, sucuk, yumurta, patates"></canvas>
+    <div id="met">{Object.entries(KATMAN).map(([k, ad]) => <p data-k={k}><b>{ad}</b><span></span></p>)}</div>
+    <div id="malt"><div role="group" aria-label="Yemekler">{YEMEKLER.map((y, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-kat={JSON.stringify(y.kat)} data-id={y.id} data-yazi={y.yazi + (y.fiyat ? ` ${y.fiyat} TL.` : '')}>{y.ad}</button>)}</div><div class="mb"><p id="myazi" aria-live="polite">{YEMEKLER[0].yazi}</p><a class="btn" id="mdetay" href="#yemek" data-ye={YEMEKLER[0].id}>Detayına bak</a></div></div></div></section>
 
     <section id="kapi" class="kat"><div id="ksah"><img id="sokilk" data-g="2" data-src="/assets/anasayfa/sokak5-ilk.webp" alt="Yağmurlu gece, pelerinli biri Dost internet kafenin önünde duruyor; tabela yanıyor, kapıdan sokağa sarı ışık vuruyor"><canvas id="sok" aria-hidden="true"></canvas><div id="kgol"></div><div id="kyag" aria-hidden="true"><i></i></div>
     <div class="ky" id="kson"><h2>Bu akşam <br>gel</h2><dl><div><dt>Adres</dt><dd><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.full}</a></dd></div><div><dt>Telefon</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd></div><div><dt>Saatler</dt><dd>{SITE.hours.label}</dd></div></dl><div class="dug"><a class="btn" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a><a class="btn cer" href={SITE.mapsUrl} target="_blank" rel="noopener">Yol tarifi</a></div></div>
@@ -70,7 +69,7 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     <section class="oyalt"><div><h1>500’den fazla oyun</h1><p>Oyununu seçtiysen sıra masada. Aradığını burada göremezsen kasaya sor.</p><p class="hep">Bunlar da var: {OYUNLAR.diger.join(', ')}.</p></div><a class="btn" href="#ana" data-pick="">Masanı seç</a></section>
     </main>
     <main id="v-yemek" class="sayfa" hidden>
-    <section class="ykap"><img loading="lazy" data-px src="/assets/anasayfa/yemek-kapak.webp" alt="Kesilmiş sıcak tost, arasından kaşar ve yumurta görünüyor"><div><h1>Yemek</h1><p>Oyunu bırakmadan doy. Tost da patates de kendi mutfağımızda yapılır.</p></div></section>
+    <section class="ykap"><img loading="lazy" data-px src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost"><div><h1>Yemek</h1><p>Oyunu bırakmadan doy. Tost da patates de kendi mutfağımızda yapılır.</p></div></section>
     {YEMEKLER.map((y) => <section class="yem" id={`y-${y.id}`}><img loading="lazy" src={`/assets/anasayfa/yemek-${y.id}.webp`} alt={y.alt} width="1000" height="800"><div><h2>{y.ad}</h2>{y.fiyat && <p class="yf">{y.fiyat} TL</p>}<p>{y.yazi}</p><h3>İçinde ne var?</h3><ul>{y.malzeme.map((m) => <li>{m}</li>)}</ul></div></section>)}
     <section class="yan2"><div class="bas"><h2>Yanına</h2><a class="btn" href="#ana" data-pick="">Masanı seç</a></div><div><figure><img loading="lazy" src="/assets/anasayfa/yemek-icecek.webp" alt="Kutu ve şişe içeceklerle dolu cam kapılı buzdolabı" width="645" height="740"><figcaption>Soğuk içecek</figcaption></figure><figure><img loading="lazy" src="/assets/anasayfa/yemek-raf.webp" alt="Çikolata, bisküvi ve cips rafları" width="690" height="393"><figcaption>Çikolata, bisküvi, cips</figcaption></figure></div></section>
     </main>
