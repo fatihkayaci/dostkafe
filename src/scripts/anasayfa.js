@@ -340,7 +340,7 @@ oya.forEach(a=>{a.onpointerenter=e=>{if(e.pointerType==='mouse'&&innerWidth>inne
 addEventListener('resize',oyBoy);
 // pencere boyu değişince aynı bölümde kal
 // ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
-const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .isikli img'),tson=new Image(),tlogo=new Image(),CAK=.12,SBIT=2.95,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
+const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .isikli img'),altk=$('#alt .kadro'),tson=new Image(),tlogo=new Image(),CAK=.12,SBIT=2.95,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
 async function sokIndir(){
   if(KD.basla)return;KD.basla=true;tson.src=DOSYA+'tabela-son.webp';tlogo.src=DOSYA+'tabela-logo.webp';for(const i of[tson,tlogo,$('#alt .yansi img')])i.loading='eager',i.decode?.().catch(()=>{});
   for(const[ad,m]of phone?[['a',0],['b',2]]:[['a',0],['b',2],['c',1],['d',3]])try{
@@ -361,7 +361,7 @@ function tabCiz(kare,yer,son,p,q,r){
   if(o>0){sg.globalAlpha=o*cl(p/.06);sg.drawImage(tson,0,0,1,1)}
   sg.globalAlpha=cl(p/.06);sg.drawImage(tlogo,TL[0],TL[1],TL[2],TL[3]);sg.restore()
 }
-function altBirak(){if(KD.p===-1)return;KD.p=-1;for(const k of['transform','opacity','pointerEvents'])yaz(altb,k,'');altb.classList.remove('film');if(sayfa==='ana')document.body.classList.remove('altta')}
+function altBirak(){if(KD.p===-1)return;KD.p=-1;for(const k of['transform','opacity','pointerEvents'])yaz(altb,k,'');yaz(altk,'opacity','');yaz(altk,'transform','');altb.classList.remove('film');if(sayfa==='ana')document.body.classList.remove('altta')}
 function kapiTick(){
   const H=innerHeight,gor=ust[KP]<-H*CAK;if(ust[KP]<H*3.5&&!calm)sokIndir();
   kyag.classList.toggle('ac',gor&&ust[KP]>-H*(SBIT+1.2));ksah.classList.toggle('var',gor);
@@ -379,7 +379,7 @@ function kapiTick(){
   let a=-1;if(!calm)for(let d=0;d<SN;d++){if(KD.im[c-d]){a=c-d;break}if(KD.im[c+d]){a=c+d;break}}
   yaz(sok,'visibility',a<0?'hidden':'visible');
   // sayfanın altı yerinde belirir: dükkan kararır, yanan tabela kayıp alttaki tabelanın üstüne oturur
-  if(!calm){KD.p=p;altb.classList.add('film');const ust_=(SBIT+1-h)*H;yaz(altb,'transform',ust_>0&&ust_<=H+1?`translateY(${(-ust_).toFixed(1)}px)`:'');yaz(altb,'opacity',sm(cl((p-.54)/.36)).toFixed(3));yaz(altb,'pointerEvents',p>.8?'auto':'none');document.body.classList.toggle('altta',p>.45)}
+  if(!calm){KD.p=p;altb.classList.add('film');const ust_=(SBIT+1-h)*H;yaz(altb,'transform',ust_>0&&ust_<=H+1?`translateY(${(-ust_).toFixed(1)}px)`:'');yaz(altb,'opacity',sm(cl((p-.54)/.36)).toFixed(3));yaz(altk,'opacity',sm(cl((p-.7)/.3)).toFixed(3));yaz(altk,'transform',`translateY(${((1-sm(cl((p-.62)/.38)))*5).toFixed(2)}%)`);yaz(altb,'pointerEvents',p>.8?'auto':'none');document.body.classList.toggle('altta',p>.45)}
   if(a>=0){
     let lk=1,tx=0,ty=0;const lx=X+LOG[0][0]*w,ly=Y+LOG[0][1]*y,lw=(LOG[1][0]-LOG[0][0])*w;
     if(p>0){const r=altl.getBoundingClientRect();if(r.width){const s=Math.pow(r.width/lw,q),bx=lx+(r.left-lx)*q,by=ly+(r.top-ly)*q;lk=s;tx=bx-lx*s;ty=by-ly*s}}
