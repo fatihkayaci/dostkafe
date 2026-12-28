@@ -1,5 +1,5 @@
 import{dunyaKur}from'./dunya.js';
-import{AD,INN,SURE,INES,KOSE}from'./inis-veri.js';
+import{CAD,KN,ESIT,AD,INN,INES,INT,KOSE}from'./inis-veri.js';
 // Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
 // ---- Değiştirmesi kolay bilgiler ----
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
@@ -73,15 +73,13 @@ function vipTick(n){
 // Kareler eşit hareket aralığıyla dizili, bu yüzden her kaydırma aynı miktarda yol aldırır
 const gv=$('#gv');let gdene=0;
 function goldTick(n){if(ust[GO]<innerHeight*2.5)kaynak(gv,DOSYA+'gold.mp4');const gor=ust[GO]<innerHeight*.1&&ort[GO]<1;if(gor&&!calm){if(gv.paused&&n>gdene){gdene=n+1500;gv.play().catch(()=>{})}}else if(!gv.paused)gv.pause()}
-const ucv=$('#ucus'),ug=ucv.getContext('2d',{alpha:false}),KN=144,YOL=1.9,U={p:0,q:0,b:[],im:[],bekle:new Set(),son:'',basla:false,W:0,H:0,ph:0};
-// her karenin toplam hareketteki yeri (binde): kareler tam eşit aralıklı değil, kaydırma yine de hep aynı hızda yürüsün
-const ESIT=[0,6,14,19,25,29,34,40,46,52,58,64,71,79,86,94,102,110,118,127,131,136,143,151,160,170,181,194,202,211,219,232,244,252,260,268,280,291,302,313,324,334,344,353,362,371,379,388,396,403,411,418,425,432,440,446,453,460,467,474,481,488,495,502,509,516,523,530,536,543,549,556,562,569,576,582,589,595,602,608,614,621,627,633,640,646,652,658,664,670,676,681,687,693,698,704,710,715,721,726,732,737,742,748,753,758,763,768,773,783,788,792,802,807,816,821,825,834,838,847,851,859,867,875,882,889,896,903,910,916,922,928,933,939,944,949,954,962,970,973,982,988,995,1000];
-const karesi=f=>{const v=f*1000;let i=1;while(i<KN-1&&ESIT[i]<v)i++;return i-1+cl((v-ESIT[i-1])/(ESIT[i]-ESIT[i-1]))};
+const ucv=$('#ucus'),ug=ucv.getContext('2d',{alpha:false}),YOL=1.9,U={p:0,q:0,b:[],im:[],bekle:new Set(),son:'',basla:false,W:0,H:0,ph:0};
+const karesi=f=>{const v=f*1000;let i=1;while(i<KN-1&&ESIT[i]<v)i++;return i-1+cl((v-ESIT[i-1])/Math.max(.05,ESIT[i]-ESIT[i-1]))};
 // kareler dört dosyada: önce seyrek olanlar iner, sonra araları dolar. Çözme işi ufak parçalara bölünür, kaydırma takılmaz
 async function indir(){
   if(U.basla)return;U.basla=true;
   for(const[ad,m]of phone?[['a',0],['b',2]]:[['a',0],['b',2],['c',1],['d',3]])try{
-    const L=await(await fetch(`${DOSYA}cikis3-${ad}.json`)).json();
+    const L=await(await fetch(`${DOSYA}${CAD}-${ad}.json`)).json();
     for(let k=0;k<L.length;k++){const t=atob(L[k]),u=new Uint8Array(t.length);for(let n=0;n<u.length;n++)u[n]=t.charCodeAt(n);U.b[m+k*4]=new Blob([u],{type:'image/webp'});if(k%2)await new Promise(ok=>setTimeout(ok,4))}
   }catch(e){}
 }
@@ -129,14 +127,14 @@ function inisTick(){
   I.im.forEach((m,i)=>{if(m&&i%10&&i!==INN-1&&Math.abs(i-c)>on+5){m.close();delete I.im[i]}});
   for(let d=0;d<=on&&I.bekle.size<5;d++){inAc(c+d);inAc(c-d)}
   if(!I.bekle.size){inAc(INN-1);for(let i=0;i<INN;i+=10)if(I.b[i]&&!I.im[i]){inAc(i);break}}
-  const t=I.t=x/(INN-1)*SURE,s=sm(cl((t-.8)/(SURE-.8))),son_=I.film?I.p<=0?0:I.so<1?I.so:1-cl((s-.35)/.6):0;
+  const i0=Math.floor(x),f=x-i0,t=I.t=INT[i0]+((INT[i0+1]??INT[i0])-INT[i0])*f,s=sm(cl((v/1000-.85)/.15)),son_=I.film?I.p<=0?0:I.so<1?I.so:innerWidth<=H?1-cl((s-.08)/.32):1-cl((s-.35)/.6):0;
   yaz(inc,'opacity',son_.toFixed(3));yaz(inc,'visibility',son_>0?'visible':'hidden');
   // karenin ekrandaki yeri: önce maketin durduğu yer, sonra bütün ekran. Dar ekranda kadraj 6 numaralı ekranı izler
-  const[W,Hs,bw,cy]=yerles(),A=712/1200,w0=Math.max(W,Hs/A),u=sm(cl((I.p-.02)/.14)),w=bw*Math.pow(w0/bw,u),i0=Math.floor(x),f=x-i0,Q=KOSE[i0].map((n,k)=>n+((KOSE[i0+1]||KOSE[i0])[k]-n)*f),qx=(Q[0]+Q[2]+Q[4]+Q[6])/400,qy=(Q[1]+Q[3]+Q[5]+Q[7])/400;
+  const[W,Hs,bw,cy]=yerles(),A=712/1200,w0=Math.max(W,Hs/A),u=sm(cl((I.p-.02)/.14)),w=bw*Math.pow(w0/bw,u),Q=KOSE[i0].map((n,k)=>n+((KOSE[i0+1]||KOSE[i0])[k]-n)*f),qx=(Q[0]+Q[2]+Q[4]+Q[6])/400,qy=(Q[1]+Q[3]+Q[5]+Q[7])/400;
   const X=(W/2-bw/2)*(1-u)+cl(W/2-qx*w0,W-w0,0)*u,Yy=(cy-bw*A/2)*(1-u)+cl(Hs/2-qy*w0*A,Hs-w0*A,0)*u;
   // okçunun gerçek görüntüsü ekranın dört köşesine oturur, sonunda bütün sayfa olur
   const dik=W<=Hs,ch=dik?Hs*.68:Hs,k=Math.max(W/1280,ch/720),bx=(W-1280*k)*(dik?.84:.78),by=dik?(ch-720*k)*.5:0,bh=720*k,bg=1280*k,hedef=[bx,by,bx+bg,by,bx+bg,by+bh,bx,by+bh];
-  if(I.film){const q=Q.map((n,i)=>{const e=i%2?Yy+n/100*w*A:X+n/100*w;return e+(hedef[i]-e)*s});yaz(okcu,'transform',s>=1?'':dortgen(bx,by,bg,bh,q));I.ok=cl((t-.8)/.06)}else{yaz(okcu,'transform','');I.ok=null}
+  if(I.film){const q=Q.map((n,i)=>{const e=i%2?Yy+n/100*w*A:X+n/100*w;return e+(hedef[i]-e)*s});const ic=s<1;yaz(okcu,'left',ic?bx.toFixed(1)+'px':'');yaz(okcu,'width',ic?bg.toFixed(1)+'px':'');yaz(okcu,'height',ic?bh.toFixed(1)+'px':'');yaz(okcu,'transform',ic?dortgen(0,0,bg,bh,q.map((n,i)=>n-(i%2?0:bx))):'');I.ok=cl((v/1000-.78)/.07)}else{for(const k of['left','width','height','transform'])yaz(okcu,k,'');I.ok=null}
   if(son_<=0)return;
   let a=-1;for(let d=0;d<INN;d++){if(I.im[c-d]){a=c-d;break}if(I.im[c+d]){a=c+d;break}}if(a<0)return;
   const r=Math.min(devicePixelRatio||1,1200/w0*1.15),cw=Math.round(W*r),chh=Math.round(Hs*r),key=[a,cw,chh,Math.round(w*4),Math.round(X*2)].join();
@@ -207,7 +205,7 @@ function oyunTick(){
   const oyn=gor&&o>0&&!calm;if(oyn!==okOyn){okOyn=oyn;oyn?okb.play().catch(()=>{okOyn=false}):okb.pause()}
   if(!gor){if(OK.d)okBasa();return}
   if(so<.02&&OK.d)okBasa();
-  yaz(okcu,'opacity',o.toFixed(3));yaz(oyaz,'translate',calm?'':`0 ${((1-sm(so))*40).toFixed(1)}px`);if(!OK.d)yaz(oyaz,'opacity',so.toFixed(3));yaz(oyaz,'visibility',so>0?'visible':'hidden');
+  yaz(okcu,'opacity',o.toFixed(3));yaz(okcu,'visibility',o>0?'visible':'hidden');yaz(oyaz,'translate',calm?'':`0 ${((1-sm(so))*40).toFixed(1)}px`);if(!OK.d)yaz(oyaz,'opacity',so.toFixed(3));yaz(oyaz,'visibility',so>0?'visible':'hidden');
   yaz(osah,'pointerEvents',so>.5?'auto':'none');
 }
 
@@ -366,7 +364,7 @@ function tick(n=0){
   dt_=cl((n-son)/1000,.001,.05);son=n;
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
   if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();kapiTick()}else{vv.pause();gv.pause()}
-  const sari=sayfa==='ana'?U.p>.1&&(ust[OY]>innerHeight*-.12||I.film&&I.t<(phone?.46:.6)):sayfa==='fiyatlar'?$('.fust').getBoundingClientRect().bottom>40:sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
+  const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>innerHeight*-.12||I.film&&I.p<.36):sayfa==='fiyatlar'?$('.fust').getBoundingClientRect().bottom>40:sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=innerHeight;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);
 }
