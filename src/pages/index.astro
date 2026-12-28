@@ -73,13 +73,13 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     <main id="v-iletisim" class="sayfa" hidden><section class="ile"><div><h1>Bize gel</h1><dl><div><dt>Adres</dt><dd><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.full}</a></dd></div><div><dt>Telefon</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd></div><div><dt>Çalışma saatleri</dt><dd>{SITE.hours.label}</dd></div><div><dt>E-posta</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>{SITE.social.instagram && <div><dt>Instagram</dt><dd><a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram’a git</a></dd></div>}</dl><div class="dug"><a class="btn" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a><a class="btn cer" href={SITE.mapsUrl} target="_blank" rel="noopener">Yol tarifi</a></div></div><div class="gir"><img loading="lazy" src="/assets/anasayfa/kapi.webp" alt="Dost internet kafenin girişi: sarı kapı, siyah afişler ve kırmızı halı"><p>Bu kapıyı ve kırmızı halıyı görünce geldin demektir.</p></div></section></main>
 
     <!-- Sayfanın altı: yanan logo, arkasında salonun ışıkları, altında ıslak zemine canlı yansıması (src/scripts/su.js) -->
-    <footer id="alt"><canvas aria-hidden="true"></canvas><div class="yag" aria-hidden="true"></div>
+    <div id="altsar"><footer id="alt"><canvas aria-hidden="true"></canvas><div class="yag" aria-hidden="true"></div>
       <a class="lg" href="#ana"><img src="/assets/anasayfa/logo-isik.svg" alt="Dost, başa dön" width="560" height="124"></a>
       <div class="al">
         <nav class="kf" aria-label="İnternet kafe"><a href="#oyunlar">Oyunlar</a><a href="#fiyatlar">Fiyatlar</a><a href="/kafe">Kafe</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
         <div class="ik"><nav class="yz" aria-label="Yazılım"><a href="/yazilim">Yazılım</a><a href="/projeler">Projeler</a><a href="/teknik">Teknik destek</a><a href="/blog">Blog</a></nav><div class="dg"><a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a><a href={SITE.mapsUrl} target="_blank" rel="noopener">Yol tarifi</a></div></div>
         <div class="sat"><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.street}, Tarabya</a><a href={SITE.phoneHref}>{SITE.phone}</a><span>{SITE.hours.label}</span><small>© {new Date().getFullYear()} {SITE.name}</small></div>
-      </div></footer>
+      </div></footer></div>
     <script>
       import '../scripts/anasayfa.js';
     </script>

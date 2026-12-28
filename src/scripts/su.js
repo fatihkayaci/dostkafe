@@ -48,7 +48,7 @@ export function islakZemin(f,arkaSrc,logoSrc){
     c.filter='blur(5px) brightness(.95) saturate(1.45)';c.drawImage(m,-8,-8,816,466);c.globalCompositeOperation='lighter';c.filter='blur(12px) brightness(1.15) contrast(1.8) saturate(1.7)';c.globalAlpha=.85;c.drawImage(m,-20,-20,840,490);
     // sol tarafta da ışık olsun: aynı salonun ayna hali
     c.save();c.scale(-1,1);c.globalAlpha=.75;c.drawImage(m,-660,-10,840,490);c.restore();
-    f.classList.add('canli');boy();new ResizeObserver(boy).observe(f);if(calm){bitti=true;lg.style.opacity=1;return ciz(4)}
+    f.classList.add('canli');boy();new ResizeObserver(()=>{boy();ciz(son&&T0?(son-T0)/1000:4)}).observe(f);if(calm){bitti=true;lg.style.opacity=1;return ciz(4)}
     if(!bitti)lg.style.opacity=0;let sx=0,sy=0;f.addEventListener('pointermove',e=>{const b=f.getBoundingClientRect(),X=e.clientX-b.left,y=e.clientY-b.top;if(y>Y&&Math.hypot(X-sx,y-sy)>46){sx=X;sy=y;damla(X,y,(performance.now()-T0)/1000,.9)}});
     new IntersectionObserver(l=>{const e=l.at(-1);if(e.intersectionRatio>.3&&yan<0&&!kol.dur)yan=performance.now();const o=gor;gor=e.isIntersecting;if(gor&&!o){T0=T0||performance.now();son=performance.now();requestAnimationFrame(don)}},{threshold:[0,.31]}).observe(f)});
   return kol

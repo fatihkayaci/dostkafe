@@ -13,6 +13,7 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 ## Sokak filmi ve alt kısım
 - `kapiTick()`: 226 kare, `sokak5-a..d.json` (telefon yalnız a ve b), son kare `sokak5-son.webp`. `SBIT=3.45`, `#kapi` yüksekliği 545svh; biri değişirse öbürü de değişmeli.
 - Geçiş: `anasayfa.js` içinde `logoyaCiz()`; tabeladaki logonun yeri `sokak-veri.js` içindeki `LOG`.
+- Footer geçişte `#altsar` içinde CSS sticky ile durur; JS ile transform verilirse zıplıyor.
 - Footer: `#alt`, çizen `src/scripts/su.js` (WebGL). Yansıma hazır resim değil, canlı hesaplanır. Logo `logo-isik.svg`, arkadaki ışıklar `gold-yeni.webp`den bulanıklaştırılır.
 - Fatih'in footer kararı: yansımalı büyük DOST. İstemedikleri: üstte boşluk, suda cetvel gibi çizgiler, göz alan beyaz logo.
 - Adamın bacakları ve paltonun altı 143. kareden sonra yeniden yapıldı (`araclar/sokak/bacak.py`, `yaz.py`).

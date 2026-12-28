@@ -151,8 +151,9 @@ header nav .dar{display:grid}header nav a{color:#120d00;place-items:center start
 
 /* En alt: yanan logo, arkasında salonun bulanık ışıkları, altında ıslak zemin. Işıkları ve yansımayı src/scripts/su.js çizer */
 #alt{--g:min(90vw,176vh);position:relative;z-index:1;isolation:isolate;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#000}
-/* ana sayfada kapı sahnesinin son ekranının üstüne biner */
-body:has(#v-ana:not([hidden])) #alt{margin-top:-100vh;margin-top:-100svh}
+/* ana sayfada kapı sahnesinin son ekranının üstüne biner. Geçiş boyunca (bir ekran boyu) yerinde durması tarayıcının işi (sticky); betikle kaydırılırsa zıplar */
+body:has(#v-ana:not([hidden])) #altsar{margin-top:-100vh;margin-top:-100svh}
+@media (prefers-reduced-motion:no-preference){body:has(#v-ana:not([hidden])) #altsar{margin-top:-200vh;margin-top:-200svh;pointer-events:none}body:has(#v-ana:not([hidden])) #altsar::after{content:"";display:block;height:100vh;height:100svh}body:has(#v-ana:not([hidden])) #alt{position:sticky;top:0;opacity:0;pointer-events:none}}
 #alt canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 #alt::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.5) 45%,rgba(0,0,0,.82));z-index:0;pointer-events:none}
 #alt .yag{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;opacity:.5}#alt .yag::before{content:"";position:absolute;left:0;right:0;top:-900px;height:calc(100% + 900px);background:url(/assets/anasayfa/yagmur.webp);animation:kyag .62s linear infinite paused}#alt.yan .yag::before{animation-play-state:running}
