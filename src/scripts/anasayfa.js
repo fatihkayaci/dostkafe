@@ -1,5 +1,6 @@
 import{dunyaKur}from'./dunya.js';
 import{CAD,KN,ESIT,AD,INN,INES,INT,KOSE}from'./inis-veri.js';
+import{SAD,SN,TAB,LOG}from'./sokak-veri.js';
 // Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
 // ---- Değiştirmesi kolay bilgiler ----
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
@@ -26,7 +27,7 @@ const IC=KAT.map(e=>e.querySelector('.stage,#perde,#gsah,#st,#osah,#ksah')||e),u
 const GOLGE=IC.map((e,i)=>{if(!i&&0)return;const g=document.createElement('div');g.className='golge';e.append(g);return g});
 // siyah bölümlerin eğik kenarına ince sarı çizgi
 const gimg=$('#gv'),gsoz=$('#gsoz');
-const osiyah=$('#osiyah'),ksiyah=$('#ksiyah');
+const osiyah=$('#osiyah');
 const olcu=document.createElement('i');olcu.style.cssText='position:fixed;top:0;height:100svh;width:0;visibility:hidden';document.body.append(olcu);
 const gec={perde:0,yan:0,don:0,kucul:0},yaz=(e,k,v)=>{if(e['_'+k]!==v){e['_'+k]=v;k[0]==='-'?e.style.setProperty(k,v):e.style[k]=v}},gizle=(e,v)=>{if(e._gz!==v){e._gz=v;e.classList.toggle('gizli',v)}};
 function yerlestir(){const h=olcu.offsetHeight||innerHeight;KAT.forEach((e,i)=>{if(i<KP&&e.offsetHeight)e.style.top=Math.min(0,h-e.offsetHeight)+'px'})}
@@ -38,7 +39,7 @@ function katTick(){
   const yumusa=(k,t)=>{const v=gec[k];gec[k]=calm||Math.abs(t-v)<.001||Math.abs(t-v)>.7?t:v+(t-v)*(1-Math.exp(-dt_/.085));return sm(gec[k])};
   const P=yumusa('perde',calm?+(ust[VI]<=0):cl(-ust[VI]/H));
   const Dn=yumusa('don',calm?+(ust[GO]<=0):cl(-ust[GO]/H)),Q=sm(cl((U.p-.004)/.13));
-  const Ka=calm?+(ust[KP]<0):sm(cl(-ust[KP]/(H*.4)));
+  const Ka=+(-ust[KP]>H*CAK); // şimşek çakar, aynı yağmurun içinde sokak görünür
   // maketten ekrana iniş: kare varsa kamera iner, henüz inmediyse sahne kararır
   const it=calm?+(ust[OY]<0):cl(-ust[OY]/(H*IYOL));I.p=calm||Math.abs(it-I.p)>.6||Math.abs(it-I.p)<.0004?it:I.p+(it-I.p)*(1-Math.exp(-dt_/.07));
   I.film=!calm&&(I.film&&I.p>0||I.im.some(Boolean));const So=calm?+(ust[OY]<0):I.film?cl(I.p/.05):sm(cl(-ust[OY]/(H*.42)));
@@ -56,7 +57,7 @@ function katTick(){
   yaz(gimg,'transform',calm||!Q?'':`translate3d(${(3*Q).toFixed(3)}%,${(-7*Q).toFixed(3)}%,0) scale(${(1+.17*Q).toFixed(4)})`);
   const gs=Math.min(cl((Dn-.72)/.22),cl(1-Q*3));yaz(gsoz,'opacity',gs.toFixed(3));yaz(gsoz,'visibility',gs>0?'visible':'hidden');
   gizle(IC[OY],So<=0);yaz(osiyah,'opacity',I.film&&So<1?0:So.toFixed(3));I.so=So;
-  gizle(IC[KP],Ka<=0);yaz(ksiyah,'opacity',Ka.toFixed(3));
+  gizle(IC[KP],Ka<=0);if(Ka!==simsek.v){if(simsek.v!==undefined&&!calm&&Math.abs(-ust[KP]/H-CAK)<1.5){simsek.classList.remove('cak');void simsek.offsetWidth;simsek.classList.add('cak')}simsek.v=Ka}
 }
 
 // ---- Videolar: yaklaşınca iner, görününce oynar, üstü kapanınca durur ----
@@ -338,24 +339,52 @@ const oyAc=a=>{oya.forEach(e=>{const v=e===a;e.classList.toggle('ac',v);e.queryS
 oya.forEach(a=>{a.onpointerenter=e=>{if(e.pointerType==='mouse'&&innerWidth>innerHeight)oyAc(a)};a.querySelector('button').onclick=()=>oyAc(a);a.querySelector('button').onfocus=e=>{if(e.target.matches(':focus-visible'))oyAc(a)}});
 addEventListener('resize',oyBoy);
 // pencere boyu değişince aynı bölümde kal
-// ---- Kapı: yağmur sürer, dükkanın ışıkları sırayla yanar, kamera kapıya yürür ----
-const ksah=$('#ksah'),kdun=$('#kdun'),kim=[...kdun.children],kyag=$('#kyag'),kgol=$('#kgol'),kfi=$('#kfi'),kson=$('#kson'),KD={v:null,W:0,H:0,k:[]};
-const titre=t=>{const L=[0,.6,.1,.8,.45,1],x=cl(t)*5,i=Math.min(4,Math.floor(x));return L[i]+(L[i+1]-L[i])*(x-i)};
+// ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
+const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .isikli img'),CAK=.12,SBIT=2.95,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
+async function sokIndir(){
+  if(KD.basla)return;KD.basla=true;
+  for(const[ad,m]of phone?[['a',0],['b',2]]:[['a',0],['b',2],['c',1],['d',3]])try{
+    const L=await(await fetch(`${DOSYA}${SAD}-${ad}.json`)).json();
+    for(let k=0;k<L.length;k++){const t=atob(L[k]),u=new Uint8Array(t.length);for(let n=0;n<u.length;n++)u[n]=t.charCodeAt(n);KD.b[m+k*4]=new Blob([u],{type:'image/webp'});if(k%2)await new Promise(ok=>setTimeout(ok,4))}
+  }catch(e){}
+}
+const skAc=i=>{if(i<0||i>=SN||KD.im[i]||!KD.b[i]||KD.bekle.has(i))return;KD.bekle.add(i);createImageBitmap(KD.b[i],phone?{resizeWidth:1100,resizeHeight:619,resizeQuality:'medium'}:{}).then(m=>{KD.bekle.delete(i);if(KD.canli)KD.im[i]=m;else m.close()},()=>KD.bekle.delete(i))};
+// dar ekranda kadrajın ortası: önce adam ile kapı, sonra kapı, en sonda tabeladaki logo
+const lcx=(LOG[0][0]+LOG[1][0])/2,KDR=[[0,.565],[60,.55],[120,.52],[165,.49],[191,lcx]],kadraj=x=>{let i=1;while(i<KDR.length-1&&x>KDR[i][0])i++;const[a,A]=KDR[i-1],[b,B]=KDR[i];return A+(B-A)*sm(cl((x-a)/(b-a)))};
+function altBirak(){if(KD.p===-1)return;KD.p=-1;for(const k of['transform','opacity','pointerEvents'])yaz(altb,k,'');altb.classList.remove('film');if(sayfa==='ana')document.body.classList.remove('altta')}
 function kapiTick(){
-  const H=innerHeight,gor=ust[KP]<0;kyag.classList.toggle('ac',gor);if(!gor){if(ust[KP]>H)KD.v=null;return}
-  const h=-ust[KP]/H;KD.v=KD.v===null||calm||Math.abs(h-KD.v)>1?h:KD.v+(h-KD.v)*(1-Math.exp(-dt_/.1));const v=KD.v,W=ksah.clientWidth,Hs=ksah.clientHeight;
-  if(W!==KD.W||Hs!==KD.H){KD.W=W;KD.H=Hs;const dik=W<Hs,s=dik?Math.max(W/800,Hs*.6/1000):Hs/1190,ust_=dik?70:78,x=dik?W*.5:W*.725,
-      tam=z=>[s*z,x-890*s*z,ust_-90*s*z],yer=(z,px,py,oy)=>[s*z,x-px*s*z,Hs*oy-py*s*z];
-    KD.k=dik?[[.25,yer(1.5,890,900,.42)],[1.15,tam(1)],[1.85,tam(1.05)],[2.7,yer(1.55,890,560,.3)]]
-      :[[.25,yer(1.6,890,930,.62)],[1.15,tam(1)],[1.85,tam(1.05)],[2.7,yer(1.72,892,690,.56)]]}
-  let i=1;while(i<KD.k.length-1&&v>KD.k[i][0])i++;const[a,A]=KD.k[i-1],[b,B]=KD.k[i],q=cl((v-a)/(b-a)),K=ara(A,B,q*.45+sm(q)*.55);
-  yaz(kdun,'transform',`translate3d(${K[1].toFixed(1)}px,${K[2].toFixed(1)}px,0) scale(${K[0].toFixed(4)})`);
-  const y=calm?(v>.2?1:0):null;yaz(kim[0],'opacity',(y??cl((v-.3)/.2)).toFixed(3));yaz(kim[1],'opacity',(y??titre((v-.44)/.2)).toFixed(3));yaz(kim[2],'opacity',(y??titre((v-.78)/.2)).toFixed(3));yaz(kim[3],'opacity',(y??cl((v-1)/.16)).toFixed(3));
-  const o_=kim.map(e=>+e.style.opacity);kim.forEach((e,j)=>yaz(e,'visibility',o_[j]>0&&!o_.slice(j+1).some(x=>x>=1)?'visible':'hidden'));ksah.classList.toggle('dolu',ort[OY]===1);
-  yaz(kyag,'opacity',(cl(v/.3)*.8).toFixed(3));
-  const f=Math.min(cl((v-1)/.16),cl((1.93-v)/.12)),n=cl((v-1.95)/.16);yaz(kgol,'opacity',Math.max(cl((v-.95)/.2),n).toFixed(3));
-  yaz(kfi,'opacity',f.toFixed(3));yaz(kfi,'visibility',f>0?'visible':'hidden');yaz(kfi,'pointerEvents',f>.5?'auto':'none');yaz(kfi,'transform',calm?'':`translateY(${((1.45-v)*46).toFixed(1)}px)`);
-  yaz(kson,'opacity',n.toFixed(3));yaz(kson,'visibility',n>0?'visible':'hidden');yaz(kson,'pointerEvents',n>.5?'auto':'none');yaz(kson,'transform',calm?'':`translateY(${((1-sm(cl((v-1.95)/.5)))*44).toFixed(1)}px)`);
+  const H=innerHeight,gor=ust[KP]<-H*CAK;if(ust[KP]<H*3.5&&!calm)sokIndir();
+  kyag.classList.toggle('ac',gor&&ust[KP]>-H*(SBIT+1.2));ksah.classList.toggle('var',gor);
+  if(ust[KP]>H*.6){KD.v=null;if(KD.canli){KD.canli=false;KD.im.forEach(m=>m?.close());KD.im=[];KD.son=''}altBirak();return}
+  KD.canli=!calm;const h=-ust[KP]/H;KD.v=KD.v===null||calm||Math.abs(h-KD.v)>1?h:KD.v+(h-KD.v)*(1-Math.exp(-dt_/.1));
+  const v=KD.v,W=ksah.clientWidth,Hs=ksah.clientHeight,f=calm?0:cl((v-CAK)/(SBIT-CAK)),x=f*(SN-1),c=Math.round(x),p=calm?0:cl(v-SBIT),q=sm(cl(p/.72));
+  if(!calm){
+    const on=phone?10:16;KD.im.forEach((m,i)=>{if(m&&i%16&&i!==SN-1&&Math.abs(i-c)>on+5){m.close();delete KD.im[i]}});
+    for(let d=0;d<=on&&KD.bekle.size<5;d++){skAc(c+d);skAc(c-d)}
+    if(!KD.bekle.size){skAc(SN-1);for(let i=0;i<SN;i+=16)if(KD.b[i]&&!KD.im[i]){skAc(i);break}}
+  }
+  // görüntünün yeri: geniş ekranda bütün sayfa, dar ekranda üst kısım
+  const dik=W<Hs,ih=dik?Hs*.64:Hs,w=Math.max(W,ih*16/9),y=w*9/16,X=dik?cl(W/2-kadraj(x)*w,W-w,0):(W-w)/2,Y=-(y-ih)*(.2-.08*sm(f));
+  yaz(sokilk,'width',w.toFixed(1)+'px');yaz(sokilk,'transform',`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`);
+  let a=-1;if(!calm)for(let d=0;d<SN;d++){if(KD.im[c-d]){a=c-d;break}if(KD.im[c+d]){a=c+d;break}}
+  yaz(sok,'visibility',a<0?'hidden':'visible');
+  // sayfanın altı yerinde belirir: dükkan kararır, yanan tabela kayıp alttaki tabelanın üstüne oturur
+  if(!calm){KD.p=p;altb.classList.add('film');const ust_=(SBIT+1-h)*H;yaz(altb,'transform',ust_>0&&ust_<=H+1?`translateY(${(-ust_).toFixed(1)}px)`:'');yaz(altb,'opacity',sm(cl((p-.5)/.42)).toFixed(3));yaz(altb,'pointerEvents',p>.8?'auto':'none');document.body.classList.toggle('altta',p>.45)}
+  if(a>=0){
+    let lk=1,tx=0,ty=0;const lx=X+LOG[0][0]*w,ly=Y+LOG[0][1]*y,lw=(LOG[1][0]-LOG[0][0])*w;
+    if(p>0){const r=altl.getBoundingClientRect();if(r.width){const s=Math.pow(r.width/lw,q),bx=lx+(r.left-lx)*q,by=ly+(r.top-ly)*q;lk=s;tx=bx-lx*s;ty=by-ly*s}}
+    const r=Math.min(devicePixelRatio||1,Math.max(1,1280/w*1.25)),cw=Math.round(W*r),ch=Math.round(Hs*r),key=[a,cw,ch,Math.round(p*2000),Math.round(X*2),Math.round(Y*2)].join();
+    if(KD.son!==key){KD.son=key;if(sok.width!==cw||sok.height!==ch){sok.width=cw;sok.height=ch}
+      const ciz=()=>sg.drawImage(KD.im[a],(X*lk+tx)*r,(Y*lk+ty)*r,w*lk*r,y*lk*r);
+      if(dik||p>0){sg.fillStyle='#000';sg.fillRect(0,0,cw,ch)}ciz();
+      if(p>0){sg.fillStyle=`rgba(0,0,0,${cl(p/.42).toFixed(3)})`;sg.fillRect(0,0,cw,ch);sg.save();sg.beginPath();TAB.forEach((n,i)=>{const e=((X+n[0]*w)*lk+tx)*r,g=((Y+n[1]*y)*lk+ty)*r;i?sg.lineTo(e,g):sg.moveTo(e,g)});sg.clip();ciz();const o=cl((p-.3)/.2);if(o>0){const x0=(lx*lk+tx-lw*lk*.03)*r,x1=x0+lw*lk*1.06*r;sg.fillStyle=`rgba(0,0,0,${o.toFixed(3)})`;sg.fillRect(0,0,x0,ch);sg.fillRect(x1,0,cw-x1,ch)}sg.restore()}
+      if(dik){const e=(ih*lk+ty)*r,g=sg.createLinearGradient(0,e-ih*.24*r,0,e);g.addColorStop(0,'transparent');g.addColorStop(1,'#000');sg.fillStyle=g;sg.fillRect(0,e-ih*.24*r,cw,ch)}
+    }
+  }
+  yaz(kyag,'opacity',(.55*(1-cl(p*1.6))).toFixed(3));
+  const n=calm?+(v>.3):Math.min(cl((x-22)/16),cl((152-x)/16)),g=calm?.9:Math.min(n,.45+.55*cl((x-40)/60));
+  yaz(kgol,'opacity',(dik?Math.max(n,calm?0:.35*(1-p)):g*Math.min(1,n)).toFixed(3));
+  yaz(kson,'opacity',n.toFixed(3));yaz(kson,'visibility',n>0?'visible':'hidden');yaz(kson,'pointerEvents',n>.5?'auto':'none');yaz(kson,'transform',calm?'':`translateY(${((1-sm(cl((x-22)/40)))*36-sm(cl((x-136)/18))*30).toFixed(1)}px)`);
 }
 let boyH=0;const boyOlc=()=>{boyH=sayfa==='ana'?$('#v-ana').offsetHeight:0};
 addEventListener('resize',()=>{const h=$('#v-ana').offsetHeight;if(sayfa==='ana'&&boyH&&h&&Math.abs(h-boyH)>4&&scrollY>0)scrollTo(0,scrollY*h/boyH);boyOlc()});
@@ -365,7 +394,7 @@ $$('a[href^="#"]:not([data-pick])').forEach(a=>a.addEventListener('click',()=>{O
 function tick(n=0){
   dt_=cl((n-son)/1000,.001,.05);son=n;
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
-  if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();kapiTick()}else{vv.pause();gv.pause()}
+  if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();kapiTick()}else{vv.pause();gv.pause();altBirak()}
   const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>innerHeight*-.12||I.film&&I.p<.36):sayfa==='fiyatlar'?$('.fust').getBoundingClientRect().bottom>40:sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=innerHeight;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);
@@ -376,4 +405,4 @@ yol();yerlestir();show();tick();
 addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-son_;son_=y;yon=Math.sign(d)===Math.sign(yon)?yon+d:d;
   if(y<80||yon<-24)document.body.classList.remove('asagi');else if(yon>24)document.body.classList.add('asagi')},{passive:true});
 new IntersectionObserver(([e])=>alt.classList.toggle('yan',e.isIntersecting),{rootMargin:'0px 0px -22% 0px'}).observe(alt);
-new IntersectionObserver(([e])=>document.body.classList.toggle('altta',e.isIntersecting),{rootMargin:'0px 0px -45% 0px'}).observe(alt)}
+new IntersectionObserver(([e])=>{if(!altb.classList.contains('film'))document.body.classList.toggle('altta',e.isIntersecting)},{rootMargin:'0px 0px -45% 0px'}).observe(alt)}
