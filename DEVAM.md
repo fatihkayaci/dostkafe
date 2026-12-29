@@ -49,8 +49,9 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 3. VIP videosunun kalitesi, Yazılım/Kafe/Projeler sayfalarının yeni görünüme uydurulması, www.dostkafe.com alan adı.
 
 ## Oyunlar ve öbür sayfalar (29 Aralık 2026)
-- Oyunlar sayfası tek sahnedir (`#oys` > `#aim`, `src/scripts/nisan.js`): salonun içinde "500+ OYUN" tabelası yanar, kaydırınca kamera geri çekilir ve salonun Dost masasındaki ekran olduğu görülür; aim orada oynanır. Fatih aim yerini beğendi; düz sarı odayı, dört yüzlü film afişini ve alttaki sarı bandı beğenmedi.
-- Salonun çizimi: `araclar/aim/oda.py` (`pip install bpy`), hedef `kure.py`, siteye koyma `paket.py`. Fatih'in bilgisayarında hazır paket: `dukkan-foto-duzenlenen\aim-cizim\BASLAT.bat` (ekran kartıyla salonu, sonra telefon maketini çizer).
+- Oyunlar sayfası (Fatih'le konuşularak kararlaştırıldı, 29 Aralık): yağmurlu gecede dört tam ekran resim tek tek gelir, üstlerinde yalnız bilindik oyunlar yazar (`GECE`, `src/data/home.ts`). Kaydırınca kamera yaklaşır, sıra değişince şimşek çakar (`src/scripts/oyunlar.js`). Sonunda Gold salonu ve "ve 500+ oyun daha", ardından Dost masası ve aim (`#aim`, `src/scripts/nisan.js`). Resimler: `araclar/oyunlar/`; salon ve hedef: `araclar/aim/` (`pip install bpy`).
+- Beğenmedikleri: düz sarı oda, dört yüzün tek afişte birleşmesi, bilgisayarın içinden çıkan kamera (ana sayfada zaten var), sarı bant, bütün oyunların listesi.
+- Oyun adları kafenin 2024 Steam listesinden doğrulandı (bilgisayarındaki `Projects\\dostkafe\\src\\data\\oyunlar.json`). Valorant Steam'de değil; LoL sorulacak.
 - Öbür sayfalar `layouts/Sayfa.astro` + `styles/sayfa.css` + `scripts/sayfa.js` kullanır; menü `components/Ust.astro`, alt bölüm `components/Alt.astro` ana sayfayla ortaktır. Eski görünümün dosyaları silindi.
 - Yazılım'ın kapağı footer'ın tersidir (`#ters`): üstte YAZILIM, suda DOST. Telefondaki resmi `ters-tel.webp` (`araclar/acilis/su/s.html?ters=1`).
 - /hakkimizda ve /iletisim ana sayfadaki bölümlere yönlenir. `/#masa`, `/#masa-vip`, `/#masa-arka` doğrudan masa seçimine iner.

@@ -53,3 +53,12 @@ export const FAQ = [
   { q: 'Ne tür yazılım geliştiriyorsunuz?', a: 'Web siteleri ve web uygulamaları, iOS ve Android uygulamaları, oyunlar, masaüstü yazılım ve işletmeye özel otomasyon.' },
   { q: 'Yazılım projem için nasıl teklif alırım?', a: 'Fikrini WhatsApp’tan kısaca yaz. Önce ihtiyacını dinleyip hedefi birlikte netleştiriyoruz, sonra kapsam ve süre üzerine konuşuyoruz.' },
 ];
+
+// Oyunlar sayfasındaki tam ekran resimler ve üstlerinde yazan bilindik oyunlar (resimler: araclar/oyunlar/paket.py)
+export const GECE: { ad: string; alt: string; oyun?: string[] }[] = [
+  { ad: 'fps', alt: 'Yağmurda kasklı asker, arkasında helikopterler', oyun: ['Counter-Strike 2', 'Valorant', 'PUBG', 'Rainbow Six Siege'] },
+  { ad: 'moba', alt: 'Miğferi karla kaplı şövalyenin gözü', oyun: ['Dota 2', 'Mount & Blade: Warband', 'Age of Empires 2'] },
+  { ad: 'yaris', alt: 'Kaskının camına ışıklar vuran yarışçı', oyun: ['Forza Horizon 5', 'Euro Truck Simulator 2'] },
+  { ad: 'spor', alt: 'Yağmurda çamurlu topa vuran krampon', oyun: ['FIFA 23', 'eFootball 2024'] },
+  { ad: 'salon', alt: 'Dost’un Gold salonu: ışıklı kasalar, açık ekranlar ve sarı siyah koltuklar' },
+];
