@@ -68,15 +68,20 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     </main>
 
     <main id="v-oyunlar" class="sayfa" hidden>
-    <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı"><canvas aria-label="Atış odası: karşı duvarda 500+ OYUN yazıyor, önünde kırmızı hedefler var"></canvas>
+    <section id="oyk"><div class="afis" aria-hidden="true"><img src="/assets/anasayfa/oyun-spor.webp" alt="" loading="lazy" /><img src="/assets/anasayfa/oyun-yaris.webp" alt="" loading="lazy" /><img src="/assets/anasayfa/oyun-moba.webp" alt="" loading="lazy" /><img src="/assets/anasayfa/oyun-fps.webp" alt="" loading="lazy" /></div><div class="yagm" aria-hidden="true"></div>
+      <h1>500+ oyun</h1><div class="oykalt"><p>Hesabın yoksa dert değil, kafenin hesaplarıyla girersin.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div></section>
+    <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı">
+      <div class="kam"><img class="foto" src="/assets/anasayfa/masa-2003.webp" alt="Dost masası: sarı çerçeve, ışıklı klavye, kulaklık ve ekran" loading="lazy" /><div class="ekr"><canvas class="oda"></canvas><canvas class="oyn" aria-label="Atış salonu ve kırmızı hedefler"></canvas></div><img class="mik" src="/assets/anasayfa/mik.webp" alt="" loading="lazy" /><button type="button" class="ekrd" aria-label="Ekrana gir ve başla"></button></div>
       <div class="hud" aria-hidden="true"><b class="a"></b><span class="b"></span></div><button type="button" class="vazgec">Bırak</button>
-      <div class="menu_"><div class="bas_"><h1>Elini ısıt</h1><p class="nasil"></p></div>
-        <div class="alt_"><div class="turlar" role="group" aria-label="Çalışma seç"><button type="button" data-tur="vur">Vur</button><button type="button" data-tur="takip">Takip</button><button type="button" data-tur="refleks">Refleks</button></div>
-          <div class="git_"><button type="button" class="btn basla">Başla</button><span class="eniyi"></span></div>
-          <div class="ayar"><label class="hk" for="hoyun">Hassasiyet</label><select id="hoyun" class="hk" aria-label="Hangi oyunun hassasiyeti"><option value="cs2">CS2</option><option value="valorant">Valorant</option></select><input id="hass" class="hk" type="text" inputmode="decimal" aria-label="Hassasiyet değeri" autocomplete="off"><button type="button" class="ses"></button></div></div></div>
-      <div class="sonuc_" role="status"><p class="puan"><b></b> <small></small></p><p class="soz_"></p><p class="ayr"></p><div class="dug"><button type="button" class="btn tekrar">Tekrar</button><a class="btn cer meydan" href="https://wa.me/" target="_blank" rel="noopener">Arkadaşına meydan oku</a><button type="button" class="cik">Çalışmayı değiştir</button></div></div>
+      <div class="yan_">
+        <div class="hazir_"><h2>Elini ısıt</h2>
+          <div class="turlar" role="group" aria-label="Çalışma seç"><button type="button" data-tur="vur"><b>Vur</b><span>30 saniyede kaç hedef?</span><i></i></button><button type="button" data-tur="takip"><b>Takip</b><span>Nişanı hedefte tut</span><i></i></button><button type="button" data-tur="refleks"><b>Refleks</b><span>Çıkar çıkmaz vur</span><i></i></button></div>
+          <button type="button" class="btn basla">Başla</button>
+          <div class="ayar"><label class="hk" for="hoyun">Hassasiyet</label><select id="hoyun" class="hk" aria-label="Hangi oyunun hassasiyeti"><option value="cs2">CS2</option><option value="valorant">Valorant</option></select><input id="hass" class="hk" type="text" inputmode="decimal" aria-label="Hassasiyet değeri" autocomplete="off"><button type="button" class="ses"></button></div></div>
+        <div class="sonuc_"><p class="puan gizli" role="status"></p><h2 class="soz_"></h2><p class="ayr"></p><button type="button" class="btn tekrar">Bir daha</button><a class="btn cer meydan" href="https://wa.me/" target="_blank" rel="noopener">Arkadaşına meydan oku</a><button type="button" class="cik">Başka çalışma seç</button></div>
+      </div>
     </section>
-    <section class="oyalt"><div><h2>500+ oyun kurulu</h2><p>Hesabın yoksa dert değil, kafenin hesaplarıyla girersin. Aradığın oyun var mı diye merak ediyorsan yaz, bakalım.</p></div><div class="dug"><a class="btn" href="#ana" data-pick="">Masanı seç</a><a class="btn cer" href={whatsappLink('Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">Oyununu sor</a></div></section>
+    <section class="oyalt"><h2>Aradığın oyun var mı?</h2><div class="dug"><a class="btn" href={whatsappLink('Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">WhatsApp’tan sor</a><a class="btn cer" href="#ana" data-pick="">Masanı seç</a></div></section>
     </main>
     <main id="v-yemek" class="sayfa" hidden>
     <section class="ykap"><img loading="lazy" data-px src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost"><div><h1>Yemek</h1><p>Oyunu bırakmadan doy. Tost da patates de kendi mutfağımızda yapılır.</p></div></section>
