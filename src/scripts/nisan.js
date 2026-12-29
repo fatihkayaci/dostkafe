@@ -41,12 +41,12 @@ void main(){vec2 p=vec2(gl_FragCoord.x-.5*B.x,B.y-gl_FragCoord.y-m.y*B.y)/m.x;ve
   let K0='',K1='',kirp='',KX=[0,0],ZM=[1,0,0];
   function boy(){
     if(!kok.clientWidth)return;W=kok.clientWidth;H=kok.clientHeight;dik=W<H*.9;const F=FOTO;tabela();
-    const s=dik?W/(F.w-F.sol):Math.max(W/F.w,H/F.h),x0=W-F.w*s,y0=dik?66:(H-F.h*s)*.3,mx=x0+F.x*s,my=y0+F.y*s,mw=F.en*s,mh=F.boy*s;
+    const s=dik?W/(F.w-F.sol):Math.max(W/F.w,Math.min(H/F.h,W*.65/(F.w-F.sol))),x0=W-F.w*s,y0=dik?66:(H-F.h*s)*(F.h*s<H?.5:.3),mx=x0+F.x*s,my=y0+F.y*s,mw=F.en*s,mh=F.boy*s;
     kok.style.setProperty('--fx',x0+'px');kok.style.setProperty('--fy',y0+'px');kok.style.setProperty('--fw',F.w*s+'px');kok.style.setProperty('--fh',F.h*s+'px');
     k=Math.max(mw/W,mh/H);const tx=mx+mw/2-W*k/2,ty=my+mh/2-H*k/2;ekr.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
     const kx=(W-mw/k)/2,ky=(H-mh/k)/2;kirp=`inset(${Math.max(0,ky)}px ${Math.max(0,kx)}px)`;KX=[Math.max(0,ky),Math.max(0,kx)];{const K=1/k;ZM=[K,-tx/k/(1-K),-ty/k/(1-K)]}K0='none';K1=`matrix(${1/k},0,0,${1/k},${-tx/k},${-ty/k})`;
     f=Math.max(W*.62,H*.60);MER=dik?.50:.55;PR=dik?cl(W*.080,26,38):cl(W*.026,26,42);ZX=W*(dik?.38:.36)/f*HZ;ZU_=(H*MER-H*.17)/f*HZ;ZD_=Math.min((H*.84-H*MER)/f*HZ,ZEMIN-.35);
-    {const u=(dik?5.1:12.2)*f/(W*(dik?.74:.72));P0=[0,.9,DUV-u];M0=.375+2.4*f/u/H}kam.style.transform=ic?K1:K0;ekr.style.clipPath=ic?'none':kirp;sonS=-1;netlik();yuru()}
+    {const u=dik?5.1*f/(W*.74):Math.max(12.2*f/(W*.72),4.99*f/(H*.5));P0=[0,.9,DUV-u];M0=dik?.375+2.4*f/u/H:(108+4.85*f/u)/H} /* tabela menünün altında, çerçevesi ekrana sığar */kam.style.transform=ic?K1:K0;ekr.style.clipPath=ic?'none':kirp;sonS=-1;netlik();yuru()}
   // kaydırma: ilk yarıda salonun içinde geri yürür, sonra ekrandan çıkıp masaya döner
   const yum=x=>x*x*(3-2*x);
   function yuru(){
