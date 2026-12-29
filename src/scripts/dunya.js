@@ -11,6 +11,10 @@ vec4 al(sampler2D s,vec2 u,float b){return textureLod(s,u,max(0.,log2(float(text
 float sis(vec2 p,vec2 v,float b){return texture(N,(p+v*t)/b).r*.62+texture(N,(p+v*t*1.7)/b*2.3+.37).r*.38;}
 void main(){
   vec2 e=vec2(gl_FragCoord.x,boy.y-gl_FragCoord.y),p=(e-kam.xy)/kam.zw;
+  // görünmeyecek noktayı hiç hesaplama: kapı kapalıyken halkanın dışı
+  float d=length((p-vec2(1190.,447.))/vec2(283.,280.)),ic=1.-smoothstep(.88,.96,d);
+  ic*=1.-smoothstep(642.,664.,p.y)*smoothstep(1108.,1132.,p.x)*(1.-smoothstep(1262.,1286.,p.x));ic*=1.-smoothstep(712.,722.,p.y);
+  float o=mix(ic,1.,ac)*gor;if(o<.002){r=vec4(0.);return;}
   vec2 g=(p-vec2(940.,290.))/vec2(500.,360.);if(egri>0.&&kutu(g)>.5)p+=(texture(D,g).rg-128./255.)*64.*egri;
   vec3 h=texture(H,yA(p)).rgb;float F=h.b;h.b=smoothstep(17.,11.,abs(p.x-1156.))*smoothstep(556.,568.,p.y)*smoothstep(617.,609.,p.y);
   // iki faz birbirinin içinde erir, akış hiç başa sarmaz
@@ -36,9 +40,7 @@ void main(){
   // şelalelerin ucu: önde yükselip dağılan sis
   if(F>.01){float q=sis(p,vec2(-6.,9.),150.)*.6+sis(p+40.,vec2(7.,13.),85.)*.4,o=clamp(F*1.5*smoothstep(.2,.62,q+F*.28),0.,1.);a=mix(a,rs*1.13+vec3(.07,.05,.035)+(q-.5)*.22,o*.97);}
   // kapı kapalıyken yalnız halkanın içi; öndeki adamın çevresi filmde kalır
-  float d=length((p-vec2(1190.,447.))/vec2(283.,280.)),ic=1.-smoothstep(.88,.96,d);
-  ic*=1.-smoothstep(642.,664.,p.y)*smoothstep(1108.,1132.,p.x)*(1.-smoothstep(1262.,1286.,p.x));ic*=1.-smoothstep(712.,722.,p.y);
-  float o=mix(ic,1.,ac)*gor;r=vec4(a*o,o);
+  r=vec4(a*o,o);
 }`;
 export function dunyaKur(tuval,resimler){
   const gl=tuval.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)return null;
@@ -68,7 +70,7 @@ export function dunyaKur(tuval,resimler){
   return{ciz(x,y,a,b,t,egri,ac,gor){
     // cihaz yetişemiyorsa çizim çözünürlüğü kademe kademe düşer
     const s=performance.now(),g=s-son;son=s;if(g<120){say++;if(g>27)yav++;if(say>=150){if(yav>100&&az>.5){az*=.8;W=0}say=yav=0}}
-    const w=tuval.clientWidth,h=tuval.clientHeight;if(w!==W||h!==H){W=w;H=h;o=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.6e6/(w*h||1)))*az;tuval.width=Math.round(w*o);tuval.height=Math.round(h*o);gl.viewport(0,0,tuval.width,tuval.height)}
+    const w=tuval.clientWidth,h=tuval.clientHeight;if(w!==W||h!==H){W=w;H=h;o=Math.min(devicePixelRatio||1,w<700?1.25:1.5,Math.sqrt(2.6e6/(w*h||1)))*az;tuval.width=Math.round(w*o);tuval.height=Math.round(h*o);gl.viewport(0,0,tuval.width,tuval.height)}
     gl.uniform4f(U.kam,x*o,y*o,a*o,b*o);gl.uniform2f(U.boy,tuval.width,tuval.height);gl.uniform1f(U.t,t);gl.uniform1f(U.egri,egri);gl.uniform1f(U.ac,ac);gl.uniform1f(U.gor,gor);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }};
