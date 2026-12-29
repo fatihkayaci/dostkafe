@@ -1,0 +1,51 @@
+<!doctype html><body style="margin:0;background:#000"><canvas id="c"></canvas><script type="module">
+// telefon footer yansıması. ölçüler 390 genişliğe göre: logo 16,56 358x79.3; su 135.3'ten 365'e
+const W=390,HT=365,LG=[16,56,358,358*124/560],Y=LG[1]+LG[3],q=(+new URLSearchParams(location.search).get('w')||900)/W;
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;uniform sampler2D S;uniform vec2 R;uniform float H,t,K,q;uniform vec4 D[14];
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+17.;a*=.5;}return s;}
+float yum(vec2 p){return .62*n(p)+.30*n(p*2.03+17.)+.08*n(p*4.1+5.);}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
+ if(p.y<H){gl_FragColor=vec4(texture2D(S,vec2(p.x/R.x,min(p.y/H,.997)*.5)).rgb,1.);return;}
+ float L=430.*q,y0=(p.y-H)/q,d=(p.y-H)/L,z=1./(d+.2);vec2 w=vec2((p.x-.5*R.x)/L*z,z*2.4);
+ // yumuşak, yavaş dalga: enine uzun, boyuna kısa
+ vec2 e=vec2(.05,0.),v=w*vec2(1.3,4.2)+vec2(t*.10,-t*.34);float a0=yum(v);vec2 N=vec2(yum(v+e.yx)-a0,yum(v+e.xy+3.)-yum(v+3.))*vec2(6.,9.);
+ float hal=0.;for(int i=0;i<14;i++){float y=t-D[i].z;if(y<0.||y>2.6)continue;vec2 c=(w-D[i].xy)*vec2(1.,.8);float r=length(c)+1e-4,o=r-y*.5*D[i].w,g=sin(o*34.)*exp(-o*o*70.)*(1.-y/2.6)/(1.+y*1.2);N+=c/r*g*.9;hal+=abs(g);}
+ float dm=K*1.9-abs(p.x/R.x-.5)*1.3-.45*fbm(w*vec2(2.2,3.))-.1,kk=smoothstep(0.,.22,dm),cal=kk*(1.-smoothstep(.22,.75,dm))+4.*kk*(1.-kk);N*=(1.+2.2*cal)*mix(.9,.62,kk);
+ float m=.32+1.2*d;vec2 b=vec2(p.x+N.x*7.*m*q,H-(p.y-H)*1.0+N.y*12.*m*q);
+ // aşağı indikçe yansıma dikey yumuşar; yazı net kalır
+ float boy=mix(3.+34.*d,1.6+26.*d,kk)*q,en=(.5+3.5*d)*q,j=h(p+.5);vec3 c=vec3(0.);float T=0.;
+ for(int i=0;i<30;i++){float k=(float(i)+j)/30.*2.-1.,g=exp(-k*k*2.6),s=fract(float(i)*.618+j)*2.-1.;vec2 u=b+vec2(s*en,k*boy);float vv=u.y/H;
+  c+=texture2D(S,vec2(clamp(u.x/R.x,.001,.999),clamp(vv,.004,.996)*.5+(fract(j*7.3+float(i)*.381)<kk?.5:0.))).rgb*g*smoothstep(-.12,.10,vv);T+=g;}
+ c/=T;float par=max(c.r,max(c.g,c.b));
+ // suyun kendi parlaklığı: dalga sırtlarında ince ışık, kum yok
+ float sirt=smoothstep(.05,.55,N.y);c*=mix(.80,.97,kk)*(1.+.22*sirt*(1.-.5*kk));
+ // yazı suyun derinine doğru solar
+ c*=mix(mix(1.,.62,smoothstep(8.,80.,y0)),mix(1.10,.74,smoothstep(14.,92.,y0)),kk);
+ c*=1.-.09*smoothstep(.35,.75,yum(v*vec2(.5,1.7)+9.))*kk;
+ c*=1.-smoothstep(84.,150.,y0);
+ // ışıklar ıslak zeminde aşağı doğru uzar
+ vec3 u2=vec3(0.);float T2=0.;for(int i=0;i<24;i++){float k=(float(i)+j)/24.,s=fract(float(i)*.618+j)*2.-1.,g=1.-.5*k;u2+=texture2D(S,vec2(clamp((p.x+N.x*16.*q+s*7.*q)/R.x,.001,.999),(.10+.62*k)*.5+.5)).rgb*g;T2+=g;}
+ u2/=T2;u2=u2*u2*2.6+u2*.35;c+=u2*smoothstep(74.,112.,y0)*(1.-smoothstep(96.,222.,y0))*(.62+.42*yum(v*vec2(.6,1.3)));
+ c+=vec3(.80,.68,.50)*hal*.075*smoothstep(230.,120.,y0);c+=vec3(.013,.014,.02)*smoothstep(230.,60.,y0)*(.7+.6*a0);
+ c*=smoothstep(0.,2.2,y0)*.5+.5;
+ gl_FragColor=vec4(c,1.);}`;
+const c=document.querySelector('#c');c.width=Math.round(W*q);c.height=Math.round(HT*q/2)*2;const gl=c.getContext('webgl',{alpha:false,preserveDrawingBuffer:true}),pr=gl.createProgram();
+for(const[k,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
+gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);gl.viewport(0,0,c.width,c.height);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+const al=async u=>{const i=new Image();i.src=u;await i.decode();return i},arka=await al('gold-isik.webp'),logo=await al('logo-isik.svg'),yazi=await al('yazi-yazilim.svg');
+// sahne dokusu: üst yarı görünen sahne, alt yarı suda görünecek (YAZILIM, baş aşağı)
+{const s=document.createElement('canvas'),x=s.getContext('2d'),w=s.width=c.width,h=Math.round(Y*q);s.height=h*2;x.fillStyle='#000';x.fillRect(0,0,w,h*2);
+ const o=w/arka.width*1.06,bw=arka.width*o,bh=arka.height*o;x.globalAlpha=.86;x.filter=`blur(${3.2*q}px) saturate(1.1)`;x.drawImage(arka,(w-bw)*.5,(h-bh)*.66,bw,bh);x.filter='none';x.globalAlpha=1;
+ let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.3,'rgba(0,0,0,.08)');g.addColorStop(.6,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,.6)');x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.drawImage(s,0,0,w,h,0,h,w,h);x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,h,w,h);
+ const a=LG.map(v=>v*q);for(const[k,z]of[['rgba(255,178,60,.42)',22],['rgba(255,214,140,.35)',5]]){x.shadowColor=k;x.shadowBlur=z*q;x.drawImage(logo,...a)}x.shadowBlur=0;
+ const yh=78*q;x.save();x.translate(a[0],h*2-9*q);x.scale(1,-1);x.shadowColor='rgba(255,170,30,.55)';x.shadowBlur=13*q;x.drawImage(yazi,0,0,a[2],yh);x.restore();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s)}
+// damlalar: tohumlu, her seferinde aynı
+let tk=7;const R=()=>(tk=(tk*16807)%2147483647)/2147483647,DM=[];for(let T=-4;T<12;T+=.33+R()*.3){const d=(.06+.44*R()),z=1/(d+.2);DM.push([(R()-.5)*W/430*z,z*2.4,T,.6+.5*R()])}
+const U=k=>gl.getUniformLocation(pr,k);gl.uniform2f(U('R'),c.width,c.height);gl.uniform1f(U('H'),Math.round(Y*q));gl.uniform1f(U('q'),q);
+window.ciz=(t,K,kal=.95)=>{const f=new Float32Array(56).fill(-99);DM.filter(d=>t-d[2]>=0&&t-d[2]<2.6).slice(-14).forEach((d,i)=>f.set(d,i*4));gl.uniform4fv(U('D'),f);gl.uniform1f(U('t'),t);gl.uniform1f(U('K'),K);gl.drawArrays(gl.TRIANGLES,0,3);const o=self.kucuk??=Object.assign(document.createElement('canvas'),{width:900,height:842}),x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,900,842);return o.toDataURL('image/jpeg',.96).split(',')[1]};window.hazir=1
+</script>

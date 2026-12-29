@@ -11,5 +11,5 @@ h=re.sub(r'<title>.*?</title>','<title>Dost internet kafe, film açılışı</ti
 h=re.sub(r'href="(/(?:yazilim|kafe|teknik|projeler|blog))"',r'href="https://dostkafe.vercel.app\1" target="_blank" rel="noopener"',h)
 (O/'index.html').write_text(h)
 for f in (D/'assets/anasayfa').iterdir():
-    if f.is_file() and (f.name in h or f.name in j or f.name in c or re.match(r'(cikis\d?-|inis\d?-|sokak\d?-|kapi-film|acilis-tel|tost-)',f.name)): shutil.copy(f,O/f.name)
+    if f.is_file() and (f.name in h or f.name in j or f.name in c or re.match(r'(cikis\d?-|inis\d?-|sokak\d?-|kapi-film|acilis-tel|su-tel|tost-)',f.name)): shutil.copy(f,O/f.name)
     else: print('kullanilmiyor',f.name,f.stat().st_size)

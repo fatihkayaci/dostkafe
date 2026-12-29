@@ -20,6 +20,7 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
 ## Telefon
+- Footer yansıması telefonda hazır film: `src/scripts/su-tel.js`, `su-tel-0/1.webp`, `su-tel-1.mp4` (DOST'tan YAZILIM'a), `su-tel-2.mp4` (döngü). Çizen `araclar/acilis/su/s.html`. Bilgisayarda `su.js` sürüyor.
 - Bir resim tam inip çözülmeden gösterilmez (`hazir()`), yoksa yavaş internette ekran siyah kalıyor. Denerken yavaş internetle ve sayfa açılır açılmaz kaydırarak dene.
 - `araclar/olcum.js` yalnız önizlemede: telefonda açılış geçişinin hızını ekrana yazar. Siteye koyma.
 - Telefonda açılış kaydırmayla çizilmez, hazır filmler kendisi oynar: `src/scripts/acilis-tel.js`, `acilis-tel-0..3.mp4` (kapı, uçuş, kasaya çıkış, kasa ışıkları). Canlı çizim, katman ve tuval denendi, Fatih'in telefonunda hepsi kastı. Filmler `araclar/acilis/ren.py` ile üretilir.

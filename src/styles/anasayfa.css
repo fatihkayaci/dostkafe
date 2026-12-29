@@ -195,6 +195,10 @@ body:has(#v-ana:not([hidden])) #altsar{margin-top:calc(var(--eh)*-1)}
 #alt a{text-decoration:none}#alt nav a::before{display:none}
 @media(max-width:860px){#alt{--g:calc(100vw - 32px);height:auto;min-height:max(var(--eh),820px);display:flex;flex-direction:column}#alt .lg{margin:0 auto;padding-top:56px}#alt .al{position:relative;left:auto;translate:none;margin:10px auto 0}#alt .suya{height:220px}#alt nav{flex-wrap:wrap}#alt .kf{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}#alt .kf a{font-size:11.6vw}#alt .ik{flex-direction:column;align-items:stretch}#alt .yz{justify-content:flex-start;gap:4px 20px}#alt .yz a{font-size:8vw}#alt .dg a{flex:1;padding:0 8px}#alt .sat{justify-content:flex-start;gap:0 26px}#alt::before{height:64%}}
 
+/* telefon: ıslak zemin hazır film (su-tel.js). Ölçüler ekran enine bağlı, logo filmdeki logonun tam üstüne oturur */
+@media(max-width:699px) and (orientation:portrait){#alt{--g:91.795vw}#alt .lg{padding-top:14.36vw}#alt .suya{height:56.4vw}#alt .al{margin-top:2.6vw}
+#alt canvas{display:none}.sutel{position:absolute;left:0;top:0;width:100%;aspect-ratio:900/842;z-index:-1;overflow:hidden}.sutel>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s linear}.sutel>img:first-child{opacity:1}}
+
 /* gerçek iletişim bilgileri */
 #kson dd,.ile dd{font-size:18px;line-height:1.4}#kson dd a,.ile dd a{text-underline-offset:4px}
 .ile .dug{display:flex;flex-wrap:wrap;gap:10px}.ile .cer{background:none;color:var(--w);box-shadow:inset 0 0 0 2px var(--w)}

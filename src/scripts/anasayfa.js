@@ -3,6 +3,7 @@ import{CAD,KN,ESIT,AD,INN,INES,INT,KOSE}from'./inis-veri.js';
 import{SAD,SN,LOG}from'./sokak-veri.js';
 import{CTAM,CT,IT,KT}from'./telefon-veri.js';
 import{islakZemin}from'./su.js';
+import{suTel}from'./su-tel.js';
 import{acilisTel}from'./acilis-tel.js';
 // Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
 // ---- Değiştirmesi kolay bilgiler ----
@@ -403,7 +404,7 @@ oya.forEach(a=>{a.onpointerenter=e=>{if(e.pointerType==='mouse'&&innerWidth>inne
 addEventListener('resize',oyBoy);
 // pencere boyu değişince aynı bölümde kal
 // ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
-const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .lg img'),altk=$('#alt .al'),su=islakZemin(altb,DOSYA+'gold-isik.webp',DOSYA+'logo-isik.svg',DOSYA+'yazi-yazilim.svg'),CAK=.12,SBIT=3.45,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
+const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .lg img'),altk=$('#alt .al'),su=phone?suTel(altb,DOSYA):islakZemin(altb,DOSYA+'gold-isik.webp',DOSYA+'logo-isik.svg',DOSYA+'yazi-yazilim.svg'),CAK=.12,SBIT=3.45,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
 const sokIndir=()=>{if(!KD.basla){KD.basla=true;fetch(`${DOSYA}${SAD}-son.webp`).then(r=>r.ok&&r.blob()).then(b=>{if(b)KD.b[SN-1]=b},()=>{})}paket(SAD,SN,KD.b)};
 const skAc=i=>{if(i<0||i>=SN||KD.im[i]||!KD.b[i]||KD.bekle.has(i))return;KD.bekle.add(i);createImageBitmap(KD.b[i]).then(m=>{KD.bekle.delete(i);if(KD.canli)KD.im[i]=m;else m.close()},()=>KD.bekle.delete(i))};
 // dar ekranda kadrajın ortası: önce adam ile kapı, sonra kapı, en sonda tabeladaki logo
