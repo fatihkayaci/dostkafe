@@ -68,8 +68,9 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     </main>
 
     <main id="v-oyunlar" class="sayfa" hidden>
-    <section id="oys"><div class="oyb"><h1>500+ oyun</h1><button type="button" class="aimin">Elini ısıt</button></div>
+    <section id="oys"><h1 class="gizli">Oyunlar</h1>
       <ul class="tur4">{GECE.map((g) => <li class={g.ad} tabindex="0"><img src={`/assets/anasayfa/gece-${g.ad}-b.webp`} alt={g.alt} loading="lazy" /><img class="sim" src={`/assets/anasayfa/simsek-${g.ad}-b.webp`} alt="" loading="lazy" /><div><h2>{g.tur}</h2><p>{g.oyun.map((o) => <span>{o}</span>)}</p></div></li>)}</ul>
+      <div class="oyb"><p>ve 500+ oyun daha</p><button type="button" class="aimin">Elini ısıt</button></div>
     </section>
     <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı">
       <div class="kam"><img class="foto" src="/assets/anasayfa/masa-2003.webp" alt="Dost masası: sarı çerçeve, ışıklı klavye, kulaklık ve ekran" loading="lazy" /><div class="ekr"><canvas class="oda"></canvas><canvas class="oyn" aria-label="Atış salonu ve kırmızı hedefler"></canvas></div><img class="mik" src="/assets/anasayfa/mik.webp" alt="" loading="lazy" /><button type="button" class="ekrd" aria-label="Ekrana gir ve başla"></button></div>
