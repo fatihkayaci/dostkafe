@@ -68,20 +68,18 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     </main>
 
     <main id="v-oyunlar" class="sayfa" hidden>
-    <section id="oyk"><picture class="afis"><source media="(max-aspect-ratio:9/10)" srcset="/assets/anasayfa/oyun-afis-dar.webp" /><img src="/assets/anasayfa/oyun-afis.webp" alt="Yağmurda asker, şövalye, yarışçı ve çamurlu bir futbol topu" loading="lazy" /></picture><div class="yagm" aria-hidden="true"></div>
-      <h1>500+ oyun</h1><div class="oykalt"><p>Hesabın yoksa dert değil, kafenin hesaplarıyla girersin.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div></section>
-    <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı">
-      <div class="kam"><img class="foto" src="/assets/anasayfa/masa-2003.webp" alt="Dost masası: sarı çerçeve, ışıklı klavye, kulaklık ve ekran" loading="lazy" /><div class="ekr"><canvas class="oda"></canvas><canvas class="oyn" aria-label="Atış salonu ve kırmızı hedefler"></canvas></div><img class="mik" src="/assets/anasayfa/mik.webp" alt="" loading="lazy" /><button type="button" class="ekrd" aria-label="Ekrana gir ve başla"></button></div>
+    <section id="oys"><div id="aim" data-hal="bekle" class="acilista" role="group" aria-label="500+ oyun ve aim çalışma alanı">
+      <div class="kam"><img class="foto" src="/assets/anasayfa/masa-2003.webp" alt="Dost masası: sarı çerçeve, ışıklı klavye, kulaklık ve ekran" loading="lazy" /><div class="ekr"><picture><source media="(max-aspect-ratio:9/10)" srcset="/assets/anasayfa/aim-ilk-dar.webp" /><img src="/assets/anasayfa/aim-ilk.webp" alt="" loading="lazy" /></picture><canvas class="oda"></canvas><canvas class="oyn" aria-label="Atış salonu ve kırmızı hedefler"></canvas></div><img class="mik" src="/assets/anasayfa/mik.webp" alt="" loading="lazy" /><button type="button" class="ekrd" aria-label="Ekrana gir ve başla"></button></div>
       <div class="hud" aria-hidden="true"><b class="a"></b><span class="b"></span></div><button type="button" class="vazgec">Bırak</button>
       <div class="yan_">
         <div class="hazir_"><h2>Elini ısıt</h2>
           <div class="turlar" role="group" aria-label="Çalışma seç"><button type="button" data-tur="vur"><b>Vur</b><span>30 saniyede kaç hedef?</span><i></i></button><button type="button" data-tur="takip"><b>Takip</b><span>Nişanı hedefte tut</span><i></i></button><button type="button" data-tur="refleks"><b>Refleks</b><span>Çıkar çıkmaz vur</span><i></i></button></div>
           <button type="button" class="btn basla">Başla</button>
-          <div class="ayar"><label class="hk" for="hoyun">Hassasiyet</label><select id="hoyun" class="hk" aria-label="Hangi oyunun hassasiyeti"><option value="cs2">CS2</option><option value="valorant">Valorant</option></select><input id="hass" class="hk" type="text" inputmode="decimal" aria-label="Hassasiyet değeri" autocomplete="off"><button type="button" class="ses"></button></div></div>
+          <div class="ayar"><label class="hk" for="hoyun">Hassasiyet</label><select id="hoyun" class="hk" aria-label="Hangi oyunun hassasiyeti"><option value="cs2">CS2</option><option value="valorant">Valorant</option></select><input id="hass" class="hk" type="text" inputmode="decimal" aria-label="Hassasiyet değeri" autocomplete="off"><button type="button" class="ses"></button></div><p class="sor_">Aradığın oyun var mı? <a href={whatsappLink('Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">WhatsApp’tan sor</a></p></div>
         <div class="sonuc_"><p class="puan gizli" role="status"></p><h2 class="soz_"></h2><p class="ayr"></p><button type="button" class="btn tekrar">Bir daha</button><a class="btn cer meydan" href="https://wa.me/" target="_blank" rel="noopener">Arkadaşına meydan oku</a><button type="button" class="cik">Başka çalışma seç</button></div>
       </div>
-    </section>
-    <section class="oyalt"><h2>Aradığın oyun var mı?</h2><div class="dug"><a class="btn" href={whatsappLink('Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">WhatsApp’tan sor</a><a class="btn cer" href="#ana" data-pick="">Masanı seç</a></div></section>
+      <div class="gir_"><h1 class="gizli">500+ oyun</h1><p>Hesabın yoksa dert değil, kafenin hesaplarıyla girersin.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div>
+    </div></section>
     </main>
     <main id="v-yemek" class="sayfa" hidden>
     <section class="ykap"><img loading="lazy" data-px src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost"><div><h1>Yemek</h1><p>Oyunu bırakmadan doy. Tost da patates de kendi mutfağımızda yapılır.</p></div></section>

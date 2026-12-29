@@ -1,10 +1,15 @@
 # Aim alanının odası: gece atış salonu. 180x114 derecelik panorama çizer.
 # python3 araclar/aim/oda.py <çıktı.png> <genişlik> <örnek>
 import bpy,sys,math,random
-CIK,GEN,ORN=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);random.seed(4)
+CIK,GEN,ORN=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
+# 4. değer: taban (yalnız arka duvarın ortası, yazısız), yazi1 / yazi2 (yalnız tabelanın ışığı, tek satır / iki satır). 5. değer: yazı tipi
+MOD=sys.argv[4] if len(sys.argv)>4 else '';FONT=sys.argv[5] if len(sys.argv)>5 else ''
+YAZI=MOD.startswith('yazi')
+random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene
 def mat(ad,renk,p=.6,m=0,isik=0,kur=None):
     M=bpy.data.materials.new(ad);M.use_nodes=True;n=M.node_tree.nodes;l=M.node_tree.links;b=n['Principled BSDF'];b.inputs['Base Color'].default_value=(*renk,1);b.inputs['Roughness'].default_value=p;b.inputs['Metallic'].default_value=m
+    if YAZI and ad!='tabela':isik=0
     if isik:b.inputs['Emission Color'].default_value=(*renk,1);b.inputs['Emission Strength'].default_value=isik
     if kur:kur(n,l,b)
     return M
@@ -45,8 +50,15 @@ def ok(x,z,b,m):
     P=[(0,0),(.42,0),(1,.5),(.42,1),(0,1),(.58,.5)];v=[((p[0]-.5)*b+x,U-.22,(p[1]-.5)*b*1.35+z) for p in P];v+=[(a,U-.36,c) for a,_,c in v]
     n=6;f=[tuple(range(n-1,-1,-1))[::-1],tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)];M=bpy.data.meshes.new('ok');M.from_pydata(v,[],f);M.update();o=bpy.data.objects.new('ok',M);S.collection.objects.link(o);M.materials.append(m);bpy.context.view_layer.objects.active=o
     o.select_set(True);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.normals_make_consistent();bpy.ops.object.mode_set(mode='OBJECT')
-ok(.75,3.2,1.9,mat('isaret',(.80,.40,.010),.5,isik=.10))
-for z in(3.72,2.68):kutu(-1.0,U-.29,z,.62,.14,.62,mat('kare',(.42,.39,.33),.55,isik=.03),.01)
+def yuz(n,l,b):   # harfin yüzü bakınca sarı kalsın, çevresini yine güçlü aydınlatsın
+    P=n.new('ShaderNodeLightPath');R=n.new('ShaderNodeMapRange');R.inputs['To Min'].default_value=9;R.inputs['To Max'].default_value=1.55;l.new(P.outputs['Is Camera Ray'],R.inputs['Value']);l.new(R.outputs['Result'],b.inputs['Emission Strength'])
+    b.inputs['Base Color'].default_value=(.02,.01,0,1)
+def tabela(t,z,boy,en):   # harfler: koyu gövde, yanan ön yüz, arkasında duvara vuran ışık
+    for ad,on,kal,m in(('g',-.20,.10,mat('govde',(.02,.018,.015),.4,.6)),('y',-.33,.012,mat('tabela',(1,.50,.035),.5,0,9,yuz))):
+        c=bpy.data.curves.new(ad,'FONT');c.body=t;c.font=bpy.data.fonts.load(FONT);c.align_x='CENTER';c.size=1;c.extrude=kal;c.space_character=1.04;o=bpy.data.objects.new(ad,c);S.collection.objects.link(o);o.data.materials.append(m);bpy.context.view_layer.update()
+        k=min(boy/.70,en/o.dimensions.x);o.scale=(k,k,1);o.rotation_euler=(math.pi/2,0,0);o.location=(0,U+on,z-.35*k)
+if MOD=='yazi1':tabela('500+ OYUN',3.2,2.7,12.2)
+if MOD=='yazi2':tabela('500+',4.35,2.0,6.4);tabela('OYUN',2.05,2.0,6.4)
 # tavan: kirişler, sarkan lambalar, borular
 for j in range(9):kutu(0,-2+j*2.4,Y-.22,20,.22,.36,celik,.02)
 for x in(-5.2,-1.75,1.75,5.2):kutu(x,8,Y-.52,.10,28,.10,celik,.01)
@@ -63,12 +75,29 @@ for x in(-8,8):kutu(x,U-.35,5.9,.35,.12,.12,kirmizi,.01)
 # gövdesi görünmeyen yumuşak ışıklar
 def alan(x,y,z,b,g,r,rot):
     L=bpy.data.lights.new('a','AREA');L.energy=g;L.size=b;L.color=r;o=bpy.data.objects.new('a',L);o.location=(x,y,z);o.rotation_euler=rot;S.collection.objects.link(o);o.visible_camera=False;o.visible_glossy=False
-alan(0,8,5.6,7,170,(1,.66,.32),(math.radians(-24),0,0));alan(0,-3,5,7,170,(.35,.55,1),(math.radians(62),0,0))
-for s in(-1,1):alan(s*8.2,5,3,5,70,(1,.50,.08),(0,math.radians(90*s),0))
-W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;W.node_tree.nodes['Background'].inputs[0].default_value=(.02,.028,.05,1);W.node_tree.nodes['Background'].inputs[1].default_value=.25
+if not YAZI:
+    alan(0,8,5.6,7,170,(1,.66,.32),(math.radians(-24),0,0));alan(0,-3,5,7,170,(.35,.55,1),(math.radians(62),0,0))
+    for s in(-1,1):alan(s*8.2,5,3,5,70,(1,.50,.08),(0,math.radians(90*s),0))
+W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;W.node_tree.nodes['Background'].inputs[0].default_value=(.02,.028,.05,1);W.node_tree.nodes['Background'].inputs[1].default_value=0 if YAZI else .25
 # hafif sis
 C=bpy.data.cameras.new('k');o=bpy.data.objects.new('k',C);o.location=(0,0,1.7);o.rotation_euler=(math.pi/2,0,0);S.collection.objects.link(o);S.camera=o
 C.type='PANO';p=C if hasattr(C,'panorama_type') else C.cycles;p.panorama_type='EQUIRECTANGULAR';p.longitude_min,p.longitude_max=-math.pi/2,math.pi/2;p.latitude_min,p.latitude_max=-math.radians(57),math.radians(57)
-S.render.engine='CYCLES';c=S.cycles;c.samples=ORN;c.use_adaptive_sampling=True;c.adaptive_threshold=.03;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=7;c.glossy_bounces=4;c.diffuse_bounces=4;c.sample_clamp_indirect=6
+S.render.engine='CYCLES';c=S.cycles
+kart=''                                                  # ekran kartı varsa o çizer
+try:
+    q=bpy.context.preferences.addons['cycles'].preferences
+    for t in('OPTIX','CUDA','HIP'):
+        try:q.compute_device_type=t;q.get_devices()
+        except Exception:continue
+        if any(d.type==t for d in q.devices):
+            for d in q.devices:d.use=d.type==t
+            c.device='GPU';kart=t;break
+except Exception as e:print('ekran karti yok',e)
+print('=== cizen:',kart or 'islemci',flush=True)
+c.samples=ORN;c.use_adaptive_sampling=True;c.adaptive_threshold=.03;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=7;c.glossy_bounces=4;c.diffuse_bounces=4;c.sample_clamp_indirect=6
 S.render.resolution_x=GEN;S.render.resolution_y=round(GEN*114/180);S.render.resolution_percentage=100;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=.35
+# 6. değer: yalnız bir bölge çizilsin: "yarı en,alt,üst" derece. Tam panorama boyunda kalır, yalnız o yer dolu gelir
+B6=[float(q) for q in sys.argv[6].split(',')] if len(sys.argv)>6 else [11,-1,16] if MOD=='taban' else None
+if B6:
+    S.render.use_border=True;S.render.use_crop_to_border=len(sys.argv)>6;S.render.border_min_x,S.render.border_max_x=.5-B6[0]/180,.5+B6[0]/180;S.render.border_min_y,S.render.border_max_y=.5+B6[1]/114,.5+B6[2]/114
 S.render.image_settings.file_format='PNG';S.render.image_settings.color_depth='16';S.render.filepath=CIK;S.render.threads_mode='AUTO';bpy.ops.render.render(write_still=True)

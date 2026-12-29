@@ -167,7 +167,7 @@ function oyunaGir(){OK.don=scrollY;history.pushState(null,'','#oyunlar');goster(
 function okAt(){
   if(OK.d)return;OK.d=1;osah.classList.add('atti');
   if(calm)return oyunaGir();
-  if(oka.readyState<2){kaynak(oka,DOSYA+'okcu-ucus.mp4');$$('#oyk img[loading]').forEach(e=>e.loading='eager');return camKir()}
+  if(oka.readyState<2){kaynak(oka,DOSYA+'okcu-ucus.mp4');oyBoy();return camKir()}
   oka.currentTime=0;oka.style.opacity=1;oka.play().catch(camKir);OK.zaman=setTimeout(camKir,2200);
 }
 oka.onended=()=>camKir();$('#okbas').onclick=$('#okdug').onclick=okAt;
