@@ -401,7 +401,7 @@ function goster(h){
 // öbür sayfalardan /#masa, /#masa-vip ya da /#masa-arka ile gelen doğrudan maketin başına iner
 function yol(){const h=location.hash.slice(1),m=h.match(/^masa(?:-(vip|arka))?$/);if(m){history.replaceState(null,'','#ana');goster('ana');yerlestir();boyOlc();const git=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>masaya(m[1])));return void(document.readyState==='complete'?git():addEventListener('load',()=>setTimeout(git,60),{once:true}))}const k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar')oyBoy();boyOlc()}
 // ---- Oyunlar sayfası: aim çalışma alanı (nisan.js), ilk açılışta kurulur ----
-let nisan=null;function oyBoy(){nisan??=nisanKur($('#aim'),{DOSYA,paylas:t=>'https://wa.me/?text='+encodeURIComponent(t)});nisan.boy()}
+let nisan=null;function oyBoy(){$$('#v-oyunlar img[loading]').forEach(e=>e.loading='eager');nisan??=nisanKur($('#aim'),{DOSYA,paylas:t=>'https://wa.me/?text='+encodeURIComponent(t)});nisan.boy()}
 // pencere boyu değişince aynı bölümde kal
 // ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
 const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .lg img'),altk=$('#alt .al'),su=phone?suTel(altb,DOSYA):islakZemin(altb,DOSYA+'gold-isik.webp',DOSYA+'logo-isik.svg',DOSYA+'yazi-yazilim.svg'),CAK=.12,SBIT=3.45,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};

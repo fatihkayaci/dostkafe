@@ -68,7 +68,7 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     </main>
 
     <main id="v-oyunlar" class="sayfa" hidden>
-    <section id="oyk"><div class="afis" aria-hidden="true"><img src="/assets/anasayfa/oyun-spor.webp" alt="" loading="lazy" /><img src="/assets/anasayfa/oyun-yaris.webp" alt="" loading="lazy" /><img src="/assets/anasayfa/oyun-moba.webp" alt="" loading="lazy" /><img src="/assets/anasayfa/oyun-fps.webp" alt="" loading="lazy" /></div><div class="yagm" aria-hidden="true"></div>
+    <section id="oyk"><picture class="afis"><source media="(max-aspect-ratio:9/10)" srcset="/assets/anasayfa/oyun-afis-dar.webp" /><img src="/assets/anasayfa/oyun-afis.webp" alt="Yağmurda asker, şövalye, yarışçı ve çamurlu bir futbol topu" loading="lazy" /></picture><div class="yagm" aria-hidden="true"></div>
       <h1>500+ oyun</h1><div class="oykalt"><p>Hesabın yoksa dert değil, kafenin hesaplarıyla girersin.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div></section>
     <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı">
       <div class="kam"><img class="foto" src="/assets/anasayfa/masa-2003.webp" alt="Dost masası: sarı çerçeve, ışıklı klavye, kulaklık ve ekran" loading="lazy" /><div class="ekr"><canvas class="oda"></canvas><canvas class="oyn" aria-label="Atış salonu ve kırmızı hedefler"></canvas></div><img class="mik" src="/assets/anasayfa/mik.webp" alt="" loading="lazy" /><button type="button" class="ekrd" aria-label="Ekrana gir ve başla"></button></div>
