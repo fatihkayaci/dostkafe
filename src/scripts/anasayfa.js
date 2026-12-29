@@ -386,7 +386,7 @@ oya.forEach(a=>{a.onpointerenter=e=>{if(e.pointerType==='mouse'&&innerWidth>inne
 addEventListener('resize',oyBoy);
 // pencere boyu değişince aynı bölümde kal
 // ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
-const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .lg img'),altk=$('#alt .al'),su=islakZemin(altb,DOSYA+'gold-yeni.webp',DOSYA+'logo-isik.svg'),CAK=.12,SBIT=3.45,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
+const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .lg img'),altk=$('#alt .al'),su=islakZemin(altb,DOSYA+'gold-yeni.webp',DOSYA+'logo-isik.svg',DOSYA+'yazi-yazilim.svg'),CAK=.12,SBIT=3.45,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
 async function sokIndir(){
   if(KD.basla)return;KD.basla=true;fetch(`${DOSYA}${SAD}-son.webp`).then(r=>r.ok&&r.blob()).then(b=>{if(b)KD.b[SN-1]=b},()=>{});
   for(const[ad,m]of phone?[['a',0],['b',2]]:[['a',0],['b',2],['c',1],['d',3]])try{
@@ -404,7 +404,7 @@ function logoyaCiz(im,X,Y,w,y,p,r){
     t=sm(cl(p/.6)),m=b.width/e1[0],k=(m**t-1)/(m-1),k_=(s,h)=>(s+(h-s)*k)*r;
   sg.setTransform(k_(1,A),k_(0,B),k_(0,C),k_(1,D),k_(X,E),k_(Y,F));sg.drawImage(im,0,0,w,y);sg.setTransform(1,0,0,1,0,0)
 }
-function altBirak(){if(KD.p===-1)return;KD.p=-1;for(const k of['opacity','pointerEvents'])yaz(altb,k,'');yaz(altk,'opacity','');altb.classList.remove('film');su.dur=false;if(sayfa==='ana')document.body.classList.remove('altta')}
+function altBirak(){if(KD.p===-1)return;KD.p=-1;for(const k of['opacity','pointerEvents'])yaz(altb,k,'');yaz(altk,'opacity','');altb.classList.remove('film');su.dur=false;if(sayfa!=='ana')su.yazi=true;if(sayfa==='ana')document.body.classList.remove('altta')}
 function kapiTick(){
   const H=innerHeight,gor=ust[KP]<-H*CAK;if(ust[KP]<H*3.5&&!calm)sokIndir();
   kyag.classList.toggle('ac',gor&&ust[KP]>-H*(SBIT+1.2));ksah.classList.toggle('var',gor);
@@ -423,7 +423,7 @@ function kapiTick(){
   let a=-1;if(!calm)for(let d=0;d<SN;d++){if(KD.im[c-d]){a=c-d;break}if(KD.im[c+d]){a=c+d;break}}
   yaz(sok,'visibility',a<0?'hidden':'visible');
   // sayfanın altı yerinde belirir: tabeladaki logo büyüyüp footer'ın logosu olur, sonra yansıması ve linkler gelir
-  if(!calm){KD.p=p;altb.classList.add('film');su.dur=p<.4;if(p>=.4)su.yak();yaz(altb,'opacity',sm(cl((p-.56)/.22)).toFixed(3));yaz(altk,'opacity',sm(cl((p-.76)/.18)).toFixed(3));yaz(altb,'pointerEvents',p>.8?'auto':'none');document.body.classList.toggle('altta',p>.45)}
+  if(!calm){KD.p=p;altb.classList.add('film');su.dur=p<.4;if(p>=.4)su.yak();if(p>.8)su.yazi=true;else if(p<.62)su.yazi=false;yaz(altb,'opacity',sm(cl((p-.56)/.22)).toFixed(3));yaz(altk,'opacity',sm(cl((p-.76)/.18)).toFixed(3));yaz(altb,'pointerEvents',p>.8?'auto':'none');document.body.classList.toggle('altta',p>.45)}
   if(a>=0){
     const r=Math.min(devicePixelRatio||1,Math.max(1,1280/w*1.25)),cw=Math.round(W*r),ch=Math.round(Hs*r),key=[a,cw,ch,Math.round(p*2000),Math.round(X*2),Math.round(Y*2)].join();
     if(KD.son!==key){KD.son=key;if(sok.width!==cw||sok.height!==ch){sok.width=cw;sok.height=ch}

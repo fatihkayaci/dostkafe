@@ -15,7 +15,7 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Geçiş: `anasayfa.js` içinde `logoyaCiz()`; tabeladaki logonun yeri `sokak-veri.js` içindeki `LOG`.
 - Footer geçişte `#altsar` içinde CSS sticky ile durur; JS ile transform verilirse zıplıyor.
 - Footer: `#alt`, çizen `src/scripts/su.js` (WebGL). Yansıma hazır resim değil, canlı hesaplanır. Logo `logo-isik.svg`, arkadaki ışıklar `gold-yeni.webp`den bulanıklaştırılır.
-- Fatih'in footer kararı: yansımalı büyük DOST. İstemedikleri: üstte boşluk, suda cetvel gibi çizgiler, göz alan beyaz logo.
+- Fatih'in footer kararı: yansımalı büyük DOST, suda YAZILIM yazısı (`yazi-yazilim.svg`, `kol.yazi`); önce DOST yansır, sonra su dalgalanıp YAZILIM olur, tıklayınca `/yazilim`. İstemedikleri: üstte boşluk, suda cetvel gibi çizgiler, göz alan beyaz logo.
 - Adamın bacakları ve paltonun altı 143. kareden sonra yeniden yapıldı (`araclar/sokak/bacak.py`, `yaz.py`).
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
