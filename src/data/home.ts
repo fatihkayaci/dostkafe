@@ -54,10 +54,10 @@ export const FAQ = [
   { q: 'Yazılım projem için nasıl teklif alırım?', a: 'Fikrini WhatsApp’tan kısaca yaz. Önce ihtiyacını dinleyip hedefi birlikte netleştiriyoruz, sonra kapsam ve süre üzerine konuşuyoruz.' },
 ];
 
-// Oyunlar sayfasının tek ekranında sırayla gelen resimler ve altlarında yazan bilindik oyunlar (resimler: araclar/oyunlar/paket.py)
+// Oyunlar sayfasında yan yana duran dört tür, resmi ve bilindik oyunları (resimler: araclar/oyunlar/paket.py)
 export const GECE = [
-  { ad: 'fps', alt: 'Yağmurda kasklı asker, arkasında helikopterler', oyun: ['Counter-Strike 2', 'Valorant', 'PUBG', 'Rainbow Six Siege'] },
-  { ad: 'moba', alt: 'Miğferi karla kaplı şövalyenin gözü', oyun: ['Dota 2', 'Mount & Blade: Warband', 'Age of Empires 2'] },
-  { ad: 'yaris', alt: 'Kaskının camına ışıklar vuran yarışçı', oyun: ['Forza Horizon 5', 'GTA V', 'Euro Truck Simulator 2'] },
-  { ad: 'spor', alt: 'Yağmurda çamurlu topa vuran krampon', oyun: ['FIFA 23', 'eFootball 2024'] },
+  { ad: 'fps', tur: 'FPS', alt: 'Yağmurda kasklı asker, arkasında helikopterler', oyun: ['Counter-Strike 2', 'Valorant', 'PUBG', 'Rainbow Six Siege'] },
+  { ad: 'moba', tur: 'Strateji', alt: 'Miğferi karla kaplı şövalyenin gözü', oyun: ['Dota 2', 'Mount & Blade: Warband', 'Age of Empires 2'] },
+  { ad: 'yaris', tur: 'Yarış', alt: 'Kaskının camına ışıklar vuran yarışçı', oyun: ['Forza Horizon 5', 'GTA V', 'Euro Truck Simulator 2'] },
+  { ad: 'spor', tur: 'Futbol', alt: 'Yağmurda çamurlu topa vuran krampon', oyun: ['FIFA 23', 'eFootball 2024'] },
 ];
