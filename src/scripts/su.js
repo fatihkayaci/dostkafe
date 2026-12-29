@@ -29,7 +29,7 @@ export function islakZemin(f,arkaSrc,logoSrc,yaziSrc){
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   const U=k=>gl.getUniformLocation(pr,k),u={R:U('R'),H:U('H'),t:U('t'),px:U('px'),K:U('K'),D:U('D')},D=new Float32Array(56).fill(-9),s=document.createElement('canvas'),x=s.getContext('2d');
   let W,Hh,Y,q=1,gor=false,yan=calm?0:-1,k=0,son=0,ort=0,olc=1,K=0;
-  const arka=new Image(),logo=new Image(),yazi=new Image(),bul=document.createElement('canvas');
+  const arka=new Image(),logo=new Image(),yazi=new Image(),bul=arka;
   // sahne: bulanık salon ışıkları, önünde yanan logo (p: logonun ışığı 0–1)
   const sahne=p=>{const w=s.width=Math.round(W*q),h=Math.max(1,Math.round(Y*q)),b=f.getBoundingClientRect(),r=lg.getBoundingClientRect();
     s.height=h*2;x.fillStyle='#000';x.fillRect(0,0,w,h);const o=Math.max(w/bul.width,h*1.12/bul.height),bw=bul.width*o,bh=bul.height*o;x.globalAlpha=.25+.75*p;x.drawImage(bul,(w-bw)*.5,(h-bh)*.32,bw,bh);x.globalAlpha=1;
@@ -50,11 +50,6 @@ export function islakZemin(f,arkaSrc,logoSrc,yaziSrc){
     K+=((kol.yazi?1:0)-K>0?1:-1)*Math.min(Math.abs((kol.yazi?1:0)-K),dt/(kol.yazi?1700:700));
     if(Math.random()<dt/210)damla(Math.random()*W,Y+(Hh-Y)*(.06+.94*Math.random()),t,.7+.5*Math.random());ciz(t)};
   Promise.all([arka,logo,yazi].map((i,n)=>new Promise(o=>{i.onload=o;i.src=[arkaSrc,logoSrc,yaziSrc][n]}))).then(()=>{
-    // salonu küçültüp büyüterek bulanıklaştır, ışıkları öne çıkar
-    bul.width=800;bul.height=450;const c=bul.getContext('2d'),m=document.createElement('canvas');m.width=800;m.height=450;const y=m.getContext('2d');y.drawImage(arka,0,0,800,450);
-    c.filter='blur(5px) brightness(.95) saturate(1.45)';c.drawImage(m,-8,-8,816,466);c.globalCompositeOperation='lighter';c.filter='blur(12px) brightness(1.15) contrast(1.8) saturate(1.7)';c.globalAlpha=.85;c.drawImage(m,-20,-20,840,490);
-    // sol tarafta da ışık olsun: aynı salonun ayna hali
-    c.save();c.scale(-1,1);c.globalAlpha=.75;c.drawImage(m,-660,-10,840,490);c.restore();
     f.classList.add('canli');boy();new ResizeObserver(()=>{boy();ciz(son&&T0?(son-T0)/1000:4)}).observe(f);if(calm){bitti=true;K=1;lg.style.opacity=1;return ciz(4)}
     if(!bitti)lg.style.opacity=0;let sx=0,sy=0;f.addEventListener('pointermove',e=>{const b=f.getBoundingClientRect(),X=e.clientX-b.left,y=e.clientY-b.top;if(y>Y&&Math.hypot(X-sx,y-sy)>46){sx=X;sy=y;damla(X,y,(performance.now()-T0)/1000,.9)}});
     new IntersectionObserver(l=>{const e=l.at(-1);if(e.intersectionRatio>.3&&yan<0&&!kol.dur)yan=performance.now();const o=gor;gor=e.isIntersecting;if(gor&&!o){T0=T0||performance.now();son=performance.now();requestAnimationFrame(don)}},{threshold:[0,.31]}).observe(f)});

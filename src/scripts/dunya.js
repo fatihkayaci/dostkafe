@@ -68,7 +68,7 @@ export function dunyaKur(tuval,resimler){
   return{ciz(x,y,a,b,t,egri,ac,gor){
     // cihaz yetişemiyorsa çizim çözünürlüğü kademe kademe düşer
     const s=performance.now(),g=s-son;son=s;if(g<120){say++;if(g>27)yav++;if(say>=150){if(yav>100&&az>.5){az*=.8;W=0}say=yav=0}}
-    const w=tuval.clientWidth,h=tuval.clientHeight;if(w!==W||h!==H){W=w;H=h;o=Math.min(devicePixelRatio||1,w<700?2:1.5,Math.sqrt(2.6e6/(w*h||1)))*az;tuval.width=Math.round(w*o);tuval.height=Math.round(h*o);gl.viewport(0,0,tuval.width,tuval.height)}
+    const w=tuval.clientWidth,h=tuval.clientHeight;if(w!==W||h!==H){W=w;H=h;o=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2.6e6/(w*h||1)))*az;tuval.width=Math.round(w*o);tuval.height=Math.round(h*o);gl.viewport(0,0,tuval.width,tuval.height)}
     gl.uniform4f(U.kam,x*o,y*o,a*o,b*o);gl.uniform2f(U.boy,tuval.width,tuval.height);gl.uniform1f(U.t,t);gl.uniform1f(U.egri,egri);gl.uniform1f(U.ac,ac);gl.uniform1f(U.gor,gor);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }};
