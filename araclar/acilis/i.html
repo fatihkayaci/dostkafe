@@ -1,0 +1,6 @@
+<!doctype html><canvas id="c" style="position:absolute;left:0;top:0"></canvas><script type="module">
+import{dunyaKur}from'./dunya.js';
+const c=document.querySelector('#c');const R=['kapi-manzara','adalar-orta','adalar-yakin','adalar-akis','adalar-egri'].map(a=>{const i=new Image();i.src=a+'.webp';return i});await Promise.all(R.map(i=>i.decode()));
+c.style.width='100px';c.style.height='100px';const D=dunyaKur(c,R);window.D=D;
+// bölge: dünya koordinatında x,y,w,h; s: ölçek
+window.al=(x,y,w,h,s,t,e,ac,sade)=>{const W=Math.round(w*s),H=Math.round(h*s);if(c.style.width!==W+'px'||c.style.height!==H+'px'){c.style.width=W+'px';c.style.height=H+'px'}D.ciz(-x*s,-y*s,s,s,t,e,ac,1,sade);return c.toDataURL('image/png').split(',')[1]};window.hazir=1</script>

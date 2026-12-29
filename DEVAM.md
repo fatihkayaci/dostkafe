@@ -19,6 +19,15 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Adamın bacakları ve paltonun altı 143. kareden sonra yeniden yapıldı (`araclar/sokak/bacak.py`, `yaz.py`).
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
+## Telefon
+- Açılış uçuşu telefonda yalnız hazır katmanlar: `kapi-film-tel.mp4` (bulutlar videoda), `dunya-tel`, `masa-uzak0..3`, `masa-yumusak`. WebGL (`dunya.js`) yalnız bilgisayarda. Üreten betikler `araclar/acilis/`.
+- Dik maketin net çizimi bekleniyor (kareler gelince `araclar/telefon-maket.py`). O zamana kadar önizlemede `ara` dalı var: bilgisayar karelerinden kesilmiş net kareler.
+- Boş kaydırma olmasın: her bölüm en çok 0,2 ekran boyu durur. Bölüm boyu ya da zamanlama değişirse yeniden ölç.
+- Maket telefonda ayrı, dik çekim: `cikis-dik` (112 kare), `inis-dik` (84 kare), `plan-dik.webp`, `src/scripts/dik-veri.js`. Kareler Fatih'in bilgisayarında çizilir: Masaüstü/dukkan-foto-duzenlenen/telefon-cizim/BASLAT.bat (son-cizim içindeki dost-dukkan.blend'i kullanır). Sonra `python3 araclar/telefon-maket.py <kareler>`.
+- Sokak filminin telefon kareleri: `python3 araclar/telefon.py` (`sokak5-t1..t4`).
+- Sahne boyu `--eh` (100lvh), JS'te `EH`; `CUB` adres çubuğunun payı. Sahnelerde `innerHeight` ya da `svh` kullanma, altta boşluk kalır.
+- Canvas `filter` kullanma: iPhone'da çalışmaz (gölge `shadowBlur` ile, footer ışığı hazır `gold-isik.webp`).
+
 ## Yemek
 - Ana sayfada `#mutfak` sahnesi (`mutfakTick`): tost katman katman açılır, alttaki düğmeler katmanları değiştirir. Katman görselleri `tost-*.webp` (ChatGPT ile üretildi, gerçek fotoğraf değil). Detay `#yemek` sayfası gerçek fotoğraflarla. Bilgiler `src/data/yemek.ts`; `fiyat` boşken görünmez.
 - Teknik destek kaldırıldı (`/teknik` ana sayfaya yönlenir).

@@ -271,9 +271,10 @@ const ISIK=[0.21,0.20,0.21,0.22,0.23,0.25,0.29,0.29,0.29,0.29,0.29,0.29,0.30,0.3
 // Yükleme sırası: 1) ilk resim  2) açılışın katmanları ve film  3) aşağıdaki bölümlerin resimleri.
 // HTML'de data-g="1" ve "2" olanlar sırası gelince iner. Dar ekranda filmin yalnız ortası olan küçük dosya kullanılır.
 const ilk=$('#ilk'),darmi=matchMedia('(max-aspect-ratio:58/100)'),yukle=g=>$$(`[data-g="${g}"]`).forEach(e=>{const y=e.dataset.src;if(y){delete e.dataset.src;e.tagName==='VIDEO'?e.poster=y:e.src=y}});
-const filmKoy=()=>{vid.classList.remove('hazir');delete vid.dataset.ad;delete vid.dataset.b;kaynak(vid,DOSYA+(darmi.matches?'kapi-film-dar.mp4':'kapi-film.mp4'))};
+const filmKoy=()=>{vid.classList.remove('hazir');delete vid.dataset.ad;delete vid.dataset.b;kaynak(vid,DOSYA+(darmi.matches?phone?'kapi-film-tel.mp4':'kapi-film-dar.mp4':'kapi-film.mp4'))};
 // açılışın resimleri inince içerideki dünya canlanır (dunya.js); kart kaybolursa aynı resimler hareketsiz kalır
 let DN=null;function canlandir(){
+  if(phone)return;
   const yeni=ad=>{const i=new Image();i.src=DOSYA+ad;return i},R=[...dny,yeni('adalar-akis.webp'),yeni('adalar-egri.webp')];
   Promise.all(R.map(i=>i.decode())).then(()=>{DN=dunyaKur(canli,R);if(DN)dny.forEach(e=>yaz(e,'opacity','0'))}).catch(()=>{});
   canli.addEventListener('webglcontextlost',()=>{DN=null});
@@ -282,10 +283,16 @@ let basladi=false;function filmBasla(){
   if(basladi)return;basladi=true;const sira=()=>{yukle(1);canlandir();if(calm)return yukle(2);const son_=async()=>{yukle(2);if(phone&&!son_.b){son_.b=1;while(sahneV<2.1)await new Promise(ok=>setTimeout(ok,400));await paket(CAD,KN,U.b,1);await paket(AD,INN,I.b,1);await paket(SAD,SN,KD.b,1)}};vid.addEventListener('canplaythrough',son_,{once:true});setTimeout(son_,6000);filmKoy();darmi.addEventListener('change',filmKoy)};
   ilk.complete?sira():(ilk.onload=ilk.onerror=sira);
 }
-vid.addEventListener('playing',()=>vid.classList.add('hazir'));
+vid.addEventListener('playing',()=>{vid.classList.add('hazir');setTimeout(()=>uzak.style.background='none',600)});
 let dene=0;
 // Kamera adalara doğru uçar. Adalar uzakta, taş kapı ve adam yakında: kapı daha hızlı büyüyüp yanlardan geçer.
 // Film karesindeki ekranın ortası 1187.7,421.5, eni 134; masa resminde ortası 1140.5,308, eni 659
+// Telefonda uçuşun tamamı hazır resimlerle: canlı çizim ve maske yok, tarayıcı yalnız resimleri büyütür. Bulutların akışı videonun içinde (araclar/acilis).
+// dunya-tel: bütün manzara, masa-uzak0..3: ortadaki masanın yakını, gerçek masaya doğru adım adım bükülür, masa-yumusak: kenarı yumuşak masa
+const EGIK=[];let masaY=null;if(phone){
+  const res=(ad,x,y,w,h,ev,cls='')=>{const i=document.createElement('img');i.alt='';i.className=cls;i.dataset.g=1;i.dataset.src=DOSYA+ad+'.webp';i.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;will-change:opacity;opacity:.004`;ev(i);return i};
+  $$('.dny').forEach(e=>e.remove());const u=e=>$('#uzak').append(e);res('dunya-tel',700,0,980,941,u,'dny');res('masa-uzak0',940,290,500,360,u,'dny');for(const n of[1,2,3])EGIK.push(res('masa-uzak'+n,940,290,500,360,u));
+  masaY=res('masa-yumusak',0,0,1666,941,e=>$('#masa').before(e))}
 const dunya=$('#dunya'),uzak=$('#uzak'),tas=$('#tas'),dny=$$('.dny'),gokk=$('#gok'),canli=$('#canli'),masa=$('#masa'),pg=$('#perdegolge'),soz=$('#soz'),soz2=$('#soz2'),ustr=$('#ust'),renk=$('#renk'),yumus=t=>t*t*t*(t*(6*t-15)+10);
 const ORAN=134/659,KAPI=.55;
 function kameralar(W,H){
@@ -306,9 +313,11 @@ function sahne(g,n){
   const[b0,bx,by]=KAM[0],M=KAM[1],son=M[0]/ORAN,a=b0*Math.pow(son/b0,t),z=1-b0/a,u=z/(1-b0/son);
   // hedef ekranın görüntüdeki yeri
   const X=bx+1187.7*b0,Y=by+421.5*b0,px=X+(M[1]+1140.5*M[0]-X)*sm(u),py=Y+(M[2]+308*M[0]-Y)*sm(u),b=a*(1-.0755*t);
-  const ic=t<1;yaz(uzak,'visibility',ic&&!(phone&&DN&&DN.b&&n-DN.b>750&&v>.26)?'visible':'hidden');yaz(gokk,'visibility',ic?'visible':'hidden');yaz(canli,'visibility',ic&&DN?'visible':'hidden');
-  if(ic){const ux=px-1187.7*a,uy=py-421.5*b,T_=kon(ux,uy,a,b),n_=cl((v-.08)/.16);yaz(uzak,'transform',T_);yaz(gokk,'transform',T_);// telefonda uçuş başlayınca bulut ve şelalelerin hareketi durur, çizim hafifler, kaydırma takılmaz
-    if(DN){if(!DN.b)DN.b=n;DN.ciz(ux,uy,a,b,calm?0:n/1000,sm(cl((a*ORAN/M[0]-.36)/.24)),sm(n_),calm?1:sm(cl((n-DN.b)/700)),phone?sm(cl((v-.02)/.13)):0)}else dny.forEach(e=>yaz(e,'opacity',n_.toFixed(3)))}
+  const ic=t<1;yaz(uzak,'visibility',ic?'visible':'hidden');yaz(gokk,'visibility',ic?'visible':'hidden');yaz(canli,'visibility',ic&&DN?'visible':'hidden');
+  if(ic){const ux=px-1187.7*a,uy=py-421.5*b,T_=kon(ux,uy,a,b),n_=phone?cl((v-.03)/.2):cl((v-.08)/.16);yaz(uzak,'transform',T_);yaz(gokk,'transform',T_);if(phone){
+      dny.forEach(e=>yaz(e,'opacity',Math.max(n_,.004).toFixed(3)));const ort_=n_>=1?'hidden':'visible';yaz(vid,'visibility',ort_);yaz($('#ilk'),'visibility',ort_);
+      const e_=3*sm(cl((a*ORAN/M[0]-.34)/.26));EGIK.forEach((e,i)=>yaz(e,'opacity',Math.max(cl(e_-i),.004).toFixed(3)))
+    }else if(DN){if(!DN.b)DN.b=n;DN.ciz(ux,uy,a,b,calm?0:n/1000,sm(cl((a*ORAN/M[0]-.36)/.24)),sm(n_),calm?1:sm(cl((n-DN.b)/700)))}else dny.forEach(e=>yaz(e,'opacity',n_.toFixed(3)))}
   // kapı önümüzden geçer; büyürken filmin yerini kendi resmi alır
   const kz=z/KAPI,kac=ic&&kz<.86;yaz(tas,'visibility',kac?'visible':'hidden');
   if(kac){const f=b0/(1-kz);yaz(tas,'transform',kon(px-1187.7*f,py-421.5*f,f));yaz(tas,'opacity',Math.min(cl((v-.02)/.08),cl((.86-kz)/.1)).toFixed(3))}
@@ -317,20 +326,21 @@ function sahne(g,n){
   // masada kamera hafifçe nefes alır
   const nf=calm||ic?0:cl((v-2.1)/.4)*(1-cl(cikis*3));if(nf){const q=1+.012*nf*(1+Math.sin(n/2600));K=[K[0]*q,K[1]-(q-1)*1140*K[0]+Math.sin(n/3100)*3*nf,K[2]-(q-1)*308*K[0]]}
   yaz(dunya,'transform',kon(K[1],K[2],K[0]));
-  const y=K[0]/M[0],m=ic?sm(cl((y-.6)/.1)):1,ac=sm(cl((y-.66)/.27)),son_=cl((y-.93)/.07);if(ic){const uo=(1-sm(cl((y-.78)/.15))).toFixed(3);yaz(uzak,'opacity',uo);yaz(gokk,'opacity',uo);yaz(canli,'opacity',uo)}
-  yaz(masa,'visibility',m>0||phone?'visible':'hidden');yaz(masa,'opacity',Math.max(m,phone?.004:0).toFixed(3));if(masa._ac!==ic){masa._ac=ic;masa.classList.toggle('acil',ic)}
+  const y=K[0]/M[0],m=ic?phone?sm(cl((y-.84)/.15)):sm(cl((y-.6)/.1)):1,ac=sm(cl((y-.66)/.27)),son_=cl((y-.93)/.07);if(ic){const uo=(1-sm(cl(phone?(y-.86)/.13:(y-.78)/.15))).toFixed(3);yaz(uzak,'opacity',uo);yaz(gokk,'opacity',uo);yaz(canli,'opacity',uo)}
+  yaz(masa,'visibility',m>0||phone?'visible':'hidden');yaz(masa,'opacity',Math.max(m,phone?.004:0).toFixed(3));if(masaY){yaz(masaY,'opacity',Math.max(ic?sm(cl((y-.55)/.25)):0,.004).toFixed(3));yaz(masaY,'visibility',ic?'visible':'hidden')}
+  if(!phone&&masa._ac!==ic){masa._ac=ic;masa.classList.toggle('acil',ic)}
   yaz(dunya,'--alt',(ic?son_:1).toFixed(3));
-  if(ic&&m>0){yaz(masa,'--mx',(650+460*ac+700*son_).toFixed(0));yaz(masa,'--my',(430+400*ac+400*son_).toFixed(0))}
-  yaz(ustr,'visibility',v>2.15?'visible':'hidden');yaz(renk,'visibility',v>2.45?'visible':'hidden');
+  if(!phone&&ic&&m>0){yaz(masa,'--mx',(650+460*ac+700*son_).toFixed(0));yaz(masa,'--my',(430+400*ac+400*son_).toFixed(0))}
+  if(phone)yaz(ustr,'opacity',v>2.15?'1':'.004');yaz(ustr,'visibility',v>2.15||phone?'visible':'hidden');yaz(renk,'visibility',v>2.45?'visible':'hidden');
   const ilk=cl(1-v/.42);yaz(pg,'opacity',dik?'1':Math.max(ilk,sm(cl((v-1.45)/.6))*.75).toFixed(3));
   yaz(yazi,'opacity',ilk.toFixed(3));gizle(yazi,ilk<=0);const sz=Math.min(cl((v-2.12)/.26),cl((2.87-v)/.22)),s2=Math.min(cl((v-3.4)/.25),1);yaz(soz2,'opacity',s2.toFixed(3));yaz(soz2,'visibility',s2>0?'visible':'hidden');yaz(soz2,'transform',`translateY(${((1-sm(s2))*28).toFixed(1)}px)`);yaz(soz,'opacity',sz.toFixed(3));yaz(soz,'visibility',sz>0?'visible':'hidden');yaz(soz,'transform',`translateY(${((1-sm(sz))*28).toFixed(1)}px)`);
   isik.style.opacity=(g*cl(1-v*1.6)).toFixed(3);parla.style.opacity=g.toFixed(3);
 }
 function perdeTick(n,acik){
-  const gor=acik&&ort[0]<1,oyna=gor&&sahneV<(phone?.65:2);
+  const gor=acik&&ort[0]<1,oyna=gor&&sahneV<(phone?.25:2);
   if(oyna&&!calm&&vid.dataset.ad){if(vid.paused&&n>dene){dene=n+1500;vid.play().catch(()=>{})}}else if(!vid.paused)vid.pause();
   if(!gor)return;const t=vid.currentTime*7.5,i=Math.floor(t),a=ISIK[i%ISIK.length],b=ISIK[(i+1)%ISIK.length];
-  const g=vid.paused?0:a+(b-a)*(t-i);sahne(g,n)
+  const g=vid.paused?phone&&sahneV>=.2&&sahneV<1?perdeTick.g||0:0:perdeTick.g=a+(b-a)*(t-i);sahne(g,n)
 }
 addEventListener('pointerdown',()=>dene=0);
 
