@@ -20,7 +20,9 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - `araclar/sokak/`: kareleri üreten betikler (ham kareler repoda yok).
 
 ## Telefon
-- Açılış uçuşu telefonda yalnız hazır katmanlar: `kapi-film-tel.mp4` (bulutlar videoda), `dunya-tel`, `masa-uzak0..3`, `masa-yumusak`. WebGL (`dunya.js`) yalnız bilgisayarda. Üreten betikler `araclar/acilis/`.
+- Bir resim tam inip çözülmeden gösterilmez (`hazir()`), yoksa yavaş internette ekran siyah kalıyor. Denerken yavaş internetle ve sayfa açılır açılmaz kaydırarak dene.
+- `araclar/olcum.js` yalnız önizlemede: telefonda açılış geçişinin hızını ekrana yazar. Siteye koyma.
+- Telefonda açılış kaydırmayla çizilmez, hazır filmler kendisi oynar: `src/scripts/acilis-tel.js`, `acilis-tel-0..3.mp4` (kapı, uçuş, kasaya çıkış, kasa ışıkları). Canlı çizim, katman ve tuval denendi, Fatih'in telefonunda hepsi kastı. Filmler `araclar/acilis/ren.py` ile üretilir.
 - Dik maketin net çizimi bekleniyor (kareler gelince `araclar/telefon-maket.py`). O zamana kadar önizlemede `ara` dalı var: bilgisayar karelerinden kesilmiş net kareler.
 - Boş kaydırma olmasın: her bölüm en çok 0,2 ekran boyu durur. Bölüm boyu ya da zamanlama değişirse yeniden ölç.
 - Maket telefonda ayrı, dik çekim: `cikis-dik` (112 kare), `inis-dik` (84 kare), `plan-dik.webp`, `src/scripts/dik-veri.js`. Kareler Fatih'in bilgisayarında çizilir: Masaüstü/dukkan-foto-duzenlenen/telefon-cizim/BASLAT.bat (son-cizim içindeki dost-dukkan.blend'i kullanır). Sonra `python3 araclar/telefon-maket.py <kareler>`.

@@ -1,0 +1,15 @@
+<!doctype html><body style="margin:0;background:#07060c"><div id="perde" style="position:relative;width:390px;height:844px;overflow:hidden"><div id="perdegolge"></div></div><script type="module">
+import{acilisTel}from'./a.js';const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>x*x*(3-2*x),yumus=t=>t*t*t*(t*(6*t-15)+10),ORAN=134/659,KAPI=.55;
+function kameralar(W,H){
+  const dik=W<H;let bas,m,ks;
+  if(dik){const q=H*.66/941;bas=[q,W/2-1190*q,0]}else{const q=Math.max(W/1672,H/941);bas=[q,(W-1672*q)*.8,(H-941*q)*.35]}
+  if(dik){const q=W/700;m=[q,W/2-1140*q,0];const z=W*.88/609;ks=[z,W/2-1121*z,H*.35+309*z]}else{const q=Math.max(W/1666,H/941);m=[q,W-1666*q,(H-941*q)*.4];ks=[q,W-1666*q,H*.5+318*q]}
+  return[bas,m,ks];
+}
+// iki kamera arası: ölçek katlanarak değişir, bakılan nokta kaymaz
+const ara=(A,B,t)=>{const s=A[0]*Math.pow(B[0]/A[0],t),u=Math.abs(B[0]/A[0]-1)<.02?t:(s-A[0])/(B[0]-A[0]);return[s,A[1]+(B[1]-A[1])*u,A[2]+(B[2]-A[2])*u]};
+
+const perde=document.querySelector('#perde'),T=acilisTel({perde,vid:{},ilk:{},DOSYA:'./',ORAN,KAPI});await T.yukle();const KAM=kameralar(390,844),c=document.querySelector('canvas');
+window.ciz=async(v,kn,n)=>{const i=new Image();i.src=String(kn).padStart(3,'0')+'.png';await i.decode();self.KARE=i;
+ const t=sm(cl((v-.04)/2.06)),[b0,bx,by]=KAM[0],M=KAM[1],son=M[0]/ORAN,a=b0*Math.pow(son/b0,t),z=1-b0/a,u=z/(1-b0/son),X=bx+1187.7*b0,Y=by+421.5*b0,px=X+(M[1]+1140.5*M[0]-X)*sm(u),py=Y+(M[2]+308*M[0]-Y)*sm(u),b=a*(1-.0755*t),ic=t<1,K=ic?[a*ORAN,px-1140.5*a*ORAN,py-308*a*ORAN]:ara(KAM[1],KAM[2],yumus(cl((v-2.6)/1.1)));
+ T.ciz({v,n,ic,a,b,px,py,b0,z,K,M});return c.toDataURL('image/jpeg',.96).split(',')[1]};window.hazir=1</script>
