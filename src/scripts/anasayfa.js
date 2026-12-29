@@ -306,9 +306,9 @@ function sahne(g,n){
   const[b0,bx,by]=KAM[0],M=KAM[1],son=M[0]/ORAN,a=b0*Math.pow(son/b0,t),z=1-b0/a,u=z/(1-b0/son);
   // hedef ekranın görüntüdeki yeri
   const X=bx+1187.7*b0,Y=by+421.5*b0,px=X+(M[1]+1140.5*M[0]-X)*sm(u),py=Y+(M[2]+308*M[0]-Y)*sm(u),b=a*(1-.0755*t);
-  const ic=t<1;yaz(uzak,'visibility',ic?'visible':'hidden');yaz(gokk,'visibility',ic?'visible':'hidden');const canl=phone?1-sm(cl((v-.02)/.13)):1;yaz(canli,'visibility',ic&&DN&&canl>0?'visible':'hidden');
-  if(ic){const ux=px-1187.7*a,uy=py-421.5*b,T_=kon(ux,uy,a,b),n_=cl((v-.08)/.16);yaz(uzak,'transform',T_);yaz(gokk,'transform',T_);// telefonda uçuş başlayınca canlı çizim yerini aynı manzaranın hazır resimlerine bırakır, kaydırma takılmaz
-    if(DN&&canl>0){if(!DN.b)DN.b=n;DN.ciz(ux,uy,a,b,calm?0:n/1000,sm(cl((a*ORAN/M[0]-.36)/.24)),sm(n_),calm?1:sm(cl((n-DN.b)/700)))}if(!DN||phone)dny.forEach(e=>yaz(e,'opacity',n_.toFixed(3)))}
+  const ic=t<1;yaz(uzak,'visibility',ic&&!(phone&&DN&&DN.b&&n-DN.b>750&&v>.26)?'visible':'hidden');yaz(gokk,'visibility',ic?'visible':'hidden');yaz(canli,'visibility',ic&&DN?'visible':'hidden');
+  if(ic){const ux=px-1187.7*a,uy=py-421.5*b,T_=kon(ux,uy,a,b),n_=cl((v-.08)/.16);yaz(uzak,'transform',T_);yaz(gokk,'transform',T_);// telefonda uçuş başlayınca bulut ve şelalelerin hareketi durur, çizim hafifler, kaydırma takılmaz
+    if(DN){if(!DN.b)DN.b=n;DN.ciz(ux,uy,a,b,calm?0:n/1000,sm(cl((a*ORAN/M[0]-.36)/.24)),sm(n_),calm?1:sm(cl((n-DN.b)/700)),phone?sm(cl((v-.02)/.13)):0)}else dny.forEach(e=>yaz(e,'opacity',n_.toFixed(3)))}
   // kapı önümüzden geçer; büyürken filmin yerini kendi resmi alır
   const kz=z/KAPI,kac=ic&&kz<.86;yaz(tas,'visibility',kac?'visible':'hidden');
   if(kac){const f=b0/(1-kz);yaz(tas,'transform',kon(px-1187.7*f,py-421.5*f,f));yaz(tas,'opacity',Math.min(cl((v-.02)/.08),cl((.86-kz)/.1)).toFixed(3))}
@@ -317,7 +317,7 @@ function sahne(g,n){
   // masada kamera hafifçe nefes alır
   const nf=calm||ic?0:cl((v-2.1)/.4)*(1-cl(cikis*3));if(nf){const q=1+.012*nf*(1+Math.sin(n/2600));K=[K[0]*q,K[1]-(q-1)*1140*K[0]+Math.sin(n/3100)*3*nf,K[2]-(q-1)*308*K[0]]}
   yaz(dunya,'transform',kon(K[1],K[2],K[0]));
-  const y=K[0]/M[0],m=ic?sm(cl((y-.6)/.1)):1,ac=sm(cl((y-.66)/.27)),son_=cl((y-.93)/.07);if(ic){const uo=(1-sm(cl((y-.78)/.15))).toFixed(3);yaz(uzak,'opacity',uo);yaz(gokk,'opacity',uo);yaz(canli,'opacity',phone?canl.toFixed(3):uo)}
+  const y=K[0]/M[0],m=ic?sm(cl((y-.6)/.1)):1,ac=sm(cl((y-.66)/.27)),son_=cl((y-.93)/.07);if(ic){const uo=(1-sm(cl((y-.78)/.15))).toFixed(3);yaz(uzak,'opacity',uo);yaz(gokk,'opacity',uo);yaz(canli,'opacity',uo)}
   yaz(masa,'visibility',m>0||phone?'visible':'hidden');yaz(masa,'opacity',Math.max(m,phone?.004:0).toFixed(3));if(masa._ac!==ic){masa._ac=ic;masa.classList.toggle('acil',ic)}
   yaz(dunya,'--alt',(ic?son_:1).toFixed(3));
   if(ic&&m>0){yaz(masa,'--mx',(650+460*ac+700*son_).toFixed(0));yaz(masa,'--my',(430+400*ac+400*son_).toFixed(0))}
