@@ -68,12 +68,13 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     </main>
 
     <main id="v-oyunlar" class="sayfa" hidden>
-    <section id="oys"><div class="sah"><h1 class="gizli">Oyunlar</h1>
-      {GECE.map((g, i) => <div class="gz"><picture><source media="(max-aspect-ratio:9/10)" srcset={`/assets/anasayfa/gece-${g.ad}-t.webp`} /><img src={`/assets/anasayfa/gece-${g.ad}-b.webp`} alt={g.alt} loading="lazy" /></picture>{g.oyun && <picture class="sim"><source media="(max-aspect-ratio:9/10)" srcset={`/assets/anasayfa/simsek-${g.ad}-t.webp`} /><img src={`/assets/anasayfa/simsek-${g.ad}-b.webp`} alt="" loading="lazy" /></picture>}</div>)}
+    <section id="oys">
+      {GECE.map((g) => <div class="gz"><picture><source media="(max-aspect-ratio:9/10)" srcset={`/assets/anasayfa/gece-${g.ad}-t.webp`} /><img src={`/assets/anasayfa/gece-${g.ad}-b.webp`} alt={g.alt} loading="lazy" /></picture><picture class="sim"><source media="(max-aspect-ratio:9/10)" srcset={`/assets/anasayfa/simsek-${g.ad}-t.webp`} /><img src={`/assets/anasayfa/simsek-${g.ad}-b.webp`} alt="" loading="lazy" /></picture></div>)}
       <div class="golge" aria-hidden="true"></div><div class="yagm" aria-hidden="true"></div><div class="kara" aria-hidden="true"></div>
-      {GECE.map((g) => g.oyun ? <ul class="adl">{g.oyun.map((o) => <li>{o}</li>)}</ul> : <div class="adl son_"><h2>GTA V<br />Red Dead Redemption 2<br />ve 500+ oyun daha</h2><p>Hesabın yoksa dert değil, kafenin hesaplarıyla girersin.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div>)}
+      <button type="button" class="cak" aria-label="Şimşek çaktır, öbür resme geç"></button>
+      <div class="oyad"><h1>500+ oyun</h1><div class="adl">{GECE.map((g) => <p>{g.oyun.join(', ')}</p>)}</div></div>
       <button type="button" class="aimin">Elini ısıt</button>
-    </div></section>
+    </section>
     <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı">
       <div class="kam"><img class="foto" src="/assets/anasayfa/masa-2003.webp" alt="Dost masası: sarı çerçeve, ışıklı klavye, kulaklık ve ekran" loading="lazy" /><div class="ekr"><canvas class="oda"></canvas><canvas class="oyn" aria-label="Atış salonu ve kırmızı hedefler"></canvas></div><img class="mik" src="/assets/anasayfa/mik.webp" alt="" loading="lazy" /><button type="button" class="ekrd" aria-label="Ekrana gir ve başla"></button></div>
       <div class="hud" aria-hidden="true"><b class="a"></b><span class="b"></span></div><button type="button" class="vazgec">Bırak</button>
