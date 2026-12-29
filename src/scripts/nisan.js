@@ -41,7 +41,7 @@ export function nisanKur(kok,{paylas}){
     const dw=duvar.width,dh=duvar.height;g.setTransform(1,0,0,1,0,0);
     if(Math.abs(yaw)<.0015)g.drawImage(duvar,a[0]*r,a[1]*r,(b[0]-a[0])*r,(d[1]-a[1])*r);
     else{const e=Math.max(2,Math.round(2*r)),x0=Math.max(0,Math.floor(a[2]>.2?a[0]*r:0)),x1=Math.min(cv.width,Math.ceil(b[2]>.2?b[0]*r:cv.width)),c=Math.cos(yaw),q=Math.sin(yaw),X=p=>{const k=(p/r-W/2)/f,t=D/(c-k*q);return[(k*c+q)*t,t]};
-      for(let p=x0;p<x1;p+=e){const w=Math.min(e,x1-p),[u]=X(p),[v]=X(p+w),z=X(p+w/2)[1],h=RH*f/z*r,y=(H*MER+Math.tan(pit)*f)*r,U=cl((u+RW)/(2*RW))*dw,V=cl((v+RW)/(2*RW))*dw;if(V-U>.01)g.drawImage(duvar,U,0,V-U,dh,p,y-h,w,2*h)}}
+      for(let p=x0;p<x1;p+=e){const w=Math.min(e,x1-p),[u]=X(p),[v]=X(p+w),z=X(p+w/2)[1],h=RH*f/z*r,y=(H*MER+Math.tan(pit)*f)*r,U=cl((u+RW)/(2*RW))*dw,V=cl((v+RW)/(2*RW))*dw;if(V-U>.01)g.drawImage(duvar,U,0,V-U,dh,p,y-h-.8*r,w,2*h+1.6*r)}}
     g.setTransform(r,0,0,r,0,0)}
   // ---- hedefler ----
   const yari=h=>PR*h.b*h.v*(D-1.2)/h.z,HZ=D-1.2,bos=()=>{for(let k=0;k<60;k++){const x=(R()*2-1)*RW*.74,y=(R()*1.7-.92)*RH*.74;if(hedef.every(h=>Math.hypot(h.x-x,h.y-y)*f/HZ>PR*3.1))return[x,y]}return[(R()*2-1)*RW*.6,(R()*2-1)*RH*.5]},
@@ -112,7 +112,7 @@ const k=(x-W/2)/f,c=Math.cos(yaw),q=Math.sin(yaw),t=D/(c-k*q),X=(k*c+q)*t,Y=((y-
   // oyun değişince hassasiyet aynı el hareketine denk gelecek sayıya çevrilir
   oy.addEventListener('change',()=>{hass=+(hass*DER[oyun]/DER[oy.value]).toFixed(3);oyun=oy.value;hs.value=hass;sakla('oyun',oyun);sakla('hass',hass)});
   const sb=$('.ses'),sesY=()=>{sb.setAttribute('aria-pressed',sesli);sb.textContent=sesli?'Ses açık':'Ses kapalı'};sb.onclick=()=>{sesli=!sesli;sakla('ses',sesli);sesY()};sesY();
-  $$('[data-tur]').forEach(b=>b.onclick=()=>sec(b.dataset.tur));$$('.basla,.tekrar').forEach(b=>b.onclick=basla);$('.cik').onclick=bekle;$('.vazgec').onclick=()=>{birak();bekle()};
+  $$('[data-tur]').forEach(b=>b.onclick=()=>sec(b.dataset.tur));$$('.basla,.tekrar').forEach(b=>b.onclick=e=>{const k=cv.getBoundingClientRect();if(e.clientX){fx=e.clientX-k.left;fy=e.clientY-k.top}else{fx=W/2;fy=H*MER}basla()});$('.cik').onclick=bekle;$('.vazgec').onclick=()=>{birak();bekle()};
   new ResizeObserver(boy).observe(cv);boy();sec('vur');bekle();document.fonts?.ready.then(()=>{boy();return document.fonts.load('900 80px "Sofia Sans Extra Condensed"')}).then(boy,()=>{});
   new IntersectionObserver(([e])=>{gor=e.isIntersecting;if(gor)uyan();else if(hal==='oyna'||hal==='say'){birak();bekle()}}).observe(cv);
   return{kapat(){if(hal!=='bekle'){birak();bekle()}},boy}
