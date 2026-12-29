@@ -1,29 +1,28 @@
 ---
-title: "E-Ticaret Platformu"
+title: "E-ticaret"
 category: Web
 status: wip
-summary: "Ürün kataloğu, sipariş akışı ve yönetim paneli ile uçtan uca e-ticaret altyapısı."
+summary: "Bir müşterimiz için sıfırdan kurduğumuz satış sitesi ve yönetim ekranı."
 stack: ".NET · Next.js · PostgreSQL"
 order: 3
 featured: true
 coverAlt: "e-ticaret paneli — geliştirme aşaması"
 facts:
-  - { label: "Durum", value: "Yapım Aşamasında" }
-  - { label: "Kategori", value: "Web Uygulaması" }
-  - { label: "Teknoloji", value: ".NET / Next.js" }
-  - { label: "Rolümüz", value: "Backend Mimarisi & Geliştirme" }
+  - { label: "Durum", value: "Yapım aşamasında" }
+  - { label: "Tür", value: "Web uygulaması" }
+  - { label: "Teknoloji", value: ".NET ve Next.js" }
+  - { label: "Bizim işimiz", value: "Sunucu tarafı ve geliştirme" }
 features:
-  - "Ürün Kataloğu ve Varyant Yönetimi"
-  - "Sipariş ve Ödeme Akışı"
-  - "Yönetim Paneli"
-  - "Stok Takibi"
-  - "Müşteri Hesap Yönetimi"
-  - "Arama ve Filtreleme"
+  - "Renk ve beden gibi seçenekleriyle ürünler"
+  - "Sepetten ödemeye sipariş"
+  - "Stok takibi"
+  - "Arama ve filtreleme"
+  - "Hepsinin yönetildiği tek ekran"
 tech:
-  - { name: ".NET", role: "Backend API" }
-  - { name: "Next.js", role: "Arayüz" }
+  - { name: ".NET", role: "Sunucu" }
+  - { name: "Next.js", role: "Ekranlar" }
   - { name: "PostgreSQL", role: "Veritabanı" }
-  - { name: "REST API", role: "Entegrasyon" }
+  - { name: "REST API", role: "Bağlantılar" }
 screens:
   - { caption: "Tasarım / Wireframe" }
   - { caption: "Panel Taslağı" }
@@ -34,6 +33,8 @@ results:
   - { value: "2026", label: "Hedeflenen yayın" }
 ---
 
-Bir müşteri için uçtan uca tasarladığım e-ticaret platformu; ürün kataloğu, sipariş akışı ve yönetim paneli. Şu an geliştirme aşamasında.
+Bir müşterimiz için hazır paket kullanmadan, kendi iş akışına göre kurduğumuz satış sitesi.
 
-Bir müşteri için e-ticaret platformunun backend mimarisini ve veri modelini sıfırdan tasarlıyorum. Ürün kataloğu, sipariş akışı ve yönetim paneli gereksinimlerini uçtan uca kurguladığım proje, .NET tabanlı bir API ve Next.js arayüzüyle geliştiriliyor.
+Önce verinin nasıl duracağını çizdik: ürünler, seçenekleri, stok ve siparişler. Site ve yönetim ekranı bunun üstüne geliyor. Müşterimiz yeni ürünü kendi ekler, siparişi oradan takip eder.
+
+Yapım sürüyor. Yayına girince burada göstereceğiz.

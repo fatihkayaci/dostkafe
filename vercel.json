@@ -9,6 +9,16 @@
       "source": "/teknik",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/hakkimizda",
+      "destination": "/#hakkimizda",
+      "permanent": false
+    },
+    {
+      "source": "/iletisim",
+      "destination": "/#iletisim",
+      "permanent": false
     }
   ]
 }

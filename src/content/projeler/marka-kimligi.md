@@ -1,33 +1,27 @@
 ---
-title: "Marka Kimliği"
+title: "Dost’un logosu"
 category: Tasarım
 status: done
-summary: "Logo, renk paleti ve kurumsal kimlik seti."
+summary: "Kafenin yeni yüzü: logo, renkler, yazılar ve tabela."
+cover: "/assets/anasayfa/logo-koyu.svg"
 stack: "Illustrator · Figma · InDesign"
 order: 4
 featured: false
-coverAlt: "kimlik sunumu — mockup"
+coverAlt: "Dost logosu, sarı üstüne siyah"
 facts:
   - { label: "Tamamlanma", value: "2026" }
-  - { label: "Kategori", value: "Tasarım Projesi" }
-  - { label: "Teslim", value: "Logo · Kılavuz · Şablon" }
-  - { label: "Rolümüz", value: "Marka Tasarımı" }
+  - { label: "Tür", value: "Tasarım" }
+  - { label: "Teslim", value: "Logo, renkler, tabela" }
+  - { label: "Bizim işimiz", value: "Tasarımın tamamı" }
 features:
-  - "Yatay ve Dikey Logo"
-  - "Tek Renk Kullanımlar"
-  - "Renk Paleti"
-  - "Tipografi Ölçeği"
-  - "Kullanım Kılavuzu"
-  - "Sosyal Medya Şablonları"
-  - "Menü Şablonu"
-  - "Tabela Uygulaması"
+  - "Yatay logo ve tek başına işaret"
+  - "Sarı ve siyah üstünde ayrı hâlleri"
+  - "Karanlıkta yanan tabela hâli"
+  - "Bu sitenin tamamı"
 tech:
-  - { name: "Illustrator", role: "Vektör tasarım" }
-  - { name: "Photoshop", role: "Görsel düzenleme" }
-  - { name: "Figma", role: "Sunum ve kılavuz" }
-  - { name: "InDesign", role: "Baskı dosyaları" }
-  - { name: "Poppins", role: "Kurumsal tipografi" }
-  - { name: "Renk Sistemi", role: "Turuncu ana vurgu" }
+  - { name: "Illustrator", role: "Çizim" }
+  - { name: "Photoshop", role: "Görsel" }
+  - { name: "Figma", role: "Ekranlar" }
 screens:
   - { caption: "Logo Kullanımları" }
   - { caption: "Renk ve Tipografi" }
@@ -40,6 +34,8 @@ results:
   - { value: "3 hafta", label: "Teslim süresi" }
 ---
 
-Logo, renk paleti, tipografi ve uygulama örneklerinden oluşan kurumsal kimlik seti.
+2003’ten kalan tabela ile 2018’den sonra yaptıklarımız birbirine benzemiyordu. Aynı kafenin iki ayrı adı var gibiydi. Hepsini tek işarette topladık.
 
-2003'ten kalma kimlikle 2018 sonrası kullanılan görseller birbirini tutmuyordu. Turuncu vurgulu tek bir işaret ve onun etrafında kurulan renk-tipografi sistemiyle tabeladan menüye kadar tüm uygulamaları aynı kurala bağladık.
+İşaretteki iki kare ve sağa bakan ok, hem bir klavyeyi hem de bir komut satırını andırıyor: bir tarafta oyun, öbür tarafta yazılım. Harfler köşeli ve kalın, çünkü karşı kaldırımdan da okunması gerekiyor.
+
+Renk iki tane: sarı ve siyah. Koltuktan kapıya, kasadan bu siteye kadar hep onları görürsün.

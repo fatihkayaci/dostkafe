@@ -1,6 +1,7 @@
 <!doctype html><body style="margin:0;background:#000"><canvas id="c"></canvas><script type="module">
 // telefon footer yansıması. ölçüler 390 genişliğe göre: logo 16,56 358x79.3; su 135.3'ten 365'e
-const W=390,HT=365,LG=[16,56,358,358*124/560],Y=LG[1]+LG[3],q=(+new URLSearchParams(location.search).get('w')||900)/W;
+// ?ters=1: Yazılım sayfasının telefondaki üst resmi (üstte YAZILIM, suda DOST)
+const TERS=new URLSearchParams(location.search).has('ters'),W=390,HT=365,LG=TERS?[16,66,358,72]:[16,56,358,358*124/560],Y=LG[1]+LG[3],q=(+new URLSearchParams(location.search).get('w')||900)/W;
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;uniform sampler2D S;uniform vec2 R;uniform float H,t,K,q;uniform vec4 D[14];
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -36,7 +37,7 @@ const c=document.querySelector('#c');c.width=Math.round(W*q);c.height=Math.round
 for(const[k,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
 gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);gl.viewport(0,0,c.width,c.height);
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
-const al=async u=>{const i=new Image();i.src=u;await i.decode();return i},arka=await al('gold-isik.webp'),logo=await al('logo-isik.svg'),yazi=await al('yazi-yazilim.svg');
+const al=async u=>{const i=new Image();i.src=u;await i.decode();return i},arka=await al('gold-isik.webp'),logo=await al(TERS?'yazi-yazilim.svg':'logo-isik.svg'),yazi=await al(TERS?'logo-isik.svg':'yazi-yazilim.svg');
 // sahne dokusu: üst yarı görünen sahne, alt yarı suda görünecek (YAZILIM, baş aşağı)
 {const s=document.createElement('canvas'),x=s.getContext('2d'),w=s.width=c.width,h=Math.round(Y*q);s.height=h*2;x.fillStyle='#000';x.fillRect(0,0,w,h*2);
  const o=w/arka.width*1.06,bw=arka.width*o,bh=arka.height*o;x.globalAlpha=.86;x.filter=`blur(${3.2*q}px) saturate(1.1)`;x.drawImage(arka,(w-bw)*.5,(h-bh)*.66,bw,bh);x.filter='none';x.globalAlpha=1;

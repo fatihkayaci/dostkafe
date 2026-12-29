@@ -2,28 +2,27 @@
 title: "EduVision"
 category: Web
 status: wip
-summary: "Okullar için öğrenci takip ve yönetim sistemi."
+summary: "Okullar için öğrenci takip sistemi: devamsızlık, notlar ve veliyle haberleşme."
 stack: ".NET · React · PostgreSQL"
 order: 2
 featured: true
 coverAlt: "öğrenci takip paneli — geliştirme aşaması"
 facts:
-  - { label: "Durum", value: "Yapım Aşamasında" }
-  - { label: "Kategori", value: "Web Uygulaması" }
-  - { label: "Teknoloji", value: ".NET / React" }
-  - { label: "Rolümüz", value: "Uçtan Uca Geliştirme" }
+  - { label: "Durum", value: "Yapım aşamasında" }
+  - { label: "Tür", value: "Web uygulaması" }
+  - { label: "Teknoloji", value: ".NET ve React" }
+  - { label: "Bizim işimiz", value: "Baştan sona hepsi" }
 features:
-  - "Öğrenci Profili ve Devamsızlık Takibi"
-  - "Not ve Gelişim Raporları"
-  - "Veli Bilgilendirme Paneli"
-  - "Rol Bazlı Yetkilendirme (Yönetici, Öğretmen, Veli)"
-  - "Duyuru ve Bildirim Sistemi"
-  - "Raporlama ve Dışa Aktarma"
+  - "Öğrencinin devamsızlığı ve notları tek sayfada"
+  - "Gelişim raporu"
+  - "Velinin kendi ekranı"
+  - "Yönetici, öğretmen ve veli için ayrı yetki"
+  - "Duyuru ve bildirim"
 tech:
-  - { name: ".NET", role: "Backend API" }
-  - { name: "React", role: "Arayüz" }
+  - { name: ".NET", role: "Sunucu" }
+  - { name: "React", role: "Ekranlar" }
   - { name: "PostgreSQL", role: "Veritabanı" }
-  - { name: "JWT", role: "Kimlik doğrulama" }
+  - { name: "JWT", role: "Giriş ve yetki" }
 screens:
   - { caption: "Tasarım / Wireframe" }
   - { caption: "Panel Taslağı" }
@@ -34,6 +33,8 @@ results:
   - { value: "2026", label: "Hedeflenen yayın" }
 ---
 
-Okullar için öğrenci takip ve yönetim sistemi. Şu an aktif geliştirme aşamasında.
+EduVision, bir okulun devamsızlık defterini, not çizelgesini ve veliyle yazışmalarını tek yere toplayan bir web uygulaması.
 
-EduVision, okulların öğrenci devamsızlık, not ve gelişim takibini tek panelden yönetmesini sağlayan bir web uygulamasıdır. .NET tabanlı bir API ile React arayüzü üzerinde geliştiriliyor. Proje şu an aktif geliştirme aşamasında; tamamlandığında canlı demoyla birlikte burada paylaşılacak.
+Öğretmen yoklamayı girer, veli kendi ekranından görür, yönetici okulun genelini takip eder. Herkes yalnız kendini ilgilendiren kısmı açabilir.
+
+Şu an üstünde çalışıyoruz. Bitince deneyebileceğin hâlini buraya koyacağız.

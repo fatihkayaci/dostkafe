@@ -1,33 +1,28 @@
 ---
-title: "Menü & Afiş Tasarımı"
+title: "Menü ve afişler"
 category: Tasarım
 status: done
-summary: "Basılı menü, duvar afişleri ve sosyal medya seti."
+summary: "Kapıdaki afişler, basılı menü ve sosyal medya görselleri."
+cover: "/assets/anasayfa/kapi.webp"
 stack: "InDesign · Illustrator · Photoshop"
 order: 5
 featured: false
-coverAlt: "menü tasarımı — baskı mockup"
+coverAlt: "Kafenin kapısı, iki yanında sarı siyah afişler"
 facts:
   - { label: "Tamamlanma", value: "2026" }
-  - { label: "Kategori", value: "Tasarım Projesi" }
-  - { label: "Teslim", value: "Baskıya Hazır Dosyalar" }
-  - { label: "Rolümüz", value: "Grafik Tasarım" }
+  - { label: "Tür", value: "Tasarım" }
+  - { label: "Teslim", value: "Baskıya hazır dosyalar" }
+  - { label: "Bizim işimiz", value: "Tasarımın tamamı" }
 features:
-  - "Üç Gruplu Menü"
-  - "Ayrı Fiyat Sütunu"
-  - "Kolay Güncellenen Şablon"
-  - "Duvar Afişi Serisi"
-  - "Turnuva Duyuru Afişleri"
-  - "Sosyal Medya Postları"
-  - "Hikâye Şablonları"
-  - "Baskıya Hazır Çıktılar"
+  - "Üç gruba ayrılmış menü"
+  - "Kolay değişen fiyat sütunu"
+  - "Kapı ve duvar afişleri"
+  - "Turnuva duyuruları"
+  - "Sosyal medya görselleri"
 tech:
   - { name: "InDesign", role: "Baskı düzeni" }
-  - { name: "Illustrator", role: "Vektör tasarım" }
-  - { name: "Photoshop", role: "Görsel düzenleme" }
-  - { name: "Figma", role: "Şablon sistemi" }
-  - { name: "Poppins", role: "Tipografi" }
-  - { name: "CMYK Baskı", role: "Matbaa standardı" }
+  - { name: "Illustrator", role: "Çizim" }
+  - { name: "Photoshop", role: "Görsel" }
 screens:
   - { caption: "Basılı Menü" }
   - { caption: "Duvar Afişi" }
@@ -40,6 +35,6 @@ results:
   - { value: "5 dk", label: "Fiyat güncelleme" }
 ---
 
-Basılı menü, duvar afişleri ve sosyal medya paylaşımlarından oluşan görsel set.
+Menüye her yıl bir şey eklenince okunmaz hâle gelmişti. Fiyat değişince üstüne etiket yapıştırıyorduk.
 
-Ürünler zamanla eklendikçe menü kalabalıklaşmış, fiyat güncellemeleri elle yapıştırılan etiketlerle yürütülür olmuştu. Menüyü üç gruba indirdik, fiyat sütununu ayırdık ve aynı sistemi duvar afişleriyle sosyal medyaya taşıdık.
+Menüyü üç gruba indirdik, fiyatları ayrı bir sütuna aldık. Artık fiyat değişince yalnız o sütun değişiyor. Aynı düzeni kapıdaki afişlere ve sosyal medyaya da taşıdık.

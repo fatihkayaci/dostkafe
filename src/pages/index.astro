@@ -6,8 +6,10 @@
 // Yemekler: src/data/yemek.ts · Telefon, adres, saat: src/data/site.ts · Ücretler ve oyun listesi: src/data/home.ts
 import '../styles/anasayfa.css';
 import SeoHead from '../components/SeoHead.astro';
+import Ust from '../components/Ust.astro';
+import Alt from '../components/Alt.astro';
 import { SITE, whatsappLink } from '../data/site';
-import { HOME_DESCRIPTION, OYUNLAR, RIGS } from '../data/home';
+import { HOME_DESCRIPTION, RIGS } from '../data/home';
 import { YEMEKLER, KATMAN } from '../data/yemek';
 
 const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r) => r.vip)?.price);
@@ -25,12 +27,12 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400;600;700&display=swap" />
   </head>
   <body>
-    <header><a class="logo" href="#ana"><img src="/assets/anasayfa/logo.svg" alt="Dost internet kafe" width="126" height="28"><img class="koyu" src="/assets/anasayfa/logo-koyu.svg" alt="" width="126" height="28"></a><button id="menu" aria-expanded="false">Menü</button><nav aria-label="Sayfalar"><a class="dar" href="#ana">Ana sayfa</a><a href="#oyunlar">Oyunlar</a><a href="#yemek">Yemek</a><a href="#fiyatlar">Fiyatlar</a><a href="#hakkimizda">Hakkımızda</a><a href="/yazilim">Yazılım</a><a href="#iletisim">İletişim</a></nav><a class="cta" href="#ana" data-pick="">Masa seç</a></header>
+    <Ust ana />
     <canvas id="camkir" aria-hidden="true" hidden style="position:fixed;z-index:8;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:1"></canvas>
     <main id="v-ana" class="sayfa">
     <section id="ana" class="kat"><div id="perde"><div id="uzak"><picture><source media="(max-width:699px) and (orientation:portrait)" srcset="/assets/anasayfa/acilis-tel-0.webp"><source media="(max-aspect-ratio:58/100)" srcset="/assets/anasayfa/kapi-ilk-dar.webp"><img id="ilk" src="/assets/anasayfa/kapi-ilk.webp" alt="" fetchpriority="high"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img id="ekr" src="/assets/anasayfa/adalar-ekran-2003.webp" alt=""><img id="tam" class="dny" data-g="1" data-src="/assets/anasayfa/kapi-manzara.webp" alt=""><img id="orta" class="dny" data-g="1" data-src="/assets/anasayfa/adalar-orta.webp" alt=""><img id="yakin" class="dny" data-g="1" data-src="/assets/anasayfa/adalar-yakin.webp" alt=""></div><canvas id="canli" aria-hidden="true"></canvas><div id="gok"><img id="dogan" src="/assets/anasayfa/adalar-logo.webp" alt=""></div><img id="tas" data-g="1" data-src="/assets/anasayfa/kapi-tas.webp" alt=""><div id="dunya"><img id="masa" data-g="1" data-src="/assets/anasayfa/masa-2003.webp" alt="Dost internet kafenin VIP masası: sarı kenarlı bölme, tam karşıdan geniş ekran, kulaklık ve ışıklı klavye"><img id="ust" data-g="2" data-src="/assets/anasayfa/ust.webp" alt="Masanın üstünde duran, ışıkları yanan beyaz VIP kasa"><img id="renk" data-g="2" data-src="/assets/anasayfa/renk.webp" alt=""></div><div id="perdegolge"></div>
     <div id="isik"></div><div id="ad"><h1>Dost<br>internet kafe<span aria-hidden="true">Dost<br>internet kafe</span></h1><p>2003’ten beri oyunun içindeyiz.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div>
-    <div id="soz" class="soz"><h2>O oyun<br>bu masada</h2><p>24 bilgisayar, 500’den fazla oyun. Gel, kaldığı yerden sen devam et.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div>
+    <div id="soz" class="soz"><h2>O oyun<br>bu masada</h2><p>24 bilgisayar, 500+ oyun. Gel, kaldığı yerden sen devam et.</p><a class="btn" href="#ana" data-pick="">Masanı seç</a></div>
     <div id="soz2" class="soz"><h2>Gücü<br>tepesinde</h2><p>Bu bilgisayardan altı tane var, hepsi VIP odasında.</p></div></div></section>
 
     <section class="film kat" id="vip" style="height:calc(var(--eh)*3)"><div class="stage"><video id="vv" muted loop playsinline preload="none" data-g="2" data-src="/assets/anasayfa/vip.webp" aria-hidden="true" tabindex="-1"></video>
@@ -44,7 +46,7 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
 
     <section id="oyun" class="kat"><div id="osah"><div id="osiyah"></div><canvas id="inis" aria-hidden="true"></canvas>
     <div id="okcu"><img data-g="2" data-src="/assets/anasayfa/okcu.webp" alt="Yağmurda yayını germiş bir okçu, arkasında asker, boynuzlu savaşçı, büyücü, yarış pilotu, futbolcu, robot ve maskeli kılıççı"><video id="okbekle" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video id="okat" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button id="okbas" type="button" aria-label="Okçuya oku attır" tabindex="-1"></button></div>
-    <div id="oyaz"><h2>500’den<br>fazla oyun</h2><p>Okçuya bas, camı kırsın, oyunlara gir.</p><button class="btn" id="okdug" type="button">Oku at</button></div>
+    <div id="oyaz"><h2>500+<br>oyun</h2><p>Okçuya bas, camı kırsın, oyunlara gir.</p><button class="btn" id="okdug" type="button">Oku at</button></div>
     </div></section>
 
     <section id="mutfak" class="kat"><div id="msah"><h2 id="mbas">Acıktın mı?</h2><canvas id="tost" role="img" aria-label="Izgaradan çıkmış tost havada katman katman açılıyor: ekmek, kaşar, sucuk, yumurta, patates"></canvas>
@@ -60,14 +62,21 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     <main id="v-hakkimizda" class="sayfa" hidden>
     <section class="kapak"><img loading="lazy" data-px src="/assets/anasayfa/hakkimizda.webp" alt="Dost internet kafenin yan yana masaları ve duvarda ışıklı DOST tabelası"><div><h1>Hakkımızda</h1><p>2003’ten beri teknolojinin içindeyiz. Dost, arkadaşınla yan yana oturup oynadığın yer.</p></div></section>
     <section class="ad"><div><h2>2003’ten beri Dost</h2><div><p>O günden bugüne bilgisayarlar da oyunlar da çok değişti. Arkadaşınla yan yana oynamanın keyfi değişmedi.</p><p>1 Mart 2003’te Dost İnternet Cafe adıyla açıldık. 2018’de Dost Oyun Merkezi olduk, turnuvalar başladı. Bugün aynı çatı altında yazılım da yapıyoruz.</p></div></div></section>
-    <section class="isler"><div><h2>Neler yapıyoruz?</h2><dl><div><dt>Oyun</dt><dd>24 bilgisayar, 500’den fazla oyun ve PlayStation köşesi.</dd></div><div><dt>Güvenli internet</dt><dd>Aile filtresi kötü içerikli siteleri engeller.</dd></div><div><dt>Fotokopi ve tarama</dt><dd>A3, A4 ve A5 çıktı.</dd></div><div><dt>Yazılım</dt><dd>Web, mobil ve masaüstü uygulama, otomasyon çözümleri. <a href="/yazilim">Yazılım tarafına geç</a></dd></div></dl></div></section>
+    <section class="isler"><div><h2>Neler yapıyoruz?</h2><dl><div><dt>Oyun</dt><dd>24 bilgisayar, 500+ oyun ve PlayStation köşesi.</dd></div><div><dt>Güvenli internet</dt><dd>Aile filtresi kötü içerikli siteleri engeller.</dd></div><div><dt>Fotokopi ve tarama</dt><dd>A3, A4 ve A5 çıktı.</dd></div><div><dt>Yazılım</dt><dd>Web, mobil ve masaüstü uygulama, otomasyon çözümleri. <a href="/yazilim">Yazılım tarafına geç</a></dd></div></dl></div></section>
     <section class="gal"><figure><img loading="lazy" data-px src="/assets/anasayfa/koltuk.webp" alt="Arkasında iki sarı üçgen olan siyah oyuncu koltuğu ve masa"><figcaption>Siyah sarı, her zaman</figcaption></figure><figure><img loading="lazy" data-px src="/assets/anasayfa/kasa.webp" alt="Üstünde Dost Oyun Merkezi 16 yazan siyah Gold kasa"><figcaption>Her kasanın bir numarası var</figcaption></figure><figure><img loading="lazy" data-px src="/assets/anasayfa/kulaklik.webp" alt="Masa bölmesine asılı kırmızı halkalı kulaklık"><figcaption>Kulaklık her masada</figcaption></figure><figure><img loading="lazy" data-px src="/assets/anasayfa/vip.webp" alt="VIP odasında ışıklı beyaz kasalar ve ekranlar"><figcaption>VIP odası</figcaption></figure></section>
     <section class="plan"><div class="bas"><div><h2>Salonun planı</h2><p style="margin-top:12px;font-size:20px">Üç bölüm, bir PlayStation köşesi.</p></div><a class="btn" href="#ana" data-pick="">Masanı seç</a></div><div class="kro"><img loading="lazy" src="/assets/anasayfa/plan-f.webp" alt="Salonun 3D planı"><span style="left:19.2%;top:56.1%">Arka salon, 11</span><span style="left:43.4%;top:62.6%">VIP, 6</span><span style="left:60.6%;top:26.2%">PlayStation</span><span style="left:81.5%;top:37%">Ön salon, 7</span><span style="left:68.3%;top:78%">Giriş</span></div></section>
     </main>
 
     <main id="v-oyunlar" class="sayfa" hidden>
-    <section id="oyl" aria-label="Oyun türleri"><article class="ac"><img loading="lazy" src="/assets/anasayfa/oyun-fps.webp" alt="Yağmurda kasklı asker, arkasında helikopterler" style="object-position:72% 50%"><button type="button" aria-expanded="true"><h2>FPS</h2></button><ul>{OYUNLAR.fps.map((o) => <li>{o}</li>)}</ul></article><article><img loading="lazy" src="/assets/anasayfa/oyun-moba.webp" alt="Karda miğferinin arasından bakan savaşçı" style="object-position:84% 50%"><button type="button" aria-expanded="false"><h2>MOBA</h2></button><ul>{OYUNLAR.moba.map((o) => <li>{o}</li>)}</ul></article><article><img loading="lazy" src="/assets/anasayfa/oyun-yaris.webp" alt="Kaskının camında pist ışıkları yansıyan pilot" style="object-position:82% 50%"><button type="button" aria-expanded="false"><h2>Yarış</h2></button><ul>{OYUNLAR.yaris.map((o) => <li>{o}</li>)}</ul></article><article><img loading="lazy" src="/assets/anasayfa/oyun-spor.webp" alt="Yağmurda topa vurmak üzere olan krampon" style="object-position:64% 50%"><button type="button" aria-expanded="false"><h2>Spor</h2></button><ul>{OYUNLAR.spor.map((o) => <li>{o}</li>)}</ul></article></section>
-    <section class="oyalt"><div><h1>500’den fazla oyun</h1><p>Oyununu seçtiysen sıra masada. Aradığını burada göremezsen kasaya sor.</p><p class="hep">Bunlar da var: {OYUNLAR.diger.join(', ')}.</p></div><a class="btn" href="#ana" data-pick="">Masanı seç</a></section>
+    <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı"><canvas aria-label="Atış odası: karşı duvarda 500+ OYUN yazıyor, önünde kırmızı hedefler var"></canvas>
+      <div class="hud" aria-hidden="true"><b class="a"></b><span class="b"></span></div><button type="button" class="vazgec">Bırak</button>
+      <div class="menu_"><div class="bas_"><h1>Elini ısıt</h1><p class="nasil"></p></div>
+        <div class="alt_"><div class="turlar" role="group" aria-label="Çalışma seç"><button type="button" data-tur="vur">Vur</button><button type="button" data-tur="takip">Takip</button><button type="button" data-tur="refleks">Refleks</button></div>
+          <div class="git_"><button type="button" class="btn basla">Başla</button><span class="eniyi"></span></div>
+          <div class="ayar"><label class="hk" for="hoyun">Hassasiyet</label><select id="hoyun" class="hk" aria-label="Hangi oyunun hassasiyeti"><option value="cs2">CS2</option><option value="valorant">Valorant</option></select><input id="hass" class="hk" type="text" inputmode="decimal" aria-label="Hassasiyet değeri" autocomplete="off"><button type="button" class="ses"></button></div></div></div>
+      <div class="sonuc_" role="status"><p class="puan"><b></b> <small></small></p><p class="soz_"></p><p class="ayr"></p><div class="dug"><button type="button" class="btn tekrar">Tekrar</button><a class="btn cer meydan" href="https://wa.me/" target="_blank" rel="noopener">Arkadaşına meydan oku</a><button type="button" class="cik">Çalışmayı değiştir</button></div></div>
+    </section>
+    <section class="oyalt"><div><h2>500+ oyun kurulu</h2><p>Hesabın yoksa dert değil, kafenin hesaplarıyla girersin. Aradığın oyun var mı diye merak ediyorsan yaz, bakalım.</p></div><div class="dug"><a class="btn" href="#ana" data-pick="">Masanı seç</a><a class="btn cer" href={whatsappLink('Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">Oyununu sor</a></div></section>
     </main>
     <main id="v-yemek" class="sayfa" hidden>
     <section class="ykap"><img loading="lazy" data-px src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost"><div><h1>Yemek</h1><p>Oyunu bırakmadan doy. Tost da patates de kendi mutfağımızda yapılır.</p></div></section>
@@ -83,15 +92,7 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
 
     <main id="v-iletisim" class="sayfa" hidden><section class="ile"><div><h1>Bize gel</h1><dl><div><dt>Adres</dt><dd><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.full}</a></dd></div><div><dt>Telefon</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd></div><div><dt>Çalışma saatleri</dt><dd>{SITE.hours.label}</dd></div><div><dt>E-posta</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>{SITE.social.instagram && <div><dt>Instagram</dt><dd><a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram’a git</a></dd></div>}</dl><div class="dug"><a class="btn" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a><a class="btn cer" href={SITE.mapsUrl} target="_blank" rel="noopener">Yol tarifi</a></div></div><div class="gir"><img loading="lazy" src="/assets/anasayfa/kapi.webp" alt="Dost internet kafenin girişi: sarı kapı, siyah afişler ve kırmızı halı"><p>Bu kapıyı ve kırmızı halıyı görünce geldin demektir.</p></div></section></main>
 
-    <!-- Sayfanın altı: yanan logo, arkasında salonun ışıkları, altında ıslak zemine canlı yansıması (src/scripts/su.js) -->
-    <div id="altsar"><footer id="alt"><canvas aria-hidden="true"></canvas><div class="yag" aria-hidden="true"></div>
-      <a class="lg" href="#ana"><img src="/assets/anasayfa/logo-isik.svg" alt="Dost, başa dön" width="560" height="124"></a>
-      <a class="suya" href="/yazilim" aria-label="Yazılım tarafına geç"></a>
-      <div class="al">
-        <nav class="kf" aria-label="İnternet kafe"><a href="#oyunlar">Oyunlar</a><a href="#yemek">Yemek</a><a href="#fiyatlar">Fiyatlar</a><a href="/kafe">Kafe</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
-        <div class="ik"><nav class="yz" aria-label="Yazılım"><a href="/yazilim">Yazılım</a><a href="/projeler">Projeler</a><a href="/blog">Blog</a></nav><div class="dg"><a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a><a href={SITE.mapsUrl} target="_blank" rel="noopener">Yol tarifi</a></div></div>
-        <div class="sat"><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.street}, Tarabya</a><a href={SITE.phoneHref}>{SITE.phone}</a><span>{SITE.hours.label}</span><small>© {new Date().getFullYear()} {SITE.name}</small></div>
-      </div></footer></div>
+    <Alt ana />
     <script>
       import '../scripts/anasayfa.js';
     </script>

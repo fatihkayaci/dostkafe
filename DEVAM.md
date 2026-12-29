@@ -47,3 +47,12 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 1. İçerikler ve yazılar (Fatih "içeriklere geleceğiz" dedi). Doğrulanacaklar: 500 mü 130 mu oyun, VIP kasanın parçaları, PlayStation ücreti, yemek fiyatları ve malzemeleri.
 2. Gerçek telefonda deneme.
 3. VIP videosunun kalitesi, Yazılım/Kafe/Projeler sayfalarının yeni görünüme uydurulması, www.dostkafe.com alan adı.
+
+## Oyunlar ve öbür sayfalar (29 Aralık 2026)
+- Oyunlar sayfası artık aim çalışma alanı: `src/scripts/nisan.js` (Vur, Takip, Refleks). Oyun listesi yok, duvarda "500+ OYUN" yazar. Okçu camı kırınca yine buraya girer.
+- Öbür sayfalar `layouts/Sayfa.astro` + `styles/sayfa.css` + `scripts/sayfa.js` kullanır; menü `components/Ust.astro`, alt bölüm `components/Alt.astro` ana sayfayla ortaktır. Eski görünümün dosyaları silindi.
+- Yazılım'ın kapağı footer'ın tersidir (`#ters`): üstte YAZILIM, suda DOST. Telefondaki resmi `ters-tel.webp` (`araclar/acilis/su/s.html?ters=1`).
+- /hakkimizda ve /iletisim ana sayfadaki bölümlere yönlenir. `/#masa`, `/#masa-vip`, `/#masa-arka` doğrudan masa seçimine iner.
+- Yazılar `src/content/blog`, işler `src/content/projeler`. "Yaz turnuvası" yazısı taslak: gerçek sonuç ve fotoğraf yok.
+- Fatih'e sorulacak: logo ve menü işinde eski "12 şablon, 3 hafta, 5 dakika" rakamları doğrulanmadığı için gösterilmiyor.
+

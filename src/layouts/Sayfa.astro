@@ -1,0 +1,30 @@
+---
+// Ana sayfa dışındaki bütün sayfaların iskeleti: aynı menü, aynı alt bölüm, aynı renk ve yazılar.
+import '../styles/anasayfa.css';
+import '../styles/sayfa.css';
+import SeoHead from '../components/SeoHead.astro';
+import Ust from '../components/Ust.astro';
+import Alt from '../components/Alt.astro';
+
+interface Props { title: string; description?: string; image?: string; yer?: string; noindex?: boolean }
+const { title, description, image = '/assets/hero-setup.jpg', yer, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <SeoHead title={title} description={description} image={image} themeColor="#070707" noindex={noindex} />
+    <slot name="head" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400;600;700&display=swap" />
+  </head>
+  <body class="ic">
+    <Ust yer={yer} />
+    <main><slot /></main>
+    <Alt yer={yer} />
+    <script>
+      import '../scripts/sayfa.js';
+    </script>
+  </body>
+</html>

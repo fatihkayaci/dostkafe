@@ -5,6 +5,7 @@ import{CTAM,CT,IT,KT}from'./telefon-veri.js';
 import{islakZemin}from'./su.js';
 import{suTel}from'./su-tel.js';
 import{acilisTel}from'./acilis-tel.js';
+import{nisanKur}from'./nisan.js';
 // Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
 // ---- Değiştirmesi kolay bilgiler ----
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
@@ -212,7 +213,7 @@ function camKir(){
 }
 let okOyn=false;
 function oyunTick(){
-  const H=EH;if(ust[SV]<H&&sayfa==='ana'){kaynak(okb,DOSYA+'okcu-bekle.mp4');kaynak(oka,DOSYA+'okcu-ucus.mp4');$$('#v-oyunlar img[loading]').forEach(e=>e.loading='eager')}
+  const H=EH;if(ust[SV]<H&&sayfa==='ana'){kaynak(okb,DOSYA+'okcu-bekle.mp4');kaynak(oka,DOSYA+'okcu-ucus.mp4');}
   const gor=ust[OY]<0&&ort[OY]<1,h=-ust[OY]/H,film=I.film&&I.ok!==null,o=calm?+(h>.3):film?I.ok:sm(cl((h-IYOL+.5)/.4)),so=calm?o:cl((h-IYOL-.02)/.28);
   const oyn=gor&&o>0&&!calm;if(oyn!==okOyn){okOyn=oyn;oyn?okb.play().catch(()=>{okOyn=false}):okb.pause()}
   if(!gor){if(OK.d)okBasa();return}
@@ -385,23 +386,22 @@ $('#go').onclick=()=>{
   window.open(`https://wa.me/${VERI.wa}?text=${encodeURIComponent(m)}`,'_blank','noopener');
   $('#msg').textContent='WhatsApp açıldı. Mesajı gönder, masan boşsa ayıralım.';
 };
-$$('[data-pick]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();if(sayfa!=='ana'){history.pushState(null,'','#ana');goster('ana');yerlestir();boyOlc()}menu(false);mp=1;free=true;U.p=1;scrollTo(0,yer(salon)+(salon.offsetHeight-EH)*.95);open(a.dataset.pick||null)});
+function masaya(p){if(sayfa!=='ana'){history.pushState(null,'','#ana');goster('ana');yerlestir();boyOlc()}menu(false);mp=1;free=true;U.p=1;scrollTo(0,yer(salon)+(salon.offsetHeight-EH)*.95);open(p||null)}
+$$('[data-pick]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();masaya(a.dataset.pick)});
 
 // ---- Sayfalar: #ana, #oyunlar, #hakkimizda, #fiyatlar, #iletisim ----
 const SAYFA=['ana','oyunlar','yemek','hakkimizda','fiyatlar','iletisim'],px=$$('[data-px]');let sayfa='';
 function menu(a){document.body.classList.toggle('acik',a);$('#menu').setAttribute('aria-expanded',a);$('#menu').textContent=a?'Kapat':'Menü'}
 $('#menu').onclick=()=>menu(!document.body.classList.contains('acik'));
 function goster(h){
-  if(h==='ana')filmBasla();sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
+  if(h==='ana')filmBasla();if(sayfa==='oyunlar'&&h!=='oyunlar')nisan?.kapat();sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
   $$('nav a:not(.cta)').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 // oyunlardan geri tuşuyla dönünce okçunun yanına döner, menüden gelince sayfanın başına
-function yol(){const h=location.hash.slice(1),k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar')oyBoy();boyOlc()}
-// ---- Oyunlar sayfası: üstüne gelinen ya da dokunulan kare açılır ----
-const oya=$$('#oyl article');function oyBoy(){oya.forEach(a=>a.style.setProperty('--l',a.querySelector('ul').offsetHeight+'px'))}
-const oyAc=a=>{oya.forEach(e=>{const v=e===a;e.classList.toggle('ac',v);e.querySelector('button').setAttribute('aria-expanded',v)});setTimeout(oyBoy,20)};
-oya.forEach(a=>{a.onpointerenter=e=>{if(e.pointerType==='mouse'&&innerWidth>innerHeight)oyAc(a)};a.querySelector('button').onclick=()=>oyAc(a);a.querySelector('button').onfocus=e=>{if(e.target.matches(':focus-visible'))oyAc(a)}});
-addEventListener('resize',oyBoy);
+// öbür sayfalardan /#masa, /#masa-vip ya da /#masa-arka ile gelen doğrudan maketin başına iner
+function yol(){const h=location.hash.slice(1),m=h.match(/^masa(?:-(vip|arka))?$/);if(m){history.replaceState(null,'','#ana');goster('ana');yerlestir();boyOlc();const git=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>masaya(m[1])));return void(document.readyState==='complete'?git():addEventListener('load',()=>setTimeout(git,60),{once:true}))}const k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar')oyBoy();boyOlc()}
+// ---- Oyunlar sayfası: aim çalışma alanı (nisan.js), ilk açılışta kurulur ----
+let nisan=null;function oyBoy(){nisan??=nisanKur($('#aim'),{paylas:t=>'https://wa.me/?text='+encodeURIComponent(t)});nisan.boy()}
 // pencere boyu değişince aynı bölümde kal
 // ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
 const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .lg img'),altk=$('#alt .al'),su=phone?suTel(altb,DOSYA):islakZemin(altb,DOSYA+'gold-isik.webp',DOSYA+'logo-isik.svg',DOSYA+'yazi-yazilim.svg'),CAK=.12,SBIT=3.45,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};

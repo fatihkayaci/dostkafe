@@ -32,6 +32,10 @@ const blog = defineCollection({
     date: z.coerce.date(),
     category: z.string(),
     cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    // Listedeki yeri (küçük olan önce) ve yazının sonundaki düğme
+    sira: z.number().optional(),
+    dugme: z.object({ yazi: z.string(), adres: z.string() }).optional(),
     // Taslaklar yalnızca `npm run dev` sırasında görünür, yayına çıkmaz.
     draft: z.boolean().default(false),
   }),

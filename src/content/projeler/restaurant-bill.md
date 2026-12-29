@@ -2,47 +2,49 @@
 title: "Sophram"
 category: Web
 status: live
-summary: "Restoranlar için POS ve mutfak ekranı sistemi; SignalR ile gerçek zamanlı senkronizasyon."
+summary: "Restoranlar için sipariş, mutfak ve kasa sistemi. Garson yazar, mutfak aynı anda görür."
 stack: ".NET 9 · React 19 · SignalR · PostgreSQL"
 order: 1
 featured: true
-cover: "/assets/projects/restaurant-bill/Masalar.png"
-coverAlt: "Sophram — Masa Yönetimi (Admin)"
+cover: "/assets/sophram-site.webp"
+coverAlt: "Sophram’ın sitesi: Mutfak yoğun, sistem sakin"
 demo: "https://bill.fatihkayaci.com"
 facts:
-  - { label: "Durum", value: "Canlı · Geliştirme devam ediyor" }
-  - { label: "Kategori", value: "Web Uygulaması" }
-  - { label: "Teknoloji", value: ".NET 9 / React 19" }
-  - { label: "Rolümüz", value: "Uçtan Uca Geliştirme" }
+  - { label: "Durum", value: "Yayında, geliştirme sürüyor" }
+  - { label: "Tür", value: "Web uygulaması" }
+  - { label: "Teknoloji", value: ".NET 9 ve React 19" }
+  - { label: "Bizim işimiz", value: "Baştan sona hepsi" }
 features:
-  - "Gerçek Zamanlı Senkronizasyon (SignalR)"
-  - "JWT Rol Bazlı Yetkilendirme (Admin, Garson, Mutfak, Kasa)"
-  - "CQRS / MediatR Mimarisi"
-  - "FluentValidation + Pipeline Behavior"
-  - "Result Pattern ile Hata Yönetimi"
-  - "Docker Compose ile Containerization"
-  - "GitHub Actions CI/CD"
-  - "xUnit & Moq ile Domain Testleri"
+  - "Sipariş mutfağa anında düşer"
+  - "Masalar canlı görünür: dolu, boş, hesabı açık"
+  - "Garson, mutfak, kasa ve yönetici için ayrı ekran"
+  - "Açık ve koyu renk"
 tech:
-  - { name: ".NET 9", role: "Uygulama çatısı" }
-  - { name: "CQRS/MediatR", role: "Mimari desen" }
-  - { name: "SignalR", role: "Gerçek zamanlı iletişim" }
+  - { name: ".NET 9, CQRS ve MediatR", role: "Sunucu" }
+  - { name: "React 19", role: "Ekranlar" }
+  - { name: "SignalR", role: "Anlık iletişim" }
   - { name: "PostgreSQL", role: "Veritabanı" }
-  - { name: "React 19", role: "Arayüz" }
-  - { name: "Docker", role: "Dağıtım" }
+  - { name: "xUnit, Moq ve k6", role: "Testler" }
+  - { name: "Docker ve GitHub Actions", role: "Yayına alma" }
 screens:
-  - { caption: "Masa Yönetimi (Admin)", src: "/assets/projects/restaurant-bill/Masalar.png" }
-  - { caption: "Kasa / POS Ekranı", src: "/assets/projects/restaurant-bill/4.png" }
-  - { caption: "Mutfak Ekranı (KDS)", src: "/assets/projects/restaurant-bill/3-light.png" }
-  - { caption: "Garson Paneli", src: "/assets/projects/restaurant-bill/2.png" }
-  - { caption: "Garson Paneli (Açık Tema)", src: "/assets/projects/restaurant-bill/2-light.png" }
-resultNote: "k6 yük testleriyle doğrulanmış, canlı ortamda kullanılan bir sistem."
+  - { caption: "Yöneticinin masa ekranı", src: "/assets/projects/restaurant-bill/Masalar.png" }
+  - { caption: "Kasa ekranı", src: "/assets/projects/restaurant-bill/4.png" }
+  - { caption: "Mutfak ekranı", src: "/assets/projects/restaurant-bill/3-light.png" }
+  - { caption: "Garson ekranı", src: "/assets/projects/restaurant-bill/2.png" }
+  - { caption: "Garson ekranı, açık renk", src: "/assets/projects/restaurant-bill/2-light.png" }
+resultNote: "100 kişi aynı anda girince"
 results:
-  - { value: "%0", label: "Hata oranı (100 eşzamanlı kullanıcı)" }
-  - { value: "%50", label: "p(95) süresinde iyileşme" }
-  - { value: "4", label: "Rol bazlı yetkilendirme" }
+  - { value: "%0", label: "Hata. 100 kişi aynı anda bağlıyken tek istek bile boşa gitmedi." }
+  - { value: "1,46 sn", label: "Yanıt süresi. İyileştirmeden önce 2,95 saniyeydi (p95)." }
+  - { value: "4 ekran", label: "Yönetici, garson, mutfak ve kasa; herkes yalnız kendi işini görür." }
 ---
 
-Restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemi; SignalR ile gerçek zamanlı senkronizasyon, k6 ile doğrulanmış performans.
+Kalabalık bir akşam düşün: garson siparişi kâğıda yazar, kâğıt mutfağa gider, biri kaybolur, kasa hesabı ayrıca sorar. Sophram’ı bu yolu kısaltmak için yazdık.
 
-Sophram, restoranlar için sıfırdan tasarladığım uçtan uca POS ve mutfak ekranı (KDS) sistemidir. Siparişler SignalR üzerinden mutfak, garson ve kasa ekranları arasında gerçek zamanlı senkronize edilir. k6 ile kurguladığım smoke, load ve stress test senaryolarıyla sistemi 100 eşzamanlı kullanıcıda %0 hata oranıyla doğruladım; kaynak darboğazlarını tespit edip 2 vCPU / 4 GB'a taşıyarak p(95) süresini 2.95 saniyeden 1.46 saniyeye indirdim.
+Garson siparişi kendi ekranından girer. Mutfak anında görür, mutfakta olan biten de garsonun ekranına düşer. Kasa masayı açtığında hesap zaten oradadır.
+
+## Kalabalıkta denedik
+
+Sahte bir kalabalık kurup sistemi zorladık: 100 kişi aynı anda bağlandı. Hata çıkmadı ama yanıtlar yavaşladı. Nerede takıldığını bulduk, sunucuyu 2 vCPU ve 4 GB belleğe taşıdık, süre yarıya indi.
+
+Bu denemeyi nasıl yaptığımızı [blogda ayrıca anlattık](/blog/sophram-100-kisi).
