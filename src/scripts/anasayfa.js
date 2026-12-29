@@ -72,7 +72,7 @@ let son=0,dt_=.016;
 const kaynak=(v,ad)=>{if(v.dataset.ad)return;v.dataset.ad=ad;v.addEventListener('error',async()=>{if(v.dataset.b)return;v.dataset.b=1;try{v.src=URL.createObjectURL(new Blob([await(await fetch(ad)).blob()],{type:'video/mp4'}))}catch(e){}});v.preload='auto';v.src=ad};
 const vv=$('#vv'),vkat=$('#vip'),vcaps=caps(vkat,'.cap');let vp=0,vdene=0;
 function vipTick(n){
-  const H=EH;if(ust[VI]<H*2.5){yukle(2);kaynak(vv,DOSYA+'vip.mp4')};
+  const H=EH;if(ust[VI]<H*(phone?1.1:2.5)){yukle(2);kaynak(vv,DOSYA+'vip.mp4')};
   const gor=ust[VI]<H*.1&&ort[VI]<1;if(gor&&!calm){if(vv.paused&&n>vdene){vdene=n+1500;vv.play().catch(()=>{})}}else if(!vv.paused)vv.pause();
   if(!gor)return;const t=cl((-ust[VI]-H)/(vkat.offsetHeight-2*H));vp=Math.abs(t-vp)>.5||calm?t:vp+(t-vp)*(1-Math.exp(-dt_/.12));fade(vcaps,vp);
   const W=vkat.clientWidth;if(W<H){const w=H*.72*16/9;yaz(vv,'transform',`translate3d(${(-(w-W)*(.3+.55*sm(vp))).toFixed(1)}px,0,0)`)}else yaz(vv,'transform',calm?'':`translate3d(${(1.5-6*vp).toFixed(3)}%,${(-2.5*vp).toFixed(3)}%,0) scale(${(1.04+.13*vp).toFixed(4)})`)
@@ -104,7 +104,7 @@ const ac=i=>{if(i<0||i>=KN||U.im[i]||!U.b[i]||U.bekle.has(i))return;U.bekle.add(
   const biter=m=>{U.bekle.delete(i);if(U.canli)U.im[i]=m;else m?.close?.()};
   (self.createImageBitmap?createImageBitmap(U.b[i]):new Promise((ok,no)=>{const m=new Image(),u=URL.createObjectURL(U.b[i]);m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u})).then(biter,()=>U.bekle.delete(i))};
 function ucusTick(){
-  const H=EH,yakin=ust[SV]<H*1.5&&ort[SV]<1;if(ust[SV]<H*5)paket(CAD,KN,U.b);
+  const H=EH,yakin=ust[SV]<H*1.5&&ort[SV]<1;if(ust[SV]<H*(phone?3.6:5))paket(CAD,KN,U.b);
   if(!yakin){U.p=ust[SV]<0?1:0;if(U.canli){U.canli=false;U.im.forEach((_,i)=>birak(i));U.im=[];U.son=''}return}
   // bir bölüm ya da masa seçiliyken ufak kaydırmalar seçimi bozmasın
   U.canli=true;const t=S.z&&free&&ust[SV]<-H*1.5?1:cl(-ust[SV]/(H*YOL)),eski=U.p;U.p=calm?+(t>0):Math.abs(t-U.p)>.6?t:U.p+(t-U.p)*(1-Math.exp(-dt_/.07));if(Math.abs(t-U.p)<.0004)U.p=t;
