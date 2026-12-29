@@ -24,7 +24,9 @@ export function acilisTel({kutu,dongu,yazi,DOSYA,calm}){
     // hedef sahnenin filmi yarıda kaldıysa son karesi görünsün
     if(hedef)ac(k[hedef],1);s=hedef;yaz(s)}
   function ilerle(){if(oynuyor?hedef<oynuyor:hedef<s)geri();else if(!oynuyor&&hedef>s)git(s+1)}
-  const indir=async n=>{for(let i=0;i<2;i++)try{const y=await fetch(`${DOSYA}acilis-tel-${n}.mp4`);if(!y.ok)throw 0;f[n].src=URL.createObjectURL(new Blob([await y.arrayBuffer()],{type:'video/mp4'}));f[n].load();hazir[n]=true;return}catch(e){await new Promise(o=>setTimeout(o,700))}};
+  // filmi bütün indirir; tarayıcı bu yolu kabul etmezse doğrudan adresinden açar. İkisi de olmazsa son kareyle geçilir
+  const ac_=(v,u)=>new Promise(o=>{const b=x=>{v.removeEventListener('error',h);o(x)},h=()=>b(false);v.addEventListener('error',h);v.addEventListener('loadedmetadata',()=>b(true),{once:true});setTimeout(()=>b(!v.error),4000);v.src=u;v.load()});
+  const indir=async n=>{const u=`${DOSYA}acilis-tel-${n}.mp4`;for(let i=0;i<2;i++)try{const y=await fetch(u);if(!y.ok)throw 0;const b=URL.createObjectURL(new Blob([await y.arrayBuffer()],{type:'video/mp4'}));hazir[n]=await ac_(f[n],b)||await ac_(f[n],u);return}catch(e){await new Promise(o=>setTimeout(o,700))}};
   yaz(0);
   return{
     // önce kapının resmi, sonra son kareler, uçuş filmi, döner filmler
