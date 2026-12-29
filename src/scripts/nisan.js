@@ -61,7 +61,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x-.5*B.x,B.y-gl_FragCoord.y-m.y*B.y)/m.x;ve
   function bekle(){durum('bekle');hedef=[];parca=[];iz=[];yaw=pit=0;for(let i=0;i<3;i++)ekle();birak()}
   const birak=()=>{if(document.pointerLockElement===cv)document.exitPointerLock()};
   // Esc'ten hemen sonra tarayıcı fareyi bir süre kilitletmez; geri sayım boyunca yeniden denenir
-  async function kilitle(n=0){if(dokun||!cv.requestPointerLock||hal!=='say'&&hal!=='oyna')return;try{await cv.requestPointerLock({unadjustedMovement:true})}catch(e){try{await cv.requestPointerLock()}catch(x){if(n<5)setTimeout(()=>{if(!kilit&&hal==='say')kilitle(n+1)},350);else kok.classList.add('kilitsiz')}}}
+  async function kilitle(n=0){if(dokun||!cv.requestPointerLock||hal!=='say'&&hal!=='oyna')return;try{await cv.requestPointerLock({unadjustedMovement:true})}catch(e){try{await cv.requestPointerLock()}catch(x){if(n<5)setTimeout(()=>{if(!kilit&&hal==='say')kilitle(n+1)},350)}}}
   function basla(){S={vur:0,atis:0,top:0,ic:0,ms:[],erken:0};hedef=[];parca=[];iz=[];yaw=pit=0;durum('say');kok.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});geri=performance.now()+420;sayac=4;kilitle();try{ses?.resume?.()}catch(e){}}
   function ac(){durum('oyna');t0=performance.now();sure=tur==='vur'?30:tur==='takip'?20:1e9;S.son=t0;if(tur==='vur')for(let i=0;i<3;i++)ekle();else if(tur==='takip'){hedef=[{x:0,y:-1,z:HZ,b:1.3,v:0,t:t0,s:R()*99}]}else sirada()}
   const sirada=()=>{hedef=[];S.cik=performance.now()+700+R()*1700};
@@ -115,6 +115,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x-.5*B.x,B.y-gl_FragCoord.y-m.y*B.y)/m.x;ve
   oy.addEventListener('change',()=>{hass=+(hass*DER[oyun]/DER[oy.value]).toFixed(3);oyun=oy.value;hs.value=hass;sakla('oyun',oyun);sakla('hass',hass)});
   function basBtn(e){fx=W/2;fy=H*MER;basla()}
   const sb=$('.ses'),sesY=()=>{sb.setAttribute('aria-pressed',sesli);sb.textContent=sesli?'Ses açık':'Ses kapalı'};sb.onclick=()=>{sesli=!sesli;sakla('ses',sesli);sesY()};sesY();
+  if(!cv.requestPointerLock)kok.classList.add('kilitsiz');
   $$('[data-tur]').forEach(b=>b.onclick=()=>{if(hal==='sonuc')bekle();sec(b.dataset.tur)});$('.cik').onclick=bekle;$('.ekrd').onclick=e=>basBtn(e);addEventListener('wheel',e=>{if(kapali)e.preventDefault()},{passive:false});$$('.basla,.tekrar').forEach(b=>b.onclick=basBtn);if(!dokun)$('.vazgec').innerHTML='<kbd>Esc</kbd> ile çık';$('.vazgec').onclick=()=>{birak();bekle()};
   new ResizeObserver(boy).observe(kok);boy();sec('vur');bekle();document.fonts?.load('900 80px "Sofia Sans Extra Condensed"').catch(()=>{});
   new IntersectionObserver(([e])=>{gor=e.isIntersecting;if(gor)uyan();else if(hal==='oyna'||hal==='say'){birak();bekle()}}).observe(kok);
