@@ -67,7 +67,7 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
   const adim=()=>{const h=hedef();ps+=(h-ps)*.2;if(Math.abs(h-ps)<.0015){ps=h;is=0}else is=requestAnimationFrame(adim);koy(ps)};
   const git=hemen=>{if(!yol.offsetHeight)return;if(hemen||calm||dokun){cancelAnimationFrame(is);is=0;ps=hedef();koy(ps)}else is||=requestAnimationFrame(adim);sirada()};
   // bilgisayarda: kesikten sonra sahne yerinde kalır, her .38 ekranlık kaydırmada sıradaki yemek gelir
-  const ustu=()=>yol.getBoundingClientRect().top+scrollY+S,sirada=()=>{if(darMi.matches)return;const k=Math.floor((scrollY-ustu())/(H*.38));if(k>=L.length-2)masa.hazirla();masaya(k>=L.length);sec(cl(k,0,L.length-1))},yeri=k=>ustu()+H*.38*(k+.4);
+  const ustu=()=>yol.getBoundingClientRect().top+scrollY+S,sirada=()=>{if(darMi.matches)return;const k=Math.floor((scrollY-ustu())/(H*.38));if(k>=0)masa.hazirla();masaya(k>=L.length);sec(cl(k,0,L.length-1))},yeri=k=>ustu()+H*.38*(k+.4);
   function boy(){
     if(!yol.offsetHeight)return;W=kes.clientWidth;H=kes.clientHeight;o=Math.min(devicePixelRatio||1,1.5);cv.width=W*o;cv.height=H*o;alan.width=Math.round(W*(dokun?.8:.6));alan.height=Math.round(H*(dokun?.8:.6));if(U){gl.bindTexture(gl.TEXTURE_2D,U.doku);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,alan.width,alan.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,U.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,U.doku,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
     {const y=darMi.matches?yol.querySelector('#yanina').offsetHeight:0;yol.style.paddingBottom=y?y+'px':'';yol.style.height=y?menu.offsetHeight+H*.7+y+'px':''} // telefonda liste ne kadar uzunsa o kadar, artı kesik payı
