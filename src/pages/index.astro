@@ -11,6 +11,7 @@ import Alt from '../components/Alt.astro';
 import { SITE, whatsappLink } from '../data/site';
 import KirikCam from '../components/KirikCam.astro';
 import { HOME_DESCRIPTION, RIGS } from '../data/home';
+import Bilgisayar from '../components/Bilgisayar.astro';
 import Yanina from '../components/Yanina.astro';
 import { YEMEKLER, KATMAN } from '../data/yemek';
 
@@ -103,8 +104,7 @@ const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)
     
     </main>
     <main id="v-fiyatlar" class="sayfa" hidden>
-    <section class="fust"><h1>Bilgisayarlar</h1><p>Oturduğun saat kadar ödersin.</p></section>
-    <section class="iki"><article><h2>Gold</h2><div class="big">{gold}<small>TL / saat</small></div><p>Ön salonda 7, arka salonda 11 bilgisayar.</p><ol>{[2, 3, 5].map((s) => <li>{s} saat <b>{s * gold} TL</b></li>)}</ol><a class="btn" href="#ana" data-pick="arka">Gold masa seç</a></article><article><h2>VIP</h2><div class="big">{vip}<small>TL / saat</small></div><p>Ayrı ve perdeli odada 6 bilgisayar.</p><ol>{[2, 3, 5].map((s) => <li>{s} saat <b>{s * vip} TL</b></li>)}</ol><a class="btn" href="#ana" data-pick="vip">VIP masa seç</a></article></section>
+    <Bilgisayar />
     <section class="hiz"><div><h2>Her bilgisayarda iki internet</h2><ul><li>Oyunlar için<b>1000<small>Mbps</small></b><i style="--g:100%"></i></li><li>İnternet için<b>200<small>Mbps</small></b><i style="--g:20%"></i></li></ul><p>Oyunun ile internetin ayrı hatlardan akar.</p></div></section>
     <section class="ps"><div><h2>PlayStation</h2><p>İki geniş koltuk, bir televizyon, dört tabure.</p></div><a class="btn" href={whatsappLink('Merhaba, PlayStation köşesinin saatlik ücretini öğrenmek istiyorum.')} target="_blank" rel="noopener">Ücretini sor</a></section>
     </main>
