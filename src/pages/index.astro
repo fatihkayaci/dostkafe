@@ -1,7 +1,7 @@
 ---
 // Ana sayfa. Tek kamera hikâyesi: taş kapı ve adalar filmi → kapıdan geçip Dost masası → VIP odası → Gold salon → 3D maket (masa seçimi)
 // → okçu (camı kırıp Oyunlar’a girer) → mutfak (yemeğe basınca Yemek sayfası) → yağmurda dükkanın kapısı.
-// Oyunlar, Yemek, Hakkımızda, Fiyatlar ve İletişim aynı sayfanın içinde #oyunlar, #fiyatlar gibi adreslerle açılır.
+// Oyunlar, Yemek, Sistem, Hakkımızda ve İletişim aynı sayfanın içinde #oyunlar, #sistem gibi adreslerle açılır.
 // Hareket: src/scripts/anasayfa.js · Stil: src/styles/anasayfa.css · Görsel ve videolar: public/assets/anasayfa/
 // Yemekler: src/data/yemek.ts · Telefon, adres, saat: src/data/site.ts · Ücretler ve oyun listesi: src/data/home.ts
 import '../styles/anasayfa.css';
@@ -11,7 +11,7 @@ import Alt from '../components/Alt.astro';
 import { SITE, whatsappLink } from '../data/site';
 import KirikCam from '../components/KirikCam.astro';
 import { HOME_DESCRIPTION, RIGS } from '../data/home';
-import Bilgisayar from '../components/Bilgisayar.astro';
+import Sistem from '../components/Sistem.astro';
 import Yanina from '../components/Yanina.astro';
 import { YEMEKLER, KATMAN } from '../data/yemek';
 
@@ -103,9 +103,8 @@ const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)
     </div>
     
     </main>
-    <main id="v-fiyatlar" class="sayfa" hidden>
-    <Bilgisayar />
-    <section class="hiz"><div><h2>Her bilgisayarda iki internet</h2><ul><li>Oyunlar için<b>1000<small>Mbps</small></b><i style="--g:100%"></i></li><li>İnternet için<b>200<small>Mbps</small></b><i style="--g:20%"></i></li></ul><p>Oyunun ile internetin ayrı hatlardan akar.</p></div></section>
+    <main id="v-sistem" class="sayfa" hidden>
+    <Sistem><section class="hiz"><div><h2>Her bilgisayarda iki internet</h2><ul><li>Oyunlar için<b>1000<small>Mbps</small></b><i style="--g:100%"></i></li><li>İnternet için<b>200<small>Mbps</small></b><i style="--g:20%"></i></li></ul><p>Oyunun ile internetin ayrı hatlardan akar.</p></div></section></Sistem>
     <section class="ps"><div><h2>PlayStation</h2><p>İki geniş koltuk, bir televizyon, dört tabure.</p></div><a class="btn" href={whatsappLink('Merhaba, PlayStation köşesinin saatlik ücretini öğrenmek istiyorum.')} target="_blank" rel="noopener">Ücretini sor</a></section>
     </main>
 

@@ -7,7 +7,7 @@ const gold = RIGS.find((r) => !r.vip)!, vip = RIGS.find((r) => r.vip)!;
 ---
 
 <Sayfa title="Kafe" yer="Kafe" description="Tarabya'da 24 bilgisayar, Gold ve VIP masalar, PlayStation köşesi. Hangi masada hangi bilgisayar var, saati ne kadar, merak edilenler.">
-  <section class="kap"><img src="/assets/anasayfa/gold-yeni.webp" alt="Gold salon: sarı siyah masalar, sıra sıra ışıklı kasalar" fetchpriority="high" /><div><h1>Kafe</h1><div><p class="giris_">24 bilgisayar, 500+ oyun, bir PlayStation köşesi. Otur, aç, oyna.</p><div class="dug" style="margin-top:22px"><a class="btn" href="/#masa">Masanı seç</a><a class="btn cer" href="/#fiyatlar">Bilgisayarlar</a></div></div></div></section>
+  <section class="kap"><img src="/assets/anasayfa/gold-yeni.webp" alt="Gold salon: sarı siyah masalar, sıra sıra ışıklı kasalar" fetchpriority="high" /><div><h1>Kafe</h1><div><p class="giris_">24 bilgisayar, 500+ oyun, bir PlayStation köşesi. Otur, aç, oyna.</p><div class="dug" style="margin-top:22px"><a class="btn" href="/#masa">Masanı seç</a><a class="btn cer" href="/#sistem">Bilgisayarlar</a></div></div></div></section>
 
   <section class="masa"><div><img loading="lazy" src="/assets/anasayfa/kasa.webp" alt="Üstünde Dost Oyun Merkezi 16 yazan siyah Gold kasa" /></div>
     <div><h2>Gold</h2><p class="giris_">Ön ve arka salonda 18 masa. Saati {gold.price} TL.</p><dl>{gold.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl><a class="btn" href="/#masa-arka">Gold masa seç</a></div></section>

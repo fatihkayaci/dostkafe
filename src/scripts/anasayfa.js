@@ -8,9 +8,9 @@ import{acilisTel}from'./acilis-tel.js';
 import{nisanKur}from'./nisan.js';
 import{geceKur}from'./oyunlar.js';
 import{yemekKur}from'./yemek.js';
-import{pcKur}from'./bilgisayar.js';
+import{sistemKur}from'./sistem.js';
 import{altGecis}from'./gecis.js';
-// Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
+// Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #sistem...).
 // ---- Değiştirmesi kolay bilgiler ----
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
 const DOSYA='/assets/anasayfa/',VERI=document.querySelector('#go').dataset,PRICE={Gold:+VERI.gold,VIP:+VERI.vip};
@@ -269,7 +269,7 @@ function mutfakTick(n){
   });tg.globalAlpha=1;
 }
 // yemeğe basınca Yemek sayfasında o yemeğin yanına iner; geri tuşu mutfağa döndürür
-const yemek=yemekKur($('#yemyol'));pcKur($('#pcyol'));$$('[data-ye]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();OK.don=scrollY;history.pushState(null,'','#yemek');goster('yemek');boyOlc();scrollTo(0,yemek.yer(a.dataset.ye))}));
+const yemek=yemekKur($('#yemyol'));const sistem=sistemKur($('#v-sistem'));$$('[data-ye]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();OK.don=scrollY;history.pushState(null,'','#yemek');goster('yemek');boyOlc();scrollTo(0,yemek.yer(a.dataset.ye))}));
 
 // ---- Açılış filmi: sürekli döner, patlamanın ışığı yazıya da vurur ----
 const perde=$('#perde'),ana=$('#ana'),vid=perde.querySelector('video'),isik=$('#isik'),yazi=$('#ad'),parla=$('#ad h1 span');
@@ -393,17 +393,18 @@ $('#go').onclick=()=>{
 function masaya(p){if(sayfa!=='ana'){history.pushState(null,'','#ana');goster('ana');yerlestir();boyOlc()}menu(false);mp=1;free=true;U.p=1;scrollTo(0,yer(salon)+(salon.offsetHeight-EH)*.95);open(p||null)}
 $$('[data-pick]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();masaya(a.dataset.pick)});
 
-// ---- Sayfalar: #ana, #oyunlar, #hakkimizda, #fiyatlar, #iletisim ----
-const SAYFA=['ana','oyunlar','yemek','hakkimizda','fiyatlar','iletisim'],px=$$('[data-px]');let sayfa='';
+// ---- Sayfalar: #ana, #oyunlar, #sistem (eski adı #fiyatlar), #hakkimizda, #iletisim ----
+const SAYFA=['ana','oyunlar','yemek','sistem','hakkimizda','iletisim'],px=$$('[data-px]');let sayfa='';
 function menu(a){document.body.classList.toggle('acik',a);$('#menu').setAttribute('aria-expanded',a);$('#menu').textContent=a?'Kapat':'Menü'}
 $('#menu').onclick=()=>menu(!document.body.classList.contains('acik'));
 function goster(h){
-  if(h==='ana')filmBasla();if(sayfa==='oyunlar'&&h!=='oyunlar')nisan?.kapat();sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
+  if(h==='ana')filmBasla();if(sayfa==='oyunlar'&&h!=='oyunlar')nisan?.kapat();if(sayfa==='sistem'&&h!=='sistem')sistem.cik();const sisGir=h==='sistem'&&sayfa!=='sistem';sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
   $$('nav a:not(.cta)').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(sisGir)sistem.gir();
 }
 // oyunlardan geri tuşuyla dönünce okçunun yanına döner, menüden gelince sayfanın başına
 // öbür sayfalardan /#masa, /#masa-vip ya da /#masa-arka ile gelen doğrudan maketin başına iner
-function yol(){const h=location.hash.slice(1),m=h.match(/^masa(?:-(vip|arka))?$/);if(m){history.replaceState(null,'','#ana');goster('ana');yerlestir();boyOlc();const git=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>masaya(m[1])));return void(document.readyState==='complete'?git():addEventListener('load',()=>setTimeout(git,60),{once:true}))}const k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar'){oyBoy();gece.cam()}boyOlc()}
+function yol(){if(location.hash==='#fiyatlar')history.replaceState(null,'','#sistem');const h=location.hash.slice(1),m=h.match(/^masa(?:-(vip|arka))?$/);if(m){history.replaceState(null,'','#ana');goster('ana');yerlestir();boyOlc();const git=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>masaya(m[1])));return void(document.readyState==='complete'?git():addEventListener('load',()=>setTimeout(git,60),{once:true}))}const k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar'){oyBoy();gece.cam()}boyOlc()}
 // ---- Oyunlar sayfası: aim çalışma alanı (nisan.js), ilk açılışta kurulur. Fare ister: telefonda ve tablette hiç yüklenmez ----
 let nisan=null,gece=null;const faresiz=matchMedia('(pointer:coarse)').matches;function oyBoy(){$$((faresiz?'#oys':'#v-oyunlar')+' img[loading]').forEach(e=>e.loading='eager');if(faresiz)return void(gece??=geceKur($('#oys')));nisan??=nisanKur($('#aim'),{DOSYA,yere:b=>gece?.masaya(b),paylas:t=>'https://wa.me/?text='+encodeURIComponent(t)});nisan.boy();gece??=geceKur($('#oys'),{ortulu:v=>nisan.uyku(v)});gece.boy()}
 // pencere boyu değişince aynı bölümde kal
@@ -465,7 +466,7 @@ function tick(n=0){
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
   if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();mutfakTick(n);kapiTick()}else{vv.pause();gv.pause();altBirak()}
   altg.tik(dt_,sayfa!=='ana');
-  const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>EH*-.12||I.film&&I.p<.36):sayfa==='fiyatlar'?(r=>r.top<44&&r.bottom>44)($('.hesap').getBoundingClientRect()):sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
+  const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>EH*-.12||I.film&&I.p<.36):sayfa==='sistem'?(r=>r.top<44&&r.bottom>44)($('.hesap').getBoundingClientRect()):sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=EH;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);
 }

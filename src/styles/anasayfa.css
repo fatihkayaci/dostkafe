@@ -214,7 +214,7 @@ html.nisanda{overflow:hidden;overscroll-behavior:none}.nisanda header{opacity:0!
 .sor_{margin-top:16px;font-size:16px;color:var(--dim)}.sor_ a{color:var(--w);font-weight:700;text-underline-offset:4px}
 @media(max-aspect-ratio:9/10) and (max-height:740px){.yan_ h2{font-size:46px}.turlar{margin:8px 0 10px}.turlar button{padding:5px 0}.turlar b{font-size:31px}.basla{min-height:52px}#aim .kam::after{top:calc(var(--fy) + var(--fh)*.5);height:calc(var(--fh)*.52);background:linear-gradient(transparent,#050607 52%)}}
 
-#v-fiyatlar .hiz{border-top:1px solid #2a2721;padding-block:clamp(70px,8vw,120px)}#v-fiyatlar .hiz>div{max-width:none}#v-fiyatlar .hiz h2{max-width:none}
+#v-sistem .hiz{border-top:1px solid #2a2721;padding-block:clamp(70px,8vw,120px)}#v-sistem .hiz>div{max-width:none}#v-sistem .hiz h2{max-width:none}
 
 .ile{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ile>div:first-child{padding:140px max(20px,5vw) 70px;display:grid;align-content:center;gap:36px}
 .ile dl{margin:0;display:grid}.ile dl>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid #3a352a;padding:16px 0}.ile dt{font-weight:700;font-size:19px}.ile dd{margin:0}

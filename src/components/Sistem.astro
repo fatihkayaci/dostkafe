@@ -1,0 +1,39 @@
+---
+// Sistem sayfasının girişi: kasa patlar, parçalar etrafında havada kalır, parçaya basınca detayı açılır (sistem.js, sistem.css). Altında kişi ve saat hesabı.
+// Görseller: public/assets/anasayfa/sis-<parça>-<g|v>.webp; g Gold, v VIP, a ikisinde de aynı
+import '../styles/sistem.css';
+import { RIGS } from '../data/home';
+import { whatsappLink } from '../data/site';
+const gold = RIGS.find((r) => !r.vip)!, vip = RIGS.find((r) => r.vip)!;
+const al = (r: typeof gold, k: string) => r.specs.find(([a]) => a === k)![1].replace('NVIDIA ', '');
+// id, ad, tarafın görseli ayrı mı, görsel oranı, kısa yazı [Gold, VIP], detaydaki tam yazı [Gold, VIP], ne işe yarar
+const P: [string, string, boolean, string, [string, string], [string, string], string][] = [
+  ['kart', 'Ekran kartı', true, '16/9', [al(gold, 'Ekran kartı'), al(vip, 'Ekran kartı')], [al(gold, 'Ekran kartı'), al(vip, 'Ekran kartı')], 'Oyunun görüntüsünü çizer. Güçlü olunca oyun daha akıcı ve daha net görünür.'],
+  ['islemci', 'İşlemci', true, '1/1', [al(gold, 'İşlemci').replace('AMD ', ''), al(vip, 'İşlemci').replace('Intel ', '')], [al(gold, 'İşlemci'), al(vip, 'İşlemci')], 'Oyunun beyni. Ekran kalabalıklaşınca oyun takılmasın diye.'],
+  ['bellek', 'Bellek', false, '1/1', ['32 GB', '32 GB'], [al(gold, 'Bellek'), al(vip, 'Bellek')], 'Oyun, Discord ve tarayıcı aynı anda açık kalır.'],
+  ['sogutma', 'Soğutma', true, '1/1', ['Hava', 'Sıvı'], [al(gold, 'Soğutma'), al(vip, 'Soğutma')], 'Bilgisayarı serin tutar, uzun oyunda yavaşlamasın diye.'],
+  ['kulaklik', 'Kulaklık', false, '1/1', ['7+1 ses', '7+1 ses'], [al(gold, 'Kulaklık'), al(vip, 'Kulaklık')], 'Ayak sesinin hangi taraftan geldiğini duyarsın, bas gelince titrer.'],
+  ['ekran', 'Ekran', false, '1/1', [gold.hz, vip.hz], [al(gold, 'Monitör'), al(vip, 'Monitör')], 'Görüntünün saniyede kaç kez yenilendiği. Sayı büyüdükçe hareket daha akıcı görünür.'],
+  ['klavye', 'Mouse ve klavye', false, '8/7', ['ASUS ROG, Razer', 'Zowie, ASUS ROG'], [al(gold, 'Mouse ve klavye'), al(vip, 'Mouse ve klavye')], 'Oyuncu mouse’u ve klavye. Her masada takılı, yanında getirmene gerek yok.'],
+];
+const g = (f: string) => `/assets/anasayfa/sis-${f}.webp`;
+---
+<section id="sis" class="bekle" data-t="gold"><h1 class="okur">Sistem: Gold ve VIP bilgisayarlar</h1>
+  <div class="arka" aria-hidden="true"></div>
+  <div class="kab" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M27 0V36C27 60 47 40 47 63V100" stroke="#2c1f02" stroke-width="13"/><path d="M27 0V36C27 60 47 40 47 63V100" stroke="#f5bd18" stroke-width="9"/><path d="M27 0V36C27 60 47 40 47 63V100" stroke="#ffe9a3" stroke-width="2"/><path d="M73 0V36C73 60 53 40 53 63V100" stroke="#0c0a08" stroke-width="7"/><path d="M73 0V36C73 60 53 40 53 63V100" stroke="#e9dfca" stroke-width="4"/></svg></div>
+  <div class="kasa"><div class="ks g"><img class="kp" src={g('kasa-g')} alt="" /><img class="bs" src={g('bos-g')} alt="Kapağı açılmış siyah Gold kasa" /></div><div class="ks v"><img class="kp" src={g('kasa-v')} alt="" /><img class="bs" src={g('bos-v')} alt="Kapağı açılmış beyaz VIP kasa" /></div></div>
+  {P.map(([id, ad, ayri, oran, kisa, tam, ne]) => <button type="button" class={`spr p-${id}`} data-ne={ne} data-g={tam[0]} data-v={tam[1]} data-ad={ad}>
+    <span class="uc" style={`aspect-ratio:${oran}`}><span class="sal">{ayri ? <><img class="g" src={g(`${id}-g`)} alt="" /><img class="v" src={g(`${id}-v`)} alt="" /></> : <img src={g(id)} alt="" />}</span></span>
+    <span class="et"><small>{ad}</small><b class="g">{kisa[0]}</b><b class="v">{kisa[1]}</b></span></button>)}
+  <canvas aria-hidden="true"></canvas><div class="flas" aria-hidden="true"></div>
+  <div class="tur" role="group" aria-label="Hangi masa">{[['gold', 'Gold', gold.price], ['vip', 'VIP', vip.price]].map(([t, ad, f], i) => <button type="button" data-t={t} aria-pressed={i ? 'false' : 'true'}><b>{ad}</b><span>{f} TL</span><small>saati</small></button>)}</div>
+  <div class="dt" role="dialog" aria-label="Parça" hidden><small></small><h2></h2><p></p><div class="kr"><button type="button" data-t="gold"><span>Gold</span><b></b></button><button type="button" data-t="vip"><span>VIP</span><b></b></button></div><div class="gz"><button type="button" class="onc" aria-label="Önceki parça">‹</button><button type="button" class="sn" aria-label="Sonraki parça">›</button><button type="button" class="kpt">Kapat</button></div></div>
+</section>
+<slot />
+<section class="hesap" data-gold={gold.price} data-vip={vip.price} data-wa={whatsappLink('X').replace(/X$/, '')}>
+  <div class="hs"><h2>Kaç para tutar?</h2>
+    <div class="hr" role="group" aria-label="Masa"><span>Masa</span><div class="ik"><button type="button" data-m="Gold" aria-pressed="true">Gold</button><button type="button" data-m="VIP" aria-pressed="false">VIP</button></div></div>
+    {[['kisi', 'Kişi', 2], ['saat', 'Saat', 3]].map(([k, ad, v]) => <div class="hr" role="group" aria-label={ad as string}><span>{ad}</span><div class="sy" data-k={k}><button type="button" aria-label={`${ad} azalt`}>−</button><output>{v}</output><button type="button" aria-label={`${ad} artır`}>+</button></div></div>)}
+  </div>
+  <div class="ht" aria-live="polite"><p class="tut"><b>{2 * 3 * +gold.price}</b><small>TL</small></p><p class="kb">Kişi başı <span>{3 * +gold.price}</span> TL</p><a class="btn" href={whatsappLink(`Merhaba, 2 kişi 3 saat Gold masa ayırtmak istiyorum.`)} target="_blank" rel="noopener">WhatsApp’tan yer ayırt</a></div>
+</section>
