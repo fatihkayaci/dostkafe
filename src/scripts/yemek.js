@@ -2,7 +2,7 @@
 // arkasından yemekler çıkar. Bilgisayarda yemekler tek sahnedir, kaydırdıkça ya da alttaki adlara basınca değişir; telefonda alt alta gelir.
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,yum=t=>t*t*(3-2*t);
 export function yemekKur(yol,masa){
-  const $=s=>yol.querySelector(s),$$=s=>[...yol.querySelectorAll(s)],menu=$('#tabak'),kes=$('#kesim'),Y=[...kes.children],cv=$('#peynir'),bic=$('#bicak'),L=$$('#tabak li'),B=$$('.ysec button'),bh=$('.buhar'),bg=bh.getContext('2d');
+  const $=s=>yol.querySelector(s),$$=s=>[...yol.querySelectorAll(s)],menu=$('#tabak'),kes=$('#kesim'),Y=[...kes.children],cv=$('#peynir'),bic=$('#bicak'),L=$$('#tabak li'),B=$$('.ysec button'),bh=$('.buhar');
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,dokun=matchMedia('(pointer:coarse)').matches,darMi=matchMedia('(max-width:860px),(max-aspect-ratio:1/1)');
   let W=0,H=0,o=1,S=1,p=-1,ps=0,is=0,secili=0;
   // ---- kesik: ekranı iki noktadan geçen çizgiyle ikiye böler ----
@@ -56,7 +56,7 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
   const sil=()=>{if(gl){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}};
   // ---- kaydırınca açılış kesiği ----
   const koy=v=>{
-    if(v===p)return;const once=p;p=v;yol.style.setProperty('--k',v.toFixed(4));if((v===1)!==(once===1)||once<0){yol.classList.toggle('kesildi',v===1);uyan()}yol.classList.toggle('kesiliyor',v>0&&v<1);
+    if(v===p)return;const once=p;p=v;yol.style.setProperty('--k',v.toFixed(4));if((v===1)!==(once===1)||once<0){yol.classList.toggle('kesildi',v===1)}yol.classList.toggle('kesiliyor',v>0&&v<1);
     const a=cl(v/.13),q=cl((v-.13)/.87),d=Math.pow(q,1.55)*C.d;
     Y.forEach((e,i)=>{const y=i?1:-1;e.style.transform=v?`translate3d(${(C.c.n[0]*y*d).toFixed(1)}px,${(C.c.n[1]*y*d).toFixed(1)}px,0) rotate(${(y*q*q*C.dn).toFixed(2)}deg)`:''});
     if(cv._dolu)sil();cv._dolu=false;if(v<=0||v>=1){bic.style.opacity=0;return}cv._dolu=q>0;
@@ -75,7 +75,7 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
     Y[0].style.clipPath=yarim(C.c,-1);Y[1].style.clipPath=yarim(C.c,1);
     // ad, sahnenin enini doldurur
     L.forEach(e=>{const h=e.firstElementChild;if(darMi.matches){h.style.fontSize='';return}h.style.fontSize='100px';h.style.fontSize=Math.min(W*.9/h.scrollWidth*100,H*.36)+'px'});
-    const w=menu.clientWidth,h=Math.min(menu.clientHeight,H*1.1);bh.width=w/2;bh.height=h/2;p=-1;git(true)}
+    p=-1;git(true)}
   addEventListener('scroll',()=>git(),{passive:true});addEventListener('resize',boy);new ResizeObserver(boy).observe(menu);document.fonts?.ready.then(boy);
   menu.addEventListener('focusin',()=>{if(hedef()<.99&&!darMi.matches)scrollTo(0,yol.getBoundingClientRect().top+scrollY+S)});
   // ---- yemek seçimi: eskisi yana çekilir, yenisi öbür yandan gelir ----
@@ -95,15 +95,9 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
     secili=k;L.forEach((x,i)=>x.classList.toggle('on',i===k));B.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
   }
   B.forEach((b,i)=>b.onclick=()=>scrollTo(0,yeri(i)));
-  // ---- buhar ve közler: yemeğin üstünden yükselir, yalnız sahne görünürken çizilir ----
-  const pf=document.createElement('canvas');pf.width=pf.height=64;{const x=pf.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,240,222,.5)');r.addColorStop(.5,'rgba(255,236,214,.16)');r.addColorStop(1,'rgba(255,236,214,0)');x.fillStyle=r;x.fillRect(0,0,64,64)}
-  let gor=false,cal=false;const Z=Array.from({length:dokun?16:26},()=>({t:Math.random(),x:Math.random(),h:.09+Math.random()*.09,f:Math.random()*6})),KO=Array.from({length:34},()=>({t:Math.random(),x:Math.random(),h:.05+Math.random()*.12,f:Math.random()*6,r:.5+Math.random()*1.1}));
-  let son=0;const ciz=n=>{if(!gor||p<=0||calm){cal=false;return}const dt=Math.min(.05,(n-son)/1000);son=n;const w=bh.width,h=bh.height;bg.clearRect(0,0,w,h);
-    for(const z of Z){z.t+=z.h*dt;if(z.t>1){z.t=0;z.x=Math.random()}const y=h*(.72-.72*z.t),x=w*(.36+.4*z.x)+Math.sin(z.t*5+z.f)*w*.035,r=h*(.09+.26*z.t);bg.globalAlpha=Math.sin(z.t*Math.PI)*.2;bg.drawImage(pf,x-r,y-r,r*2,r*2)}
-    for(const k of KO){k.t+=k.h*dt;if(k.t>1){k.t=0;k.x=Math.random()}bg.globalAlpha=Math.sin(k.t*Math.PI)*(.55+.45*Math.sin(n/90+k.f));bg.fillStyle='#ffab4a';bg.beginPath();bg.arc(w*(k.x+Math.sin(k.t*4+k.f)*.03),h*(1.02-1.05*k.t),k.r,0,6.3);bg.fill()}
-    bg.globalAlpha=1;requestAnimationFrame(ciz)};
-  const uyan=()=>{if(!cal&&gor&&p>0&&!calm){cal=true;son=performance.now();requestAnimationFrame(ciz)}};
-  new IntersectionObserver(([e])=>{gor=e.isIntersecting;uyan()}).observe(bh);addEventListener('scroll',uyan,{passive:true});
+  // ---- buhar ve közler: CSS ile oynar. Sürekli çizilen tuval, Windows'ta kaydırma her başladığında çeyrek saniye takılmaya yol açıyordu ----
+  bh.innerHTML=Array.from({length:dokun?7:10},(_,i)=>`<i style="--x:${(36+Math.random()*40).toFixed(1)}%;--s:${(8+Math.random()*7).toFixed(1)}s;--g:-${(i*1.7).toFixed(1)}s"></i>`).join('')+Array.from({length:dokun?10:22},()=>`<b style="--x:${(Math.random()*100).toFixed(1)}%;--s:${(7+Math.random()*12).toFixed(1)}s;--g:-${(Math.random()*18).toFixed(1)}s;--b:${(2+Math.random()*2.4).toFixed(1)}px;--k:${(Math.random()*8-4).toFixed(1)}vw"></b>`).join('');
+  new IntersectionObserver(([e])=>bh.classList.toggle('oyna',e.isIntersecting&&!calm)).observe(bh);
   // ana sayfadan bir yemeğe basılınca: o yemek seçili gelir, dönen sayı kaydırılacak yerdir
   return{boy,yer(id){boy();const k=L.findIndex(e=>e.id==='y-'+id);if(k<0)return 0;sec(k,true);return darMi.matches?ustu()+L[k].offsetTop-70:yeri(k)}}
 }

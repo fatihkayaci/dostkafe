@@ -39,6 +39,7 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Sıra: önce her sayfanın içi (tasarım), sonra detay sayfaları, en son içerikler (fiyat, oyun adları, yazılar). "Fiyatlar" menüde "Bilgisayarlar" oldu; o sayfa Kafe'yi içine alacak (Gold ile VIP farkı yan yana).
 - Türkçe, kısa, sade anlat. Büyük değişiklikte önce öner, adım adım git.
 - Küçük düzeltme isteyince yalnız onu değiştir, bütün resmi yeniden üretme.
+- Sürekli çizilen tuval (canvas) koyma: Fatih'in bilgisayarında kaydırma her başladığında 0,26 saniye takılmaya yol açtı. Buhar, kıvılcım gibi süsleri CSS ile yap, tuvali işi bitince durdur.
 - Bir resmi değiştirirken dosyaya yeni ad ver: aynı adla kalırsa Chrome eskisini göstermeye devam ediyor.
 - Kaydırırken boş bekleme olmasın. Yapay duran, çöl gibi sarı resim olmasın.
 - Bitti demeden önce sayfaya kendi Chrome'unda bak.

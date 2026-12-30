@@ -93,7 +93,7 @@ const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)
     </main>
     <main id="v-yemek" class="sayfa" hidden>
     <div id="yemyol" style={`--n:${YEMEKLER.length}`}>
-    <section id="tabak"><h1 class="okur">Yemek</h1><canvas class="buhar" aria-hidden="true"></canvas>
+    <section id="tabak"><h1 class="okur">Yemek</h1><div class="buhar" aria-hidden="true"></div>
       <ul>{YEMEKLER.map((y, i) => <li id={`y-${y.id}`} class:list={[!i && 'on']}><h2>{y.ad}</h2><img src={`/assets/anasayfa/sofra-${y.id}.webp`} alt={y.alt} width={y.olcu[0]} height={y.olcu[1]} loading="lazy" /><div class="ne"><p>{y.yazi}</p><p>{icinde(y.malzeme)}</p></div>{y.fiyat && <b class="yf">{y.fiyat} TL</b>}</li>)}</ul>
       <div class="ysec" role="group" aria-label="Yemek seç">{YEMEKLER.map((y, i) => <button type="button" aria-pressed={!i ? 'true' : 'false'}><img src={`/assets/anasayfa/sofra-${y.id}.webp`} alt="" width={y.olcu[0]} height={y.olcu[1]} loading="lazy" />{y.ad}</button>)}</div></section>
     <section id="kesim"><div class="yari"><img src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost" width="1664" height="936" loading="lazy" /><p>Oyunu bırakmadan doy</p></div><div class="yari" aria-hidden="true"><img src="/assets/anasayfa/yemek-masa.webp" alt="" width="1664" height="936" loading="lazy" /><p>Oyunu bırakmadan doy</p></div></section>
