@@ -24,7 +24,7 @@ for u,ad in S.items():
 for f in (D/'_astro').iterdir():
     if f.suffix in('.css','.js'):t=duz(f.read_text());(O/f.name).write_text(t);metin+=t
     else:shutil.copy(f,O/f.name)
-HEP=r'(cikis5-|inis3-|sokak5-|kapi-film|acilis-tel|su-tel|tost-|aim-|u-)'
+HEP=r'(cikis5-|inis3-|sokak5-|kapi-film|acilis-tel|su-tel|tost-|aim-)'
 for f in sorted((D/'assets').rglob('*'),key=lambda f:(f.parent.name!='anasayfa',str(f))):
     if f.is_file() and (f.name in metin or re.match(HEP,f.name)):
         if (O/f.name).exists():continue # aynı adlısı anasayfa/ içinde, öbürü kullanılmıyor

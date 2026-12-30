@@ -1,7 +1,7 @@
 // Yemek sayfası: ilk ekranda tost duruyor; aşağı kaydırınca bıçak ekranı çapraz keser, iki yarı ayrılır, arada kaşar uzayıp kopar (--k: 0'dan 1'e),
 // arkasından yemekler çıkar. Bilgisayarda yemekler tek sahnedir, kaydırdıkça ya da alttaki adlara basınca değişir; telefonda alt alta gelir.
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,yum=t=>t*t*(3-2*t);
-export function yemekKur(yol,masa){
+export function yemekKur(yol){
   const $=s=>yol.querySelector(s),$$=s=>[...yol.querySelectorAll(s)],menu=$('#tabak'),kes=$('#kesim'),Y=[...kes.children],cv=$('#peynir'),bic=$('#bicak'),L=$$('#tabak li'),B=$$('.ysec button'),bh=$('.buhar');
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,dokun=matchMedia('(pointer:coarse)').matches,darMi=matchMedia('(max-width:860px),(max-aspect-ratio:1/1)');
   let W=0,H=0,o=1,S=1,p=-1,ps=0,is=0,secili=0;
@@ -67,7 +67,7 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
   const adim=()=>{const h=hedef();ps+=(h-ps)*.2;if(Math.abs(h-ps)<.0015){ps=h;is=0}else is=requestAnimationFrame(adim);koy(ps)};
   const git=hemen=>{if(!yol.offsetHeight)return;if(hemen||calm||dokun){cancelAnimationFrame(is);is=0;ps=hedef();koy(ps)}else is||=requestAnimationFrame(adim);sirada()};
   // bilgisayarda: kesikten sonra sahne yerinde kalır, her .38 ekranlık kaydırmada sıradaki yemek gelir
-  const ustu=()=>yol.getBoundingClientRect().top+scrollY+S,sirada=()=>{if(darMi.matches)return;const k=Math.floor((scrollY-ustu())/(H*.38));if(k>=0)masa.hazirla();masaya(k>=L.length);sec(cl(k,0,L.length-1))},yeri=k=>ustu()+H*.38*(k+.4);
+  const ustu=()=>yol.getBoundingClientRect().top+scrollY+S,sirada=()=>{if(darMi.matches)return;const k=Math.floor((scrollY-ustu())/(H*.38));if(k>=0)hazirla();masaya(k>=L.length);sec(cl(k,0,L.length-1))},yeri=k=>ustu()+H*.38*(k+.4);
   function boy(){
     if(!yol.offsetHeight)return;W=kes.clientWidth;H=kes.clientHeight;o=Math.min(devicePixelRatio||1,1.5);cv.width=W*o;cv.height=H*o;alan.width=Math.round(W*(dokun?.8:.6));alan.height=Math.round(H*(dokun?.8:.6));if(U){gl.bindTexture(gl.TEXTURE_2D,U.doku);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,alan.width,alan.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,U.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,U.doku,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
     {const y=darMi.matches?yol.querySelector('#yanina').offsetHeight:0;yol.style.paddingBottom=y?y+'px':'';yol.style.height=y?menu.offsetHeight+H*.7+y+'px':''} // telefonda liste ne kadar uzunsa o kadar, artı kesik payı
@@ -80,11 +80,13 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
   menu.addEventListener('focusin',()=>{if(hedef()<.99&&!darMi.matches)scrollTo(0,yol.getBoundingClientRect().top+scrollY+S)});
   // ---- yemek seçimi: eskisi yana çekilir, yenisi öbür yandan gelir ----
   let HR=[];const mt='translate(-50%,-50%) ',cik='cubic-bezier(.5,0,.9,.5)',gir='cubic-bezier(.16,.9,.25,1)',an=(x,K,sure,egri,bek=0)=>{const a=x.animate(K,{duration:sure,easing:egri,delay:bek,fill:'both'});HR.push(a);return a};
-  // son yemekten sonra: yemek yana çekilir, aynı yerde masa açılır; geri kaydırınca yemek öbür yandan döner
+  // son yemekten sonra: yemek yana çekilir, aynı yerde içecek fotoğrafı açılır (yanina.css); geri kaydırınca yemek öbür yandan döner
+  // fotoğraf önceden çözülür ki açılırken takılmasın
+  let hz=false;const hazirla=()=>{if(hz)return;hz=true;const y=$('#yanina'),f=y.querySelector('img');f.loading='eager';f.decode().catch(()=>{}).then(()=>y.classList.add('hazir'))};
   let acik=false;function masaya(a){
     if(a===acik)return;acik=a;yol.classList.toggle('masada',a);HR.forEach(x=>x.cancel());HR=[];L.forEach(x=>x.classList.remove('git'));const[h,r,n]=L[L.length-1].children;
-    if(a){sec(L.length-1,true);masa.ac(p>.97);if(calm)return;an(r,[{transform:mt,opacity:1},{transform:mt+'translateX(-26vw) rotate(-7deg)',opacity:0}],240,cik);for(const x of[h,n])an(x,[{opacity:1},{opacity:0}],130,'linear')}
-    else{masa.kapa();if(calm)return;an(r,[{transform:mt+'translateX(-30vw) rotate(-9deg) scale(.94)',opacity:0},{opacity:1,offset:.35},{transform:mt,opacity:1}],620,gir,60);for(const x of[h,n])an(x,[{opacity:0},{opacity:1}],300,'ease-out',160)}}
+    if(a){sec(L.length-1,true);if(calm)return;an(r,[{transform:mt,opacity:1},{transform:mt+'translateX(-26vw) rotate(-7deg)',opacity:0}],240,cik);for(const x of[h,n])an(x,[{opacity:1},{opacity:0}],130,'linear')}
+    else{if(calm)return;an(r,[{transform:mt+'translateX(-30vw) rotate(-9deg) scale(.94)',opacity:0},{opacity:1,offset:.35},{transform:mt,opacity:1}],620,gir,60);for(const x of[h,n])an(x,[{opacity:0},{opacity:1}],300,'ease-out',160)}}
   function sec(k,anlik){
     if(k===secili&&!anlik)return;const e=L[secili],y=L[k],yon=k>secili?1:-1;HR.forEach(a=>a.cancel());HR=[];L.forEach(x=>x.classList.remove('git'));
     if(!anlik&&!calm&&!darMi.matches&&p>.97){
