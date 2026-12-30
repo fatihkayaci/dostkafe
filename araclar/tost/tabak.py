@@ -1,6 +1,6 @@
 # Yemek sayfasının resimleri: ChatGPT'nin siyah zeminde netleştirdiği fotoğraflardan (yemek-<id>.webp) zemini ayırır, yemeğin boyuna kırpar, saydam kaydeder.
 # İlk hâlleri Fatih'in çektiği gerçek fotoğraflardı (git geçmişinde duruyor).
-# pip install opencv-python-headless; python3 araclar/tost/tabak.py araclar/tost  →  public/assets/anasayfa/tabak-<id>.webp
+# pip install opencv-python-headless; python3 araclar/tost/tabak.py araclar/tost  →  public/assets/anasayfa/sofra-<id>.webp
 import sys,cv2,numpy as np
 from PIL import Image
 K=sys.argv[1].rstrip('/')+'/';A='public/assets/anasayfa/'
@@ -13,4 +13,4 @@ for ad in('lezzet','sade','yumurtali','patatesli','patates'):
         if st[q,4]<900:z[L==q]=1
     z=cv2.dilate(z,np.ones((3,3)));m=np.clip(cv2.GaussianBlur(1-z.astype(np.float32),(0,0),1.1),0,1)
     y,x=np.where(m>.05);u,a,l,r=y.min(),y.max()+1,x.min(),x.max()+1;s=Image.fromarray(np.dstack([im,(m*255).astype(np.uint8)]),'RGBA').crop((l,u,r,a))
-    s.save(A+f'tabak-{ad}.webp',quality=88,method=6);print(ad,s.size)
+    s.save(A+f'sofra-{ad}.webp',quality=88,method=6);print(ad,s.size)

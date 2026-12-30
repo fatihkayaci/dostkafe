@@ -1,5 +1,5 @@
 // Mutfak: ana sayfadaki "Acıktın mı?" bölümü ve Yemek sayfası buradan okunur.
-// fiyat: yazılınca görünür (ör. '180'); boşken gösterilmez. resim: public/assets/anasayfa/tabak-<id>.webp (araclar/tost/tabak.py), olcu: o resmin eni ve boyu
+// fiyat: yazılınca görünür (ör. '180'); boşken gösterilmez. resim: public/assets/anasayfa/sofra-<id>.webp (araclar/tost/tabak.py), olcu: o resmin eni ve boyu
 // kat: ana sayfada havada açılan katmanlar ve yanlarındaki miktar (ekmek, kasar, sucuk, yumurta, patates)
 export const KATMAN = { ekmek: 'Tandır ekmeği', kasar: 'Kaşar', sucuk: 'Sucuk', yumurta: 'Yumurta', patates: 'Patates' };
 export const YEMEKLER = [
