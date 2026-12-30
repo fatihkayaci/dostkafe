@@ -1,10 +1,11 @@
-// Oyunlar sayfasının ilk ekranı: kırık cam (components/KirikCam.astro). Üstüne gelinen (telefonda dokunulan) parça öne çıkıp aydınlanır,
+// Oyunlar sayfasının ilk ekranı: kırık cam (components/KirikCam.astro). Fareyle üstüne gelinen parça öne çıkıp aydınlanır,
 // öbürleri kararır, tıklanınca bir yere gitmez; fare gezdikçe parçalar farklı derinlikte kayar.
 // Aşağı kaydırınca cam dağılır (--p, 0'dan 1'e), arkasında duran Dost masası ve aim ortaya çıkar.
-export function geceKur(kok,{ortulu}){
+// ortulu verilmezse (telefon, tablet) aim yoktur: cam dağılmaz, altında doğrudan sayfanın sonu gelir.
+export function geceKur(kok,{ortulu}={}){
   const cam=kok.querySelector('.cam4'),L=[...cam.querySelectorAll('li')],K=[...cam.querySelectorAll('.kirik i')],masa=kok.nextElementSibling,yol=kok.parentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ac=e=>{if(e&&p>0)return;L.forEach(x=>x.classList.toggle('on',x===e));cam.classList.toggle('sec',!!e)};
-  L.forEach(e=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&ac(e));e.addEventListener('click',()=>ac(e))});
+  L.forEach(e=>e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&ortulu&&ac(e)));
   cam.addEventListener('pointerleave',v=>v.pointerType==='mouse'&&ac(null));
   kok.querySelector('.aimin').onclick=()=>masaya(calm?'auto':'smooth');
   // ---- camın dağılması ----
@@ -15,8 +16,8 @@ export function geceKur(kok,{ortulu}){
   // fare tekerleğinin basamaklarını yumuşatır; dokunmatikte parmağı birebir izler
   const adim=()=>{const h=hedefP();ps+=(h-ps)*.2;if(Math.abs(h-ps)<.0015){ps=h;pis=0}else pis=requestAnimationFrame(adim);koy(ps)};
   const git=hemen=>{if(!yol.offsetHeight)return;if(hemen||calm||matchMedia('(pointer:coarse)').matches){cancelAnimationFrame(pis);pis=0;ps=hedefP();koy(ps)}else pis||=requestAnimationFrame(adim)};
-  addEventListener('scroll',()=>git(),{passive:true});addEventListener('resize',boy);
-  masa.addEventListener('focusin',()=>{if(hedefP()<.99)masaya('auto')}); // klavyeyle gelince cam aradan çekilir
+  if(ortulu)addEventListener('scroll',()=>git(),{passive:true});if(ortulu)addEventListener('resize',boy);
+  if(ortulu)masa.addEventListener('focusin',()=>{if(hedefP()<.99)masaya('auto')}); // klavyeyle gelince cam aradan çekilir
   // fareyi yumuşak izler, yerine varınca durur
   let hx=0,hy=0,x=0,y=0,is=0;
   const kay=()=>{x+=(hx-x)*.09;y+=(hy-y)*.09;const son=Math.abs(hx-x)+Math.abs(hy-y)<.002;if(son){x=hx;y=hy}cam.style.setProperty('--mx',x.toFixed(4));cam.style.setProperty('--my',y.toFixed(4));is=son?0:requestAnimationFrame(kay)};

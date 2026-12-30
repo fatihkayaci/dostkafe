@@ -181,6 +181,9 @@ body:has(#v-oyunlar:not([hidden])):not(.acik):not(.asagi) header::before{opacity
 .cam4 li{--ux:calc(var(--xn)*80vw);--uy:calc(var(--yn)*62vh);--ud:calc(var(--xn)*var(--yn)*26deg);--uk:calc(var(--xn)*-46deg)}.yolda .cam4 li{--q:calc(var(--p)*var(--p));will-change:transform;transition:none;opacity:calc((1 - var(--p))*5);transform:translate(calc(var(--xn)*var(--it) + var(--ux)*var(--q) - var(--mx)*10px),calc(var(--yn)*var(--it) + var(--uy)*var(--q) - var(--my)*8px)) perspective(1400px) rotateY(calc(var(--q)*var(--uk))) rotateZ(calc(var(--q)*var(--ud))) scale(calc(1 + var(--q)*.55))}.yolda .cam4 path{stroke-opacity:.9}
 .yolda .kirik i{opacity:calc((1 - var(--p))*4);transform:translate(calc(var(--ux)*var(--p)*var(--p)*var(--d)*26vw - var(--mx)*var(--d)*60px),calc(var(--uy)*var(--p)*var(--p)*var(--d)*26vh - var(--my)*var(--d)*46px)) rotate(calc(var(--ux)*var(--p)*160deg)) scale(calc(1 + var(--p)*var(--d)*1.4))}
 #oyperde:not(.acildi) #aim .kam{scale:calc(1.16 - var(--p)*.16);transform-origin:68% 34%}#oyperde:not(.acildi) #aim::after{content:"";position:absolute;inset:0;background:#050607;opacity:calc(1 - var(--p)*1.25)}#oyperde:not(.acildi) .yan_{opacity:calc(var(--p)*4 - 2.8);translate:0 calc((1 - var(--p))*60px)}.acildi .yan_{translate:0 0}
+.sorb{display:none;text-decoration:none}.sorb::after{rotate:0deg}
+/* Aim fare ister: telefonda ve tablette yok, cam tek ekran, yanında oyununu sorma bağlantısı */
+@media(pointer:coarse){#aim,button.aimin{display:none}.sorb{display:flex}#oyperde{display:block;height:auto!important}#oys{position:relative}}
 @media(prefers-reduced-motion:reduce){.yolda .cam4 li,.yolda .kirik i{transform:none;opacity:calc(1 - var(--p)*1.4)}#oyperde:not(.acildi) #aim .kam{scale:1}}
 
 /* Aim çalışma alanı (nisan.js). data-hal: bekle, say, oyna, sonuc. Masa fotoğrafının içindeki ekranda oyun durur, .kam ekrana girip çıkar */

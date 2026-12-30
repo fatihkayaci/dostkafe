@@ -168,7 +168,7 @@ function oyunaGir(){OK.don=scrollY;history.pushState(null,'','#oyunlar');goster(
 function okAt(){
   if(OK.d)return;OK.d=1;osah.classList.add('atti');
   if(calm)return oyunaGir();
-  if(oka.readyState<2){kaynak(oka,DOSYA+'okcu-ucus.mp4');$$('#v-oyunlar img[loading]').forEach(e=>e.loading='eager');return camKir()}
+  if(oka.readyState<2){kaynak(oka,DOSYA+'okcu-ucus.mp4');$$('#oys img[loading]').forEach(e=>e.loading='eager');return camKir()}
   oka.currentTime=0;oka.style.opacity=1;oka.play().catch(camKir);OK.zaman=setTimeout(camKir,2200);
 }
 oka.onended=()=>camKir();$('#okbas').onclick=$('#okdug').onclick=okAt;
@@ -401,8 +401,8 @@ function goster(h){
 // oyunlardan geri tuşuyla dönünce okçunun yanına döner, menüden gelince sayfanın başına
 // öbür sayfalardan /#masa, /#masa-vip ya da /#masa-arka ile gelen doğrudan maketin başına iner
 function yol(){const h=location.hash.slice(1),m=h.match(/^masa(?:-(vip|arka))?$/);if(m){history.replaceState(null,'','#ana');goster('ana');yerlestir();boyOlc();const git=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>masaya(m[1])));return void(document.readyState==='complete'?git():addEventListener('load',()=>setTimeout(git,60),{once:true}))}const k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar'){oyBoy();gece.cam()}boyOlc()}
-// ---- Oyunlar sayfası: aim çalışma alanı (nisan.js), ilk açılışta kurulur ----
-let nisan=null,gece=null;function oyBoy(){$$('#v-oyunlar img[loading]').forEach(e=>e.loading='eager');nisan??=nisanKur($('#aim'),{DOSYA,yere:b=>gece?.masaya(b),paylas:t=>'https://wa.me/?text='+encodeURIComponent(t)});nisan.boy();gece??=geceKur($('#oys'),{ortulu:v=>nisan.uyku(v)});gece.boy()}
+// ---- Oyunlar sayfası: aim çalışma alanı (nisan.js), ilk açılışta kurulur. Fare ister: telefonda ve tablette hiç yüklenmez ----
+let nisan=null,gece=null;const faresiz=matchMedia('(pointer:coarse)').matches;function oyBoy(){$$((faresiz?'#oys':'#v-oyunlar')+' img[loading]').forEach(e=>e.loading='eager');if(faresiz)return void(gece??=geceKur($('#oys')));nisan??=nisanKur($('#aim'),{DOSYA,yere:b=>gece?.masaya(b),paylas:t=>'https://wa.me/?text='+encodeURIComponent(t)});nisan.boy();gece??=geceKur($('#oys'),{ortulu:v=>nisan.uyku(v)});gece.boy()}
 // pencere boyu değişince aynı bölümde kal
 // ---- Sokak: şimşekten sonra adam kaydırdıkça dükkana yürür, içeri girer; kamera tabelaya kalkar, tabela sayfanın altındaki tabela olur ----
 const simsek=$('#simsek'),ksah=$('#ksah'),sokilk=$('#sokilk'),sok=$('#sok'),sg=sok.getContext('2d',{alpha:false}),kyag=$('#kyag'),kgol=$('#kgol'),kson=$('#kson'),altb=$('#alt'),altl=$('#alt .lg img'),altk=$('#alt .al'),su=phone?suTel(altb,DOSYA):islakZemin(altb,DOSYA+'gold-isik.webp',DOSYA+'logo-isik.svg',DOSYA+'yazi-yazilim.svg'),CAK=.12,SBIT=3.45,KD={v:null,son:'',b:[],im:[],bekle:new Set(),basla:false,canli:false,p:-1};
