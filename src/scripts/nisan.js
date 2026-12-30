@@ -7,7 +7,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),R=Math.random,TAU=Math.PI*2,YAZI
 const DUV=12.6,HZ=8.2,ZEMIN=1.7,LAT=57*Math.PI/180,DER={cs2:.022,valorant:.07}; // metre: arka duvar, hedefler, göz yüksekliği · fare birimi başına derece
 const FOTO={w:1666,h:941,x:811.5,y:130,en:658.5,boy:357.5,sol:600};               // masa fotoğrafı ve içindeki ekranın yeri
 const oku=(k,d)=>{try{return JSON.parse(localStorage.getItem('nisan-'+k))??d}catch(e){return d}},sakla=(k,v)=>{try{localStorage.setItem('nisan-'+k,JSON.stringify(v))}catch(e){}};
-export function nisanKur(kok,{paylas,DOSYA}){
+export function nisanKur(kok,{paylas,DOSYA,yere}){
   const $=s=>kok.querySelector(s),$$=s=>[...kok.querySelectorAll(s)],kam=$('.kam'),ekr=$('.ekr'),cg=$('.oda'),cv=$('.oyn'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,dokun=matchMedia('(pointer:coarse)').matches;
   let W=0,H=0,r=1,f=1,PR=30,k=1,ZX=3,ZU_=2,ZD_=1,MER=.52,yaw=0,pit=0,kilit=false,fx=0,fy=0,basili=false,gor=false,son=0,sesli=oku('ses',true),ses=null,par=0,ic=false;
   let hal='bekle',tur='vur',t0=0,sure=0,hedef=[],parca=[],iz=[],uc=[],dalga=[],S={},sayac=0,geri=0,kapali=false;
@@ -62,7 +62,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x-.5*B.x,B.y-gl_FragCoord.y-m.y*B.y)/m.x;ve
   const birak=()=>{if(document.pointerLockElement===cv)document.exitPointerLock()};
   // Esc'ten hemen sonra tarayıcı fareyi bir süre kilitletmez; geri sayım boyunca yeniden denenir
   async function kilitle(n=0){if(dokun||!cv.requestPointerLock||hal!=='say'&&hal!=='oyna')return;try{await cv.requestPointerLock({unadjustedMovement:true})}catch(e){try{await cv.requestPointerLock()}catch(x){if(n<5)setTimeout(()=>{if(!kilit&&hal==='say')kilitle(n+1)},350)}}}
-  function basla(){S={vur:0,atis:0,top:0,ic:0,ms:[],erken:0};hedef=[];parca=[];iz=[];yaw=pit=0;durum('say');kok.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});geri=performance.now()+420;sayac=4;kilitle();try{ses?.resume?.()}catch(e){}}
+  function basla(){S={vur:0,atis:0,top:0,ic:0,ms:[],erken:0};hedef=[];parca=[];iz=[];yaw=pit=0;durum('say');yere(calm?'auto':'smooth');geri=performance.now()+420;sayac=4;kilitle();try{ses?.resume?.()}catch(e){}}
   function ac(){durum('oyna');t0=performance.now();sure=tur==='vur'?30:tur==='takip'?20:1e9;S.son=t0;if(tur==='vur')for(let i=0;i<3;i++)ekle();else if(tur==='takip'){hedef=[{x:0,y:-1,z:HZ,b:1.3,v:0,t:t0,s:R()*99}]}else sirada()}
   const sirada=()=>{hedef=[];S.cik=performance.now()+700+R()*1700};
   function bitir(){birak();hedef=[];const k=tur,ort=S.ms.length?Math.round(S.ms.reduce((a,b)=>a+b,0)/S.ms.length):0,isa=S.atis?Math.round(S.vur/S.atis*100):0,v=k==='vur'?S.vur:k==='takip'?Math.round(S.ic/Math.max(.1,S.top)*100):ort,e=oku('en-'+k,null),yeni=v>0&&(e===null||(k==='refleks'?v<e:v>e));if(yeni)sakla('en-'+k,v);
@@ -107,7 +107,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x-.5*B.x,B.y-gl_FragCoord.y-m.y*B.y)/m.x;ve
   addEventListener('pointerup',()=>basili=false);addEventListener('pointercancel',()=>basili=false);cv.addEventListener('contextmenu',e=>{if(hal!=='bekle')e.preventDefault()});
   cv.addEventListener('touchmove',e=>{if(hal==='oyna'||hal==='say')e.preventDefault()},{passive:false});
   document.addEventListener('pointerlockchange',()=>{const v=document.pointerLockElement===cv;if(!v&&kilit&&(hal==='oyna'||hal==='say')){kilit=false;return bekle()}kilit=v;if(v){yaw=pit=0;if(hal!=='oyna'&&hal!=='say')birak()}});
-  addEventListener('resize',()=>{if(kapali)kok.scrollIntoView({block:'start'})});
+  addEventListener('resize',()=>{if(kapali)yere('auto')});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&hal!=='bekle'&&!kilit)bekle()});
   let oyun=oku('oyun','cs2'),hass=oku('hass',1.2);const hs=$('#hass'),oy=$('#hoyun');hs.value=hass;oy.value=oyun;
   hs.addEventListener('input',()=>{const v=parseFloat(hs.value.replace(',','.'));if(v>0&&v<=20){hass=v;sakla('hass',v)}});
@@ -118,6 +118,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x-.5*B.x,B.y-gl_FragCoord.y-m.y*B.y)/m.x;ve
   if(!cv.requestPointerLock)kok.classList.add('kilitsiz');
   $$('[data-tur]').forEach(b=>b.onclick=()=>{if(hal==='sonuc')bekle();sec(b.dataset.tur)});$('.cik').onclick=bekle;$('.ekrd').onclick=e=>basBtn(e);addEventListener('wheel',e=>{if(kapali)e.preventDefault()},{passive:false});$$('.basla,.tekrar').forEach(b=>b.onclick=basBtn);if(!dokun)$('.vazgec').innerHTML='<kbd>Esc</kbd> ile çık';$('.vazgec').onclick=()=>{birak();bekle()};
   new ResizeObserver(boy).observe(kok);boy();sec('vur');bekle();document.fonts?.load('900 80px "Sofia Sans Extra Condensed"').catch(()=>{});
-  new IntersectionObserver(([e])=>{gor=e.isIntersecting;if(gor)uyan();else if(hal==='oyna'||hal==='say'){birak();bekle()}}).observe(kok);
-  return{kapat(){if(hal!=='bekle'){birak();bekle()}},boy}
+  let ortulu=false,ekranda=false;const bak=()=>{gor=ekranda&&!ortulu;if(gor)uyan()};
+  new IntersectionObserver(([e])=>{ekranda=e.isIntersecting;bak();if(!ekranda&&(hal==='oyna'||hal==='say')){birak();bekle()}}).observe(kok);
+  return{uyku(v){if(v!==ortulu){ortulu=v;bak()}},kapat(){if(hal!=='bekle'){birak();bekle()}},boy}
 }

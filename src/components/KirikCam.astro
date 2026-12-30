@@ -20,7 +20,8 @@ const kirik = (yollar: N[][], adet: number, us: number, sac: N, sinif: string) =
   const n = a * 20 + i + 1, u = r(n) ** us * (yol.length - 1.05), s = Math.floor(u), f = u - s, [p, q] = [yol[s], yol[s + 1]];
   const x = p[0] + (q[0] - p[0]) * f + (r(n + 300) - .5) * sac[0], y = p[1] + (q[1] - p[1]) * f + (r(n + 500) - .5) * sac[1];
   const uc = [0, 1, 2, 3].map((j) => { const t = j * 1.57 + r(n + j * 7) * 1.3, k = 28 + r(n + j * 13) * 22; return `${yuv(50 + Math.cos(t) * k)}% ${yuv(50 + Math.sin(t) * k)}%`; });
-  return { sinif: `${sinif} k-${GECE[(a + i) % 4].ad}`, stil: `left:${yuv(x)}%;top:${yuv(y)}%;--b:${yuv(1.4 + r(n + 70) * 4.3)};--d:${yuv(.4 + r(n + 90) * 1.8)};--px:${yuv(30 + r(n + 3) * 55)}%;--py:${yuv(15 + r(n + 4) * 60)}%;clip-path:polygon(${uc.join(',')})` };
+  const ux = yuv((x - 49) / 12 || .2), uy = yuv((y - 49) / 12 || .2);
+  return { sinif: `${sinif} k-${GECE[(a + i) % 4].ad}`, stil: `left:${yuv(x)}%;top:${yuv(y)}%;--ux:${ux};--uy:${uy};--b:${yuv(1.4 + r(n + 70) * 4.3)};--d:${yuv(.4 + r(n + 90) * 1.8)};--px:${yuv(30 + r(n + 3) * 55)}%;--py:${yuv(15 + r(n + 4) * 60)}%;clip-path:polygon(${uc.join(',')})` };
 }));
 const KIRIK = [...kirik([[V, ...A], [V, ...B], [V, ...C], [V, ...D]], 9, 1.25, [4.9, 9.4], 'gn'), ...kirik([E, F, G], 6, 1, [8, 4], 'dk')];
 ---
