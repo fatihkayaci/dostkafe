@@ -2,6 +2,7 @@
 // Oyunlar sayfasının ilk ekranı: okçunun kırdığı cam, dört büyük parça ve aralarında uçuşan kırıklar.
 // Yerler yüzdeyle yazılı, her ekrana uyar. Hareket: scripts/oyunlar.js, görünüş: styles/anasayfa.css (.cam4)
 import { GECE } from '../data/home';
+import { whatsappLink } from '../data/site';
 
 type N = number[];
 const ters = (a: N[]) => [...a].reverse();
@@ -11,6 +12,10 @@ const A = [[51.5, 35.3], [48.2, 17.3], [52.2, -4]], B = [[61.5, 54.4], [78.3, 47
 const E = [[-3, 28], [31, 31.5], [60, 27.5], [103, 32]], F = [[-3, 55], [36, 51], [67, 55], [103, 51.5]], G = [[-3, 73.5], [30, 77], [64, 73], [103, 77.5]];
 const GENIS = [[V, ...A, [-3, -4], ...ters(D)], [V, ...A, [103, -4], ...ters(B)], [V, ...C, [-3, 104], ...ters(D)], [V, ...C, [103, 104], ...ters(B)]];
 const DIK = [[[-3, -4], [103, -4], ...ters(E)], [...E, ...ters(F)], [...F, ...ters(G)], [...G, [103, 104], [-3, 104]]];
+// Tıklanınca aynı köşeler ekranın kenarlarına açılır; köşe sayısı aynı kaldığı için kesim yumuşakça büyür
+const acG = GENIS.map((p, i) => { const cx = i % 2 ? 103 : -3, ox = i % 2 ? -3 : 103, cy = i < 2 ? -4 : 104, oy = i < 2 ? 104 : -4;
+  return p.map((q, j) => j === 0 ? [ox, oy] : j < 4 ? [ox, [oy + (cy - oy) * .34, oy + (cy - oy) * .67, cy][j - 1]] : j === 4 ? [cx, cy] : j === 5 ? [cx, oy] : [q[0], oy]); });
+const acD = DIK.map((p, i) => i === 0 ? p.map(([x, y], j) => [x, j < 2 ? y : 104]) : p.map(([x], j) => [x, j < 4 ? -4 : 104]));
 const kes = (p: N[]) => `polygon(${p.map(([x, y]) => `${x}% ${y}%`).join(',')})`, ciz = (p: N[]) => `M${p.map((q) => q.join(' ')).join('L')}Z`;
 
 // Küçük kırıklar: hep aynı yere düşen "rastgele" sayılarla çatlakların üstüne dizilir
@@ -26,10 +31,13 @@ const KIRIK = [...kirik([[V, ...A], [V, ...B], [V, ...C], [V, ...D]], 9, 1.25, [
 ---
 
 <div class="cam4">
-  <ul>{GECE.map((g, i) => <li class={g.ad} tabindex="0" style={`--gk:${kes(GENIS[i])};--dk:${kes(DIK[i])}`}>
+  <ul>{GECE.map((g, i) => <li class={g.ad} style={`--gk:${kes(GENIS[i])};--dk:${kes(DIK[i])};--ga:${kes(acG[i])};--da:${kes(acD[i])}`}>
     <img src={`/assets/anasayfa/cam-${g.ad}.webp`} srcset={`/assets/anasayfa/cam-${g.ad}-k.webp 1000w, /assets/anasayfa/cam-${g.ad}.webp 1800w`} sizes="(max-aspect-ratio: 9/10) 110vw, 58vw" alt={g.alt} loading="lazy" />
     <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="gn" d={ciz(GENIS[i])} /><path class="dk" d={ciz(DIK[i])} /></svg>
-    <div><h2>{g.tur}</h2><p>{g.oyun.map((o) => <span>{o}</span>)}</p></div>
+    <div><div class="bs"><h2>{g.tur}</h2><b class="hep" aria-hidden="true"><i>Hepsini gör</i></b></div><p>{g.oyun.map((o) => <span>{o}</span>)}</p></div>
+    <button type="button" class="tik" aria-expanded="false" aria-label={`${g.tur} oyunlarının hepsini gör`}></button>
+    <section class="hepsi" aria-label={`${g.tur} oyunları`}><h2>{g.tur}</h2><div class:list={['ad_', g.oyun.length + g.dahasi.length < 9 && 'az']} role="list">{[...g.oyun, ...g.dahasi].map((o, n) => <span role="listitem" style={`--n:${n}`}>{o}</span>)}</div>
+      <a href={whatsappLink('Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">Oyunun yok mu? WhatsApp’tan sor</a><button type="button" class="kap">Kapat <kbd>Esc</kbd></button></section>
   </li>)}</ul>
   <div class="kirik" aria-hidden="true">{KIRIK.map((k) => <i class={k.sinif} style={k.stil}></i>)}</div>
 </div>
