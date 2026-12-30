@@ -14,9 +14,9 @@ const K = [[0, 17.7], [17.7, 34.1], [34.1, 49.9], [49.9, 65.8], [65.8, 81.9], [8
 </section></div>
 <section class="hesap" data-gold={gold.price} data-vip={vip.price} data-wa={whatsappLink('X').replace(/X$/, '')} data-t="gold">
   <div class="msl" aria-hidden="true">{['g', 'v'].map((t) => <div class={`mst ${t}`}><img src={g(`masa-${t}0`)} alt="" loading="lazy" />{K.map(([a, b]) => <i style={`left:${a}%;width:${(b - a).toFixed(1)}%;--bs:${(10000 / (b - a)).toFixed(2)}%;--bp:${((a / (100 - (b - a))) * 100).toFixed(2)}%`} />)}</div>)}</div>
-  <div class="hs"><h2>Kaç para tutar?</h2><div class="hrs">
-    <div class="ik" role="group" aria-label="Masa"><button type="button" data-m="Gold" aria-pressed="true">Gold</button><button type="button" data-m="VIP" aria-pressed="false">VIP</button></div>
-    {[['kisi', 'Kişi', 2], ['saat', 'Saat', 3]].map(([k, ad, v]) => <div class="hr" role="group" aria-label={ad as string}><span>{ad}</span><div class="sy" data-k={k}><button type="button" aria-label={`${ad} azalt`}>−</button><output>{v}</output><button type="button" aria-label={`${ad} artır`}>+</button></div></div>)}</div>
+  <div class="hs"><h2>Kaç para tutar?</h2>
+    <div class="ik" role="group" aria-label="Masa">{[['Gold', gold.price], ['VIP', vip.price]].map(([m, f], i) => <button type="button" data-m={m} aria-pressed={i ? 'false' : 'true'}>{m}<span>{f} TL</span></button>)}</div>
+    <div class="hrs">{[['kisi', 'Kişi', 2], ['saat', 'Saat', 3]].map(([k, ad, v]) => <div class="hr" role="group" aria-label={ad as string}><span>{ad}</span><div class="sy" data-k={k}><button type="button" aria-label={`${ad} azalt`}>−</button><output>{v}</output><button type="button" aria-label={`${ad} artır`}>+</button></div></div>)}</div>
   </div>
   <div class="ht"><div aria-live="polite"><p class="tut"><b>{2 * 3 * +gold.price}</b><small>TL</small></p><p class="kb"><span class="kbk">Kişi başı <span>{3 * +gold.price}</span> TL</span></p></div><a class="btn" href={whatsappLink(`Merhaba, 2 kişi 3 saat Gold masa ayırtmak istiyorum.`)} target="_blank" rel="noopener">WhatsApp’tan yer ayırt</a></div>
 </section>
