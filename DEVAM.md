@@ -38,7 +38,7 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Görseller `pat-*.webp`: ChatGPT ile kafenin gerçek kasa fotoğrafları örnek verilerek üretildi, `araclar/sistem/parca.py` ayırır ve ortak parçaların mavi ışıklı VIP halini yapar. Kapalı (`kasa-`) ve boş (`bos-`) kasa patlama anında yer değiştirir. Resimler tembel yüklenir, ana sayfayı ağırlaştırmaz.
 - Patlama kaydırmayla ilerler (Fatih istedi, 30 Aralık): sayfa kapalı kasayla açılır, aşağı indikçe patlar, yukarı çıkınca toplanır. `#sisyol` yapışık sahne, `sistem.js` `ciz()`: `g` kaydırma, `m` Gold/VIP geçişi.
 - Kıvılcım tuvali 1,7 saniye çizilir, sonra durur.
-- Alt bölümler (`SistemAlt.astro`, `sistem-alt.js`, `sistem-alt.css`, sahneler `alt-*.webp`, `araclar/sistem/alt.py`): **internet** (kaydırdıkça ışık kabloda ilerler, 1000/200 Mbps artar), **ping** (aynı sahnede yakınlaşma; `src/data/home.ts` `PING` boşken gizli, örnek sayıyla denendi), **kaç para tutar** (kişi kadar masa yanar, VIP'te beyaz kasalar), **PlayStation** (koltuklar Fatih'in fotoğrafından; oda ve ekran temsili). `PS_UCRET` boşken "Ücretini sor".
+- Alt bölümler (`SistemAlt.astro`, `sistem-alt.js`, `sistem-alt.css`, sahneler `alt-*.webp`, `araclar/sistem/alt.py`): **internet** (kaydırdıkça ışık kabloda ilerler, 1000/200 Mbps artar), **ping** (aynı sahnede yakınlaşma; `src/data/home.ts` `PING` boşken gizli, örnek sayıyla denendi), **kaç para tutar** (kişi kadar masa yanar, VIP'te beyaz kasalar; varsayılan "Sınırsız": kafede süre seçmek zorunlu değil, istedikleri kadar oturup kalkarken ödüyorlar, saat seçimi yalnız hesap için), **PlayStation** (koltuklar Fatih'in fotoğrafından; oda ve ekran temsili). `PS_UCRET` boşken "Ücretini sor".
 - Eksik: ping sayıları ve PlayStation ücreti (Fatih verecek).
 
 ## Yemek
