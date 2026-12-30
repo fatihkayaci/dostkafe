@@ -16,25 +16,26 @@ export function sistemKur(sayfa){
       x.globalCompositeOperation='lighter';x.lineCap='round';for(const p of L){if(t>p.o)continue;p.vx*=f;p.vy=p.vy*f+o*.5*d;const q=1-t/p.o;x.strokeStyle=vip?`rgba(${150+90*q|0},${200+40*q|0},255,${q})`:`rgba(255,${150+90*q|0},${50+130*q|0},${q})`;x.lineWidth=p.k*(.4+q);x.beginPath();x.moveTo(p.x,p.y);p.x+=p.vx*d;p.y+=p.vy*d;x.lineTo(p.x-p.vx*.018,p.y-p.vy*.018);x.stroke()}
       requestAnimationFrame(kare)})(t0)}
   // ---- patlama kaydırmayla ilerler: g kaydırmanın yeri (0-1), m Gold/VIP geçişinde kasaya toplayıp geri açan çarpan, e parçaların açıklığı ----
-  const yol=s.parentNode,PAY=1.25,ESIK=.1,arka=$('.arka'),HEP=[...P.map(p=>p.firstElementChild),...CAM.map(c=>c.firstElementChild)],kp=[...s.querySelectorAll('.kp')],bs=[...s.querySelectorAll('.bs')];
-  let U=[],g=0,m=1,e=-1,acikMi=false,donuyor=false,once_=0;
+  const yol=s.parentNode,PAY=1.25,DUR=1.6,CIK=.9,ESIK=.1,arka=$('.arka'),HEP=[...P.map(p=>p.firstElementChild),...CAM.map(c=>c.firstElementChild)],kp=[...s.querySelectorAll('.kp')],bs=[...s.querySelectorAll('.bs')];
+  let U=[],yer=0,g=0,c=0,m=1,e=-1,ec=-1,acikMi=false,donuyor=false,once_=0;
   // parçadan kasanın ortasına giden yol
   const olc=()=>{const k=kasa.offsetParent?[kasa.offsetLeft,kasa.offsetTop]:[0,0];U=[...P.map(p=>[k[0]-p.offsetLeft,k[1]-p.offsetTop]),...CAM.map(c=>[k[0]-c.offsetLeft-c.offsetWidth/2,k[1]-c.offsetTop-c.offsetHeight/2])]};
-  const hedef=()=>calm?1:cl(-yol.getBoundingClientRect().top/(innerHeight*PAY),0,1);
+  // yer: sahnenin başından beri kaç ekran inildi. g patlama, c çıkış (kamera ileri dalar, altta internet belirir)
+  const hedef=()=>calm?PAY:cl(-yol.getBoundingClientRect().top/s.offsetHeight,0,DUR+CIK),bol=()=>{g=cl(yer/PAY,0,1);c=cl((yer-DUR)/CIK,0,1)};
   function ciz(){
-    const y=cl((g-ESIK)/(1-ESIK),0,1)*m;if(y===e&&!(g<ESIK*1.4))return;const vip=s.dataset.t==='vip',eski=e;e=y;
-    HEP.forEach((h,i)=>{const[x,b]=U[i],n=P.length,c=i>=n,q=cl((y-(c?(i%4)*.015:(i%n)*.022))/.84,0,1),k=1-(1-q)**2.5,r=(i%2?1:-1)*(c?120+i*17:42+i*9)*(1-k),d=c?.05:.14;h.style.transform=k>=1?'none':`translate(${(x*(1-k)).toFixed(1)}px,${(b*(1-k)).toFixed(1)}px) scale(${(d+(1-d)*k).toFixed(4)}) rotate(${r.toFixed(2)}deg)`;h.style.opacity=cl(q/.07,0,1);if(!c)P[i].style.visibility=q>0?'visible':'hidden'});
-    const a=1-(1-cl(y/.75,0,1))**2.2,on=cl(g/ESIK,0,1)*(1-cl(y/.05,0,1));arka.style.opacity=(.1+.16*on+.9*cl(y/.16,0,1)).toFixed(3);arka.firstElementChild.style.transform=arka.lastElementChild.style.transform=`scale(${(.5+.06*on+.78*a).toFixed(4)})`;
+    const y=cl((g-ESIK)/(1-ESIK),0,1)*m;if(y===e&&c===ec&&!(g<ESIK*1.4))return;ec=c;const vip=s.dataset.t==='vip',eski=e,hz=c*c*(1.9-.9*c)*1.35,sis=1-cl((c-.6)/.28,0,1);e=y;s.style.opacity=(sis*sis*(3-2*sis)).toFixed(3);s.style.visibility=sis>0?'visible':'hidden';s.classList.toggle('cikis',c>.04);
+    HEP.forEach((h,i)=>{const[x,b]=U[i],n=P.length,cam=i>=n,q=cl((y-(cam?(i%4)*.015:(i%n)*.022))/.84,0,1),k=1-(1-q)**2.5,r=(i%2?1:-1)*(cam?120+i*17:42+i*9)*(1-k),d=cam?.05:.14;h.style.transform=k>=1?(hz>0?`translate(${(-x*hz*(1.5+i%3*.35)).toFixed(1)}px,${(-b*hz*(1.5+i%3*.35)).toFixed(1)}px) scale(${(1+hz*(1.6+i%4*.5)).toFixed(3)}) rotate(${((i%2?1:-1)*hz*26).toFixed(1)}deg)`:'none'):`translate(${(x*(1-k)).toFixed(1)}px,${(b*(1-k)).toFixed(1)}px) scale(${(d+(1-d)*k).toFixed(4)}) rotate(${r.toFixed(2)}deg)`;h.style.opacity=cl(q/.07,0,1);if(!cam)P[i].style.visibility=q>0?'visible':'hidden'});
+    const a=1-(1-cl(y/.75,0,1))**2.2,on=cl(g/ESIK,0,1)*(1-cl(y/.05,0,1));arka.style.opacity=(.1+.16*on+.9*cl(y/.16,0,1)).toFixed(3);arka.firstElementChild.style.transform=arka.lastElementChild.style.transform=`scale(${(.5+.06*on+.78*a+hz*1.5).toFixed(4)})`;
     // kasa: kapalıyken biraz büyük, patlamadan hemen önce kaydırdıkça sarsılır
-    const t=on*on*4.5;kasa.style.transform=`translate(${(Math.sin(g*900)*t).toFixed(1)}px,${(Math.cos(g*760)*t).toFixed(1)}px) scale(${(1+.07*(1-a)+.03*on).toFixed(4)})`;
+    const t=on*on*4.5;kasa.style.transform=`translate(${(Math.sin(g*900)*t).toFixed(1)}px,${(Math.cos(g*760)*t).toFixed(1)}px) scale(${(1+.07*(1-a)+.03*on+hz*3.4).toFixed(4)})`;
     const ac=y>0;kp.forEach(i=>i.style.opacity=ac?0:1);bs.forEach(i=>i.style.opacity=ac?1:0);
-    s.classList.toggle('ucuyor',y<.86);s.classList.toggle('kapali',y<.6);if(y<.6&&sec)kapat();
+    s.classList.toggle('ucuyor',y<.86);s.classList.toggle('kapali',y<.6);if((y<.6||c>.04)&&sec)kapat();
     if(ac&&eski<=0&&!calm)gum(vip)}
   // patlama anı: ışık, kıvılcım, sarsıntı
   const gum=vip=>{flas.animate([{opacity:1,transform:'scale(.5)'},{opacity:.95,transform:'scale(1)',offset:.12},{opacity:0,transform:'scale(1.5)'}],{duration:620,easing:'ease-out'});s.animate([[0,0],[-9,6],[8,-5],[-5,-4],[3,2],[0,0]].map(([x,y])=>({transform:`translate(${x}px,${y}px)`})),{duration:340});kivilcim(vip)};
-  function kos(n){const f=1-Math.exp(-Math.min(.05,Math.max(.001,(n-once_)/1000))/.1),h=hedef();once_=n;g=Math.abs(h-g)<.0008?h:g+(h-g)*f;ciz();if(g===h){donuyor=false;return}requestAnimationFrame(kos)}
+  function kos(n){const f=1-Math.exp(-Math.min(.05,Math.max(.001,(n-once_)/1000))/.1),h=hedef();once_=n;yer=Math.abs(h-yer)<.0008?h:yer+(h-yer)*f;bol();ciz();if(yer===h){donuyor=false;return}requestAnimationFrame(kos)}
   const surdur=()=>{if(acikMi&&!donuyor){donuyor=true;once_=performance.now();requestAnimationFrame(kos)}};
-  addEventListener('scroll',surdur,{passive:true});addEventListener('resize',()=>{if(acikMi){olc();e=-1;ciz();surdur()}});
+  addEventListener('scroll',surdur,{passive:true});addEventListener('resize',()=>{if(acikMi){olc();yer=hedef();bol();e=-1;ciz();surdur()}});
   const kay_=(den,son,ms,eg)=>new Promise(r=>{const no=sira,b=performance.now();(function k(n){if(no!==sira)return r();const t=cl((n-b)/ms,0,1);m=den+(son-den)*eg(t);ciz();t<1?requestAnimationFrame(k):r()})(b)});
   // ---- derinlik: fare gezince yakındaki parçalar uzaktakilerden çok kayar ----
   if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -59,11 +60,11 @@ export function sistemKur(sayfa){
   function yerles(){if(!sec)return;const W=s.clientWidth,H=s.clientHeight,dik=W<H,w=sec.offsetWidth,h=sec.firstElementChild.offsetHeight,ust=dik?90:0,alt=dik?dt.offsetTop-10:H,k=Math.min((dik?W*.82:W*.42)/w,(alt-ust)*(dik?.9:.66)/h),X=dik?W/2:W*.275,Y=(ust+alt)/2;sec.style.transform=`translate(-50%,-50%) translate(${(X-sec.offsetLeft).toFixed(1)}px,${(Y-sec.offsetTop).toFixed(1)}px) scale(${k.toFixed(3)})`}
   function kapat(){if(!sec)return;sec.classList.remove('sec');sec.style.transform='';s.classList.remove('acik_');dt.hidden=true;const g=sec;sec=null;g.focus({preventScroll:true})}
   const kay=d=>detay(P[(P.indexOf(sec)+d+P.length)%P.length]);
-  P.forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();if(!s.classList.contains('kapali')&&p!==sec)detay(p)}));
+  P.forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();if(!s.classList.contains('kapali')&&c<.04&&p!==sec)detay(p)}));
   dt.addEventListener('click',e=>e.stopPropagation());dt.querySelector('.kpt').onclick=kapat;dt.querySelector('.onc').onclick=()=>kay(-1);dt.querySelector('.sn').onclick=()=>kay(1);s.addEventListener('click',e=>{if(sec&&!e.target.closest('.dt'))kapat()});
   addEventListener('keydown',e=>{if(!sec||sayfa.hidden)return;if(e.key==='Escape')kapat();else if(e.key==='ArrowRight')kay(1);else if(e.key==='ArrowLeft')kay(-1)});addEventListener('resize',yerles);
   const{hesapla}=sistemAltKur(sayfa);
-  return{async gir(){const no=++sira;kapat();m=1;acikMi=true;s.classList.add('bekle');await yukle(s.dataset.t);if(no!==sira)return;olc();g=hedef();e=-1;ciz();s.classList.remove('bekle');
+  return{async gir(){const no=++sira;kapat();m=1;acikMi=true;s.classList.add('bekle');await yukle(s.dataset.t);if(no!==sira)return;olc();yer=hedef();bol();e=-1;ciz();s.classList.remove('bekle');
       // ışıklar titreyerek yanar
       if(!calm&&g<ESIK)kasa.firstElementChild.parentNode.animate([[0,.04],[.14,.04],[.15,.5],[.2,.5],[.21,.08],[.34,.08],[.35,.9],[.4,.9],[.41,.3],[.5,.3],[.6,1],[1,1]].map(([o,v])=>({offset:o,filter:`brightness(${v})`})),{duration:1100});
       setTimeout(()=>{if(no===sira)res(s.dataset.t==='vip'?'gold':'vip').forEach(i=>i.loading='eager')},2500)},

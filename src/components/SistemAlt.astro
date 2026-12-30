@@ -9,10 +9,11 @@ const K = [[0, 17.7], [17.7, 34.1], [34.1, 49.9], [49.9, 65.8], [65.8, 81.9], [8
 ---
 <div id="agyol" class:list={{ pingli: PING.length }}><section id="ag" aria-label="İnternet hızı">
   <div class="agk" aria-hidden="true"><img src={g('kablosuz')} alt="" loading="lazy" /><div class="isikli"><img src={g('kablo')} alt="" loading="lazy" /></div>{Array.from({ length: 7 }, (_, i) => <i class:list={['isn', { bz: i > 4 }]} />)}</div>
+  <div class="agi" aria-hidden="true"></div>
   <div class="agy hz_"><h2 class="okur">Her bilgisayarda iki internet</h2><p>Oyuna</p><b class="sy1" aria-label="1000 Mbps"><span>1000</span><small>Mbps</small></b><p>İnternete, ayrı hattan</p><b class="sy2" aria-label="200 Mbps"><span>200</span><small>Mbps</small></b><p class="nt">Yan masa video izlerken senin oyunun beklemez.</p></div>
   {PING.length > 0 && <div class="agy pg_"><h2>Ping</h2><p>Kafedeki bilgisayardan ölçüldü.</p><dl>{PING.map(([o, ms]) => <div><dt>{o}</dt><dd>{ms}<small>ms</small></dd></div>)}</dl></div>}
 </section></div>
-<section class="hesap" data-gold={gold.price} data-vip={vip.price} data-wa={whatsappLink('X').replace(/X$/, '')} data-t="gold" data-sure="sinirsiz">
+<div id="hesyol"><section class="hesap" data-gold={gold.price} data-vip={vip.price} data-wa={whatsappLink('X').replace(/X$/, '')} data-t="gold" data-sure="sinirsiz">
   <div class="msl" aria-hidden="true">{['g', 'v'].map((t) => <div class={`mst ${t}`}><img src={g(`masa-${t}0`)} alt="" loading="lazy" />{K.map(([a, b]) => <i style={`left:${a}%;width:${(b - a).toFixed(1)}%;--bs:${(10000 / (b - a)).toFixed(2)}%;--bp:${((a / (100 - (b - a))) * 100).toFixed(2)}%`} />)}</div>)}</div>
   <div class="hs"><h2>Kaç para tutar?</h2>
     <div class="ik" role="group" aria-label="Masa">{[['Gold', gold.price], ['VIP', vip.price]].map(([m, f], i) => <button type="button" data-m={m} aria-pressed={i ? 'false' : 'true'}>{m}<span>{f} TL</span></button>)}</div>
@@ -21,7 +22,7 @@ const K = [[0, 17.7], [17.7, 34.1], [34.1, 49.9], [49.9, 65.8], [65.8, 81.9], [8
       <div class="hr srl" role="group" aria-label="Saat"><span>Saat</span><div class="sy" data-k="saat"><button type="button" aria-label="Saat azalt">−</button><output>3</output><button type="button" aria-label="Saat artır">+</button></div></div></div>
   </div>
   <div class="ht"><div aria-live="polite"><p class="tut"><b>{2 * +gold.price}</b><small>TL<i>saati</i></small></p><p class="kb"><span class="kbk">İstediğin kadar otur, kalkarken öde.</span></p></div><a class="btn" href={whatsappLink('Merhaba, 2 kişi Gold masa ayırtmak istiyorum.')} target="_blank" rel="noopener">WhatsApp’tan yer ayırt</a></div>
-</section>
-<section id="psk" aria-label="PlayStation"><div class="psb"><img src={g('ps')} alt="PlayStation köşesi: yan yana iki geniş sarı siyah koltuk, karşısında büyük ekran" loading="lazy" /><i class="tvk" aria-hidden="true"></i></div>
+</section></div>
+<div id="psyol"><section id="psk" aria-label="PlayStation"><div class="psb"><img src={g('ps')} alt="PlayStation köşesi: yan yana iki geniş sarı siyah koltuk, karşısında büyük ekran" loading="lazy" /><i class="tvk" aria-hidden="true"></i></div>
   <div class="psy"><h2>PlayStation</h2><p>İki geniş koltuk, büyük ekran. Arkadaşlar için dört tabure.</p>{PS_UCRET ? <p class="psu"><b>{PS_UCRET}</b><small>TL saati</small></p> : <a class="btn" href={whatsappLink('Merhaba, PlayStation köşesinin saatlik ücretini öğrenmek istiyorum.')} target="_blank" rel="noopener">Ücretini sor</a>}</div>
-</section>
+</section></div>

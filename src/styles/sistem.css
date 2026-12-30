@@ -1,5 +1,6 @@
 /* Sistem sayfası (Sistem.astro, sistem.js). --u: ölçü birimi; parçaların yeri --x/--y (ekranın yüzdesi), eni --w birim */
-#sisyol{height:calc(var(--eh)*2.55)}
+/* 1,25 ekran patlama, .35 durur, .9 çıkış; .9'luk çıkışta altta internet sahnesi beklemektedir (sistem-alt.css) */
+#sisyol{position:relative;z-index:4;height:calc(var(--eh)*3.5);pointer-events:none}#sis{pointer-events:auto}.cikis .et,.cikis .tur{opacity:0!important}#sis.cikis{pointer-events:none}
 #sis{--u:min(1vw,1.74*var(--eh)/100);--kx:50;--ky:43;position:sticky;top:0;height:var(--eh);min-height:560px;overflow:hidden;background:#060505;isolation:isolate}
 #sis button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 #sis[data-t=gold] .v:not(.ks),#sis[data-t=vip] .g:not(.ks){display:none}
