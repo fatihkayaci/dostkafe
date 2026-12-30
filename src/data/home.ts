@@ -57,7 +57,7 @@ export const FAQ = [
 // Oyunlar sayfasındaki dört cam parçası (KirikCam.astro): tür, resim (cam-<ad>.webp) ve bilindik oyunları
 export const GECE = [
   { ad: 'fps', tur: 'FPS', alt: 'Yağmurda kasklı asker, arkasında helikopterler', oyun: ['Counter-Strike 2', 'Valorant', 'PUBG', 'Rainbow Six Siege'] },
-  { ad: 'moba', tur: 'Strateji', alt: 'Miğferi karla kaplı şövalyenin gözü', oyun: ['Dota 2', 'Mount & Blade: Warband', 'Age of Empires 2'] },
+  { ad: 'moba', tur: 'MOBA', alt: 'Miğferi karla kaplı şövalyenin gözü', oyun: ['Dota 2', 'Battlerite'] },
   { ad: 'yaris', tur: 'Yarış', alt: 'Kaskının camına ışıklar vuran yarışçı', oyun: ['Forza Horizon 5', 'GTA V', 'Euro Truck Simulator 2'] },
   { ad: 'spor', tur: 'Futbol', alt: 'Yağmurda çamurlu topa vuran krampon', oyun: ['FIFA 23', 'eFootball 2024'] },
 ];
