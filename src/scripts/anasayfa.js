@@ -395,7 +395,7 @@ const SAYFA=['ana','oyunlar','yemek','hakkimizda','fiyatlar','iletisim'],px=$$('
 function menu(a){document.body.classList.toggle('acik',a);$('#menu').setAttribute('aria-expanded',a);$('#menu').textContent=a?'Kapat':'Menü'}
 $('#menu').onclick=()=>menu(!document.body.classList.contains('acik'));
 function goster(h){
-  if(h==='ana')filmBasla();if(sayfa==='oyunlar'&&h!=='oyunlar'){nisan?.kapat();gece?.kapat()}sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
+  if(h==='ana')filmBasla();if(sayfa==='oyunlar'&&h!=='oyunlar')nisan?.kapat();sayfa=h;SAYFA.forEach(k=>$('#v-'+k).hidden=k!==h);menu(false);
   $$('nav a:not(.cta)').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 // oyunlardan geri tuşuyla dönünce okçunun yanına döner, menüden gelince sayfanın başına
@@ -454,7 +454,7 @@ function kapiTick(){
 let boyH=0;const boyOlc=()=>{boyH=sayfa==='ana'?$('#v-ana').offsetHeight:0};
 addEventListener('resize',()=>{const h=$('#v-ana').offsetHeight;if(sayfa==='ana'&&boyH&&h&&Math.abs(h-boyH)>4&&scrollY>0)scrollTo(0,scrollY*h/boyH);boyOlc()});
 addEventListener('hashchange',yol);
-$$('a[href^="#"]:not([data-pick]):not([data-ye])').forEach(a=>a.addEventListener('click',()=>{OK.don=0;if(a.getAttribute('href').slice(1)===sayfa){menu(false);gece?.kapat();scrollTo({top:0,behavior:calm?'auto':'smooth'})}}));
+$$('a[href^="#"]:not([data-pick]):not([data-ye])').forEach(a=>a.addEventListener('click',()=>{OK.don=0;if(a.getAttribute('href').slice(1)===sayfa){menu(false);scrollTo({top:0,behavior:calm?'auto':'smooth'})}}));
 
 function tick(n=0){
   dt_=cl((n-son)/1000,.001,.05);son=n;
