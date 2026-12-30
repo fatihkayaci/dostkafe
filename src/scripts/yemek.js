@@ -1,10 +1,10 @@
 // Yemek sayfası: ilk ekranda tost duruyor; aşağı kaydırınca bıçak ekranı çapraz keser, iki yarı ayrılır, arada kaşar uzayıp kopar (--k: 0'dan 1'e),
-// arkasından yemekler çıkar. Bilgisayarda yemekler tek sahnedir, alttaki adlardan seçilir ve her geçiş yine bir kesiktir; telefonda alt alta gelir.
+// arkasından yemekler çıkar. Bilgisayarda yemekler tek sahnedir, alttaki adlardan seçilir ve telefonda alt alta gelir. En altta dolabın ve rafın ışıkları yanar.
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,yum=t=>t*t*(3-2*t);
 export function yemekKur(yol){
   const $=s=>yol.querySelector(s),$$=s=>[...yol.querySelectorAll(s)],menu=$('#tabak'),kes=$('#kesim'),Y=[...kes.children],cv=$('#peynir'),bic=$('#bicak'),L=$$('#tabak li'),B=$$('.ysec button'),bh=$('.buhar'),bg=bh.getContext('2d');
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,dokun=matchMedia('(pointer:coarse)').matches,darMi=matchMedia('(max-width:860px),(max-aspect-ratio:1/1)');
-  let W=0,H=0,o=1,S=1,p=-1,ps=0,is=0,secili=0,kop=[],sira=0;
+  let W=0,H=0,o=1,S=1,p=-1,ps=0,is=0,secili=0;
   // ---- kesik: ekranı iki noktadan geçen çizgiyle ikiye böler ----
   let C={};
   const cizgi=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],u=Math.hypot(dx,dy);let n=[-dy/u,dx/u];if(n[0]+n[1]*.35<0)n=[-n[0],-n[1]];return{a,b,u,n,t:[dx/u,dy/u]}};
@@ -56,7 +56,7 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
   const sil=()=>{if(gl){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}};
   // ---- kaydırınca açılış kesiği ----
   const koy=v=>{
-    if(v===p)return;if(kop.length){sira++;temiz()}const once=p;p=v;yol.style.setProperty('--k',v.toFixed(4));if((v===1)!==(once===1)||once<0){yol.classList.toggle('kesildi',v===1);uyan()}yol.classList.toggle('kesiliyor',v>0&&v<1);
+    if(v===p)return;const once=p;p=v;yol.style.setProperty('--k',v.toFixed(4));if((v===1)!==(once===1)||once<0){yol.classList.toggle('kesildi',v===1);uyan()}yol.classList.toggle('kesiliyor',v>0&&v<1);
     const a=cl(v/.13),q=cl((v-.13)/.87),d=Math.pow(q,1.55)*C.d;
     Y.forEach((e,i)=>{const y=i?1:-1;e.style.transform=v?`translate3d(${(C.c.n[0]*y*d).toFixed(1)}px,${(C.c.n[1]*y*d).toFixed(1)}px,0) rotate(${(y*q*q*C.dn).toFixed(2)}deg)`:''});
     if(cv._dolu)sil();cv._dolu=false;if(v<=0||v>=1){bic.style.opacity=0;return}cv._dolu=q>0;
@@ -76,16 +76,14 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
     const w=menu.clientWidth,h=Math.min(menu.clientHeight,H*1.1);bh.width=w/2;bh.height=h/2;p=-1;git(true)}
   addEventListener('scroll',()=>git(),{passive:true});addEventListener('resize',boy);new ResizeObserver(boy).observe(menu);document.fonts?.ready.then(boy);
   menu.addEventListener('focusin',()=>{if(hedef()<.99&&!darMi.matches)scrollTo(0,yol.getBoundingClientRect().top+scrollY+S)});
-  // ---- yemek seçimi: sahne kesilir, altından yenisi çıkar ----
-  const temiz=()=>{kop.forEach(e=>e.remove());kop=[];if(p>=1)sil();if(cv.parentNode===menu){cv.style.position='';kes.after(cv)}};
+  // ---- yemek seçimi: eskisi yana çekilir, yenisi öbür yandan gelir ----
+  let HR=[];
   function sec(k,anlik){
-    if(k===secili&&!anlik)return;const e=L[secili],y=L[k];temiz();const no=++sira;
-    if(!anlik&&!calm&&!darMi.matches&&p>=1){
-      const c=cizgi([W*.3,H+20],[W*.74,-20]),D=W*.86,kas='kasar'in e.dataset,SU=1150;if(kas){cv.style.position='absolute';menu.append(cv)}
-      kop=[-1,1].map(yon=>{const q=e.cloneNode(true);q.removeAttribute('id');q.setAttribute('aria-hidden','true');q.classList.add('on','kopya');q.style.clipPath=yarim(c,yon);menu.append(q);q.animate([{transform:'none'},{transform:`translate(${c.n[0]*yon*D}px,${c.n[1]*yon*D}px) rotate(${yon*10}deg)`}],{duration:SU,easing:'cubic-bezier(.55,0,.75,.6)',fill:'forwards'});return q});
-      const T=performance.now(),bz=t=>{let a=0,b=1;for(let i=0;i<14;i++){const m=(a+b)/2,x=3*m*(1-m)*(1-m)*.55+3*m*m*(1-m)*.75+m*m*m;x<t?a=m:b=m}return 3*a*a*(1-a)*.6+a*a*a};
-      (function kare(){if(no!==sira)return;const t=(performance.now()-T)/SU;sil();if(t>=1)return temiz();const z=bz(t),d=z*D;if(kas)peynir(c,d,z*10,cl(d/(W*.6)),cl((1-t)*5));requestAnimationFrame(kare)})();
-      y.querySelector('img').animate([{transform:'translate(-50%,-50%) scale(.82)',opacity:.2},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'});
+    if(k===secili&&!anlik)return;const e=L[secili],y=L[k],yon=k>secili?1:-1;HR.forEach(a=>a.cancel());HR=[];L.forEach(x=>x.classList.remove('git'));
+    if(!anlik&&!calm&&!darMi.matches&&p>.97){
+      const m='translate(-50%,-50%) ',cik='cubic-bezier(.5,0,.9,.5)',gir='cubic-bezier(.16,.9,.25,1)',an=(x,K,sure,egri,bek=0)=>{const a=x.animate(K,{duration:sure,easing:egri,delay:bek,fill:'both'});HR.push(a);return a},[h1,r1,n1]=e.children,[h2,r2,n2]=y.children;
+      e.classList.add('git');an(r1,[{transform:m,opacity:1},{transform:m+`translateX(${-yon*26}vw) rotate(${-yon*7}deg)`,opacity:0}],240,cik).onfinish=()=>e.classList.remove('git');for(const x of[h1,n1])an(x,[{opacity:1},{opacity:0}],130,'linear');
+      an(r2,[{transform:m+`translateX(${yon*30}vw) rotate(${yon*9}deg) scale(.94)`,opacity:0},{opacity:1,offset:.35},{transform:m,opacity:1}],620,gir,120);an(h2,[{clipPath:'inset(-10% 0 100% 0)',transform:m+'translateY(34%)'},{clipPath:'inset(-10% 0 -20% 0)',transform:m}],480,gir,110);an(n2,[{opacity:0},{opacity:1}],300,'ease-out',300);
     }
     secili=k;L.forEach((x,i)=>x.classList.toggle('on',i===k));B.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
   }
@@ -99,6 +97,8 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
     bg.globalAlpha=1;requestAnimationFrame(ciz)};
   const uyan=()=>{if(!cal&&gor&&p>0&&!calm){cal=true;son=performance.now();requestAnimationFrame(ciz)}};
   new IntersectionObserver(([e])=>{gor=e.isIntersecting;uyan()}).observe(bh);addEventListener('scroll',uyan,{passive:true});
+  // ---- içecek dolabı ve raf: görününce ışıkları yanar, tamamen çıkınca söner ----
+  const isik=new IntersectionObserver(E=>E.forEach(e=>{if(e.intersectionRatio>.35)e.target.classList.add('yan');else if(!e.isIntersecting)e.target.classList.remove('yan')}),{threshold:[0,.36]});document.querySelectorAll('.yan2 figure').forEach(e=>isik.observe(e));
   // ana sayfadan bir yemeğe basılınca: o yemek seçili gelir, dönen sayı kaydırılacak yerdir
   return{boy,yer(id){boy();const k=L.findIndex(e=>e.id==='y-'+id);if(k<0)return 0;sec(k,true);const ust=yol.getBoundingClientRect().top+scrollY+S;return darMi.matches?ust+L[k].offsetTop-70:ust}}
 }
