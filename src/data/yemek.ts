@@ -9,3 +9,8 @@ export const YEMEKLER = [
   { id: 'patatesli', olcu: [1400, 723], ad: 'Patates Tost', fiyat: '', yazi: 'İçi bol patates, kaşarla.', alt: 'İçi patates kızartması dolu tost', kat: { ekmek: '140 g', kasar: '30 g', patates: '100 g' }, malzeme: ['140 g tandır ekmeği', '100 g patates kızartması', '30 g kaşar', 'Ketçap ve mayonez', 'Kornişon turşu'] },
   { id: 'patates', olcu: [1355, 725], ad: 'Patates Kızartması', fiyat: '', yazi: 'Yağsız kızarır. 11 çeşit baharatı kendimiz karıştırıyoruz.', alt: 'Bol baharatlı patates kızartması', kat: { patates: '250 g' }, malzeme: ['250 g patates', 'Ketçap ve mayonez'] },
 ];
+// yalnız Yemek sayfasında, tostların ardından gelir
+export const YANINA = [
+  { id: 'icecek', olcu: [1341, 760], ad: 'Soğuk İçecek', fiyat: '', yazi: 'Dolaptan, buz gibi.', alt: 'Buzun içinde terlemiş şişe ve kutu içecekler', malzeme: ['Kola', 'gazoz', 'soğuk çay', 'meyve suyu', 'enerji içeceği', 'soda', 'su'] },
+  { id: 'atistirmalik', olcu: [1349, 685], ad: 'Atıştırmalık', fiyat: '', yazi: 'İki el arasına.', alt: 'Cips, çikolata, gofret ve bisküvi yığını', malzeme: ['Çikolata', 'gofret', 'bisküvi', 'kurabiye', 'cips'] },
+];

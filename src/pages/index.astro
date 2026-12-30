@@ -11,10 +11,11 @@ import Alt from '../components/Alt.astro';
 import { SITE, whatsappLink } from '../data/site';
 import KirikCam from '../components/KirikCam.astro';
 import { HOME_DESCRIPTION, RIGS } from '../data/home';
-import { YEMEKLER, KATMAN } from '../data/yemek';
+import { YEMEKLER, YANINA, KATMAN } from '../data/yemek';
 
 const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r) => r.vip)?.price);
 // Yemek sayfasında gramsız malzeme satırı: '30 g kaşar' → 'kaşar'
+const SOFRA = [...YEMEKLER, ...YANINA];
 const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)?( g)? /, '')).join(', ').toLocaleLowerCase('tr'); return t[0].toLocaleUpperCase('tr') + t.slice(1) + '.'; };
 ---
 
@@ -91,14 +92,13 @@ const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)
     <section id="hesap"><h2>Hesabın yok mu? <b>Biz veriyoruz.</b></h2><p>Masaya otur, kafenin hesabıyla gir, oyna.</p></section>
     </main>
     <main id="v-yemek" class="sayfa" hidden>
-    <div id="yemyol">
+    <div id="yemyol" style={`--n:${SOFRA.length}`}>
     <section id="tabak"><h1 class="okur">Yemek</h1><canvas class="buhar" aria-hidden="true"></canvas>
-      <ul>{YEMEKLER.map((y, i) => <li id={`y-${y.id}`} class:list={[!i && 'on']}><h2>{y.ad}</h2><img src={`/assets/anasayfa/sofra-${y.id}.webp`} alt={y.alt} width={y.olcu[0]} height={y.olcu[1]} loading="lazy" /><div class="ne"><p>{y.yazi}</p><p>{icinde(y.malzeme)}</p></div>{y.fiyat && <b class="yf">{y.fiyat} TL</b>}</li>)}</ul>
-      <div class="ysec" role="group" aria-label="Yemek seç">{YEMEKLER.map((y, i) => <button type="button" aria-pressed={!i ? 'true' : 'false'}><img src={`/assets/anasayfa/sofra-${y.id}.webp`} alt="" width={y.olcu[0]} height={y.olcu[1]} loading="lazy" />{y.ad}</button>)}</div></section>
+      <ul>{SOFRA.map((y, i) => <li id={`y-${y.id}`} class:list={[!i && 'on']}><h2>{y.ad}</h2><img src={`/assets/anasayfa/sofra-${y.id}.webp`} alt={y.alt} width={y.olcu[0]} height={y.olcu[1]} loading="lazy" /><div class="ne"><p>{y.yazi}</p><p>{icinde(y.malzeme)}</p></div>{y.fiyat && <b class="yf">{y.fiyat} TL</b>}</li>)}</ul>
+      <div class="ysec" role="group" aria-label="Yemek seç">{SOFRA.map((y, i) => <button type="button" aria-pressed={!i ? 'true' : 'false'}><img src={`/assets/anasayfa/sofra-${y.id}.webp`} alt="" width={y.olcu[0]} height={y.olcu[1]} loading="lazy" />{y.ad}</button>)}</div></section>
     <section id="kesim"><div class="yari"><img src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost" width="1664" height="936" loading="lazy" /><p>Oyunu bırakmadan doy</p></div><div class="yari" aria-hidden="true"><img src="/assets/anasayfa/yemek-masa.webp" alt="" width="1664" height="936" loading="lazy" /><p>Oyunu bırakmadan doy</p></div></section>
     <canvas id="peynir" aria-hidden="true"></canvas><div id="bkat" aria-hidden="true"><i id="bicak"></i></div>
     </div>
-    <section class="yan2"><figure class="dolap"><img loading="lazy" src="/assets/anasayfa/dolap.webp" alt="Kutu ve şişe içeceklerle dolu cam kapılı buzdolabı" width="1536" height="1024" /><img class="acik" loading="lazy" src="/assets/anasayfa/dolap.webp" alt="" width="1536" height="1024" /><figcaption>Yanına soğuk içecek</figcaption></figure><figure class="raf"><img loading="lazy" src="/assets/anasayfa/raf.webp" alt="Çikolata, bisküvi ve cips rafları" width="1536" height="1024" /><img class="acik" loading="lazy" src="/assets/anasayfa/raf.webp" alt="" width="1536" height="1024" /><figcaption>Üstüne çikolata, cips</figcaption></figure></section>
     </main>
     <main id="v-fiyatlar" class="sayfa" hidden>
     <section class="fust"><h1>Bilgisayarlar</h1><p>Oturduğun saat kadar ödersin.</p></section>

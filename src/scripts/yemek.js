@@ -1,5 +1,5 @@
 // Yemek sayfası: ilk ekranda tost duruyor; aşağı kaydırınca bıçak ekranı çapraz keser, iki yarı ayrılır, arada kaşar uzayıp kopar (--k: 0'dan 1'e),
-// arkasından yemekler çıkar. Bilgisayarda yemekler tek sahnedir, alttaki adlardan seçilir ve telefonda alt alta gelir. En altta dolabın ve rafın ışıkları yanar.
+// arkasından yemekler çıkar. Bilgisayarda yemekler tek sahnedir, kaydırdıkça ya da alttaki adlara basınca değişir; telefonda alt alta gelir.
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,yum=t=>t*t*(3-2*t);
 export function yemekKur(yol){
   const $=s=>yol.querySelector(s),$$=s=>[...yol.querySelectorAll(s)],menu=$('#tabak'),kes=$('#kesim'),Y=[...kes.children],cv=$('#peynir'),bic=$('#bicak'),L=$$('#tabak li'),B=$$('.ysec button'),bh=$('.buhar'),bg=bh.getContext('2d');
@@ -65,11 +65,13 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
   };
   const hedef=()=>{const v=-yol.getBoundingClientRect().top/S;return v<.004?0:v>.996?1:v};
   const adim=()=>{const h=hedef();ps+=(h-ps)*.2;if(Math.abs(h-ps)<.0015){ps=h;is=0}else is=requestAnimationFrame(adim);koy(ps)};
-  const git=hemen=>{if(!yol.offsetHeight)return;if(hemen||calm||dokun){cancelAnimationFrame(is);is=0;ps=hedef();koy(ps)}else is||=requestAnimationFrame(adim)};
+  const git=hemen=>{if(!yol.offsetHeight)return;if(hemen||calm||dokun){cancelAnimationFrame(is);is=0;ps=hedef();koy(ps)}else is||=requestAnimationFrame(adim);sirada()};
+  // bilgisayarda: kesikten sonra sahne yerinde kalır, her .38 ekranlık kaydırmada sıradaki yemek gelir
+  const ustu=()=>yol.getBoundingClientRect().top+scrollY+S,sirada=()=>{if(darMi.matches)return;const k=Math.floor((scrollY-ustu())/(H*.38));sec(cl(k,0,L.length-1))},yeri=k=>ustu()+H*.38*(k+.4);
   function boy(){
     if(!yol.offsetHeight)return;W=kes.clientWidth;H=kes.clientHeight;o=Math.min(devicePixelRatio||1,1.5);cv.width=W*o;cv.height=H*o;alan.width=Math.round(W*(dokun?.8:.6));alan.height=Math.round(H*(dokun?.8:.6));if(U){gl.bindTexture(gl.TEXTURE_2D,U.doku);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,alan.width,alan.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,U.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,U.doku,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
     yol.style.height=darMi.matches?menu.offsetHeight+H*.7+'px':''; // telefonda liste ne kadar uzunsa o kadar, artı kesik payı
-    S=Math.max(1,yol.offsetHeight-menu.offsetHeight);const dik=W<H;C={c:dik?cizgi([-20,H*.63],[W+20,H*.37]):cizgi([W*.5,H+20],[W*.86,-20]),d:dik?H*.72:W*.82,dn:dik?5:9};C.aci=Math.atan2(C.c.t[1],C.c.t[0]);bic.style.width=C.c.u+'px';
+    S=Math.max(1,darMi.matches?yol.offsetHeight-menu.offsetHeight:H*.75);const dik=W<H;C={c:dik?cizgi([-20,H*.63],[W+20,H*.37]):cizgi([W*.5,H+20],[W*.86,-20]),d:dik?H*.72:W*.82,dn:dik?5:9};C.aci=Math.atan2(C.c.t[1],C.c.t[0]);bic.style.width=C.c.u+'px';
     Y[0].style.clipPath=yarim(C.c,-1);Y[1].style.clipPath=yarim(C.c,1);
     // ad, sahnenin enini doldurur
     L.forEach(e=>{const h=e.firstElementChild;if(darMi.matches){h.style.fontSize='';return}h.style.fontSize='100px';h.style.fontSize=Math.min(W*.9/h.scrollWidth*100,H*.36)+'px'});
@@ -83,11 +85,11 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
     if(!anlik&&!calm&&!darMi.matches&&p>.97){
       const m='translate(-50%,-50%) ',cik='cubic-bezier(.5,0,.9,.5)',gir='cubic-bezier(.16,.9,.25,1)',an=(x,K,sure,egri,bek=0)=>{const a=x.animate(K,{duration:sure,easing:egri,delay:bek,fill:'both'});HR.push(a);return a},[h1,r1,n1]=e.children,[h2,r2,n2]=y.children;
       e.classList.add('git');an(r1,[{transform:m,opacity:1},{transform:m+`translateX(${-yon*26}vw) rotate(${-yon*7}deg)`,opacity:0}],240,cik).onfinish=()=>e.classList.remove('git');for(const x of[h1,n1])an(x,[{opacity:1},{opacity:0}],130,'linear');
-      an(r2,[{transform:m+`translateX(${yon*30}vw) rotate(${yon*9}deg) scale(.94)`,opacity:0},{opacity:1,offset:.35},{transform:m,opacity:1}],620,gir,120);an(h2,[{clipPath:'inset(-10% 0 100% 0)',transform:m+'translateY(34%)'},{clipPath:'inset(-10% 0 -20% 0)',transform:m}],480,gir,110);an(n2,[{opacity:0},{opacity:1}],300,'ease-out',300);
+      an(r2,[{transform:m+`translateX(${yon*30}vw) rotate(${yon*9}deg) scale(.94)`,opacity:0},{opacity:1,offset:.35},{transform:m,opacity:1}],620,gir,120);an(h2,[{clipPath:'inset(-60% 0 100% 0)',transform:m+'translateY(34%)'},{clipPath:'inset(-60% 0 -60% 0)',transform:m}],480,gir,110);an(n2,[{opacity:0},{opacity:1}],300,'ease-out',300);
     }
     secili=k;L.forEach((x,i)=>x.classList.toggle('on',i===k));B.forEach((x,i)=>x.setAttribute('aria-pressed',i===k));
   }
-  B.forEach((b,i)=>b.onclick=()=>sec(i));
+  B.forEach((b,i)=>b.onclick=()=>scrollTo(0,yeri(i)));
   // ---- buhar ve közler: yemeğin üstünden yükselir, yalnız sahne görünürken çizilir ----
   const pf=document.createElement('canvas');pf.width=pf.height=64;{const x=pf.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,240,222,.5)');r.addColorStop(.5,'rgba(255,236,214,.16)');r.addColorStop(1,'rgba(255,236,214,0)');x.fillStyle=r;x.fillRect(0,0,64,64)}
   let gor=false,cal=false;const Z=Array.from({length:dokun?16:26},()=>({t:Math.random(),x:Math.random(),h:.09+Math.random()*.09,f:Math.random()*6})),KO=Array.from({length:34},()=>({t:Math.random(),x:Math.random(),h:.05+Math.random()*.12,f:Math.random()*6,r:.5+Math.random()*1.1}));
@@ -97,8 +99,6 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
     bg.globalAlpha=1;requestAnimationFrame(ciz)};
   const uyan=()=>{if(!cal&&gor&&p>0&&!calm){cal=true;son=performance.now();requestAnimationFrame(ciz)}};
   new IntersectionObserver(([e])=>{gor=e.isIntersecting;uyan()}).observe(bh);addEventListener('scroll',uyan,{passive:true});
-  // ---- içecek dolabı ve raf: görününce ışıkları yanar, tamamen çıkınca söner ----
-  const isik=new IntersectionObserver(E=>E.forEach(e=>{if(e.intersectionRatio>.35)e.target.classList.add('yan');else if(!e.isIntersecting)e.target.classList.remove('yan')}),{threshold:[0,.36]});document.querySelectorAll('.yan2 figure').forEach(e=>isik.observe(e));
   // ana sayfadan bir yemeğe basılınca: o yemek seçili gelir, dönen sayı kaydırılacak yerdir
-  return{boy,yer(id){boy();const k=L.findIndex(e=>e.id==='y-'+id);if(k<0)return 0;sec(k,true);const ust=yol.getBoundingClientRect().top+scrollY+S;return darMi.matches?ust+L[k].offsetTop-70:ust}}
+  return{boy,yer(id){boy();const k=L.findIndex(e=>e.id==='y-'+id);if(k<0)return 0;sec(k,true);return darMi.matches?ustu()+L[k].offsetTop-70:yeri(k)}}
 }
