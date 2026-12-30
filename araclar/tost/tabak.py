@@ -1,8 +1,8 @@
-# Yemek sayfasının resimleri: beyaz duvar önündeki gerçek fotoğraflardan yemeği ayırır, karanlık zemine (#0c0806) alır.
+# Yemek sayfasının resimleri: beyaz duvar önündeki gerçek fotoğraflardan yemeği ayırır, zeminsiz (saydam) kaydeder.
 # pip install opencv-python-headless; python3 araclar/tost/tabak.py araclar/tost  →  public/assets/anasayfa/tabak-<id>.webp
 import sys,cv2,numpy as np
 from PIL import Image
-K=sys.argv[1].rstrip('/')+'/';A='public/assets/anasayfa/';ZEMIN=np.array([12,8,6],np.float32)
+K=sys.argv[1].rstrip('/')+'/';A='public/assets/anasayfa/'
 # kenar yumuşatma payı (sol, üst, sağ, alt) ve renk düzeltme (kırmızı, yeşil, mavi)
 AYAR={'lezzet':((.10,.10,.10,.16),(1.05,.98,.90)),'sade':((.08,.12,.20,.14),(1.02,.97,.92)),'yumurtali':((.10,.02,.10,.10),(1.0,1.02,.96)),'patatesli':((.08,.10,.10,.14),(1.10,1.02,.92)),'patates':((.12,.02,.10,.12),(1.10,.97,.92))}
 def ayir(im):
@@ -23,5 +23,6 @@ def ayir(im):
 for ad,((l,u,r,a),renk) in AYAR.items():
     im=cv2.imread(K+f'yemek-{ad}.webp');o=ayir(im);H,W=o.shape;x=np.linspace(0,1,W,dtype=np.float32)[None];y=np.linspace(0,1,H,dtype=np.float32)[:,None];yum=lambda t:(lambda t:t*t*(3-2*t))(np.clip(t,0,1))
     m=cv2.GaussianBlur(o.astype(np.float32),(0,0),1.5)*yum(x/l)*yum((1-x)/r)*yum(y/u)*yum((1-y)/a)
+    m*=yum((1-(np.abs(x*2-1)**3.4+np.abs(y*2-1)**3.4)**(1/3.4))/.16) # köşeler yuvarlak söner, fotoğrafın dikdörtgeni belli olmaz
     g=im[...,::-1].astype(np.float32)/255*np.array(renk,np.float32);g=np.clip(g,0,1);g=g+(g*g*(3-2*g)-g)*.55 # biraz karşıtlık
-    s=np.clip(g,0,1)*255*m[...,None]+ZEMIN*(1-m[...,None]);Image.fromarray(s.astype(np.uint8)).save(A+f'tabak-{ad}.webp',quality=82,method=6)
+    Image.fromarray(np.dstack([np.clip(g,0,1)*255,m*255]).astype(np.uint8),'RGBA').save(A+f'tabak-{ad}.webp',quality=84,method=6)
