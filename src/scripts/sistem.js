@@ -64,7 +64,7 @@ export function sistemKur(sayfa){
   dt.addEventListener('click',e=>e.stopPropagation());dt.querySelector('.kpt').onclick=kapat;dt.querySelector('.onc').onclick=()=>kay(-1);dt.querySelector('.sn').onclick=()=>kay(1);s.addEventListener('click',e=>{if(sec&&!e.target.closest('.dt'))kapat()});
   addEventListener('keydown',e=>{if(!sec||sayfa.hidden)return;if(e.key==='Escape')kapat();else if(e.key==='ArrowRight')kay(1);else if(e.key==='ArrowLeft')kay(-1)});addEventListener('resize',yerles);
   const{hesapla}=sistemAltKur(sayfa);
-  return{async gir(){const no=++sira;kapat();m=1;acikMi=true;s.classList.add('bekle');await yukle(s.dataset.t);if(no!==sira)return;olc();yer=hedef();bol();e=-1;ciz();s.classList.remove('bekle');
+  return{async gir(){const no=++sira;kapat();m=1;s.classList.add('bekle');olc();await yukle(s.dataset.t);if(no!==sira)return;/* kaydırma ancak bundan sonra dinlenir; önce dinlenirse ölçü yokken çöküyordu */acikMi=true;olc();yer=hedef();bol();e=-1;ciz();s.classList.remove('bekle');surdur();
       // ışıklar titreyerek yanar
       if(!calm&&g<ESIK)kasa.firstElementChild.parentNode.animate([[0,.04],[.14,.04],[.15,.5],[.2,.5],[.21,.08],[.34,.08],[.35,.9],[.4,.9],[.41,.3],[.5,.3],[.6,1],[1,1]].map(([o,v])=>({offset:o,filter:`brightness(${v})`})),{duration:1100});
       setTimeout(()=>{if(no===sira)res(s.dataset.t==='vip'?'gold':'vip').forEach(i=>i.loading='eager')},2500)},
