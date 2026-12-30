@@ -13,7 +13,7 @@ export function sistemAltKur(sayfa){
   let akis=false,gorunur=false;const akit=(c=0)=>{const a=gorunur&&g>.72&&c<.6&&!calm;if(a===akis)return;akis=a;kut.classList.toggle('akar',a);isn.forEach(x=>a?x.play():x.pause())};
   const sm=x=>x*x*(3-2*x),YOL=pg?1.9:1,G1=.9,D1=.15,C1=.8,D2=.45,C2=.7;let tam=true;
   // Bölümler üst üste durur, her çıkışta alttaki yerinde bekler. Bütün hareket Y'den (yumuşatılmış kaydırma) hesaplanır
-  function ciz(){const E=ag.offsetHeight,a=(Y-ust(yol))/E,gir=cl(a/G1),c=calm?0:cl((a-G1-YOL-D1)/C1);g=calm?1:cl((a-G1*.72)/(YOL+G1*.28));
+  function ciz(){const E=ag.offsetHeight;if(!E)return;const a=(Y-ust(yol))/E,gir=cl(a/G1),c=calm?0:cl((a-G1-YOL-D1)/C1);g=calm?1:cl((a-G1*.72)/(YOL+G1*.28));
     const p=pg?cl(g/.55):g,w=cl((p-.02)/.78),e=sm(w);yan.style.setProperty('--w',(e*122).toFixed(2));n1.textContent=Math.round(cl(e*1.08)*100)*10;n2.textContent=Math.round(cl(e*1.08)*20)*10;
     const k=pg?sm(cl((g-.6)/.3)):0;if(pg)ag.classList.toggle('png',k>.2);
     // internetten çıkış: fişe, ışığın içine dalar; ışık açılınca masalar yanar
