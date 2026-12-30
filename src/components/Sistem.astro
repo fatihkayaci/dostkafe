@@ -1,5 +1,5 @@
 ---
-// Sistem sayfasının girişi: kasa patlar, parçalar etrafında havada kalır, parçaya basınca detayı açılır (sistem.js, sistem.css). Altında kişi ve saat hesabı.
+// Sistem sayfasının girişi: aşağı kaydırdıkça kasa patlar, parçalar etrafında havada kalır, parçaya basınca detayı açılır (sistem.js, sistem.css). Altında kişi ve saat hesabı.
 // Görseller: public/assets/anasayfa/pat-<parça>-<g|v>.webp (araclar/sistem/parca.py); g Gold (turuncu ışık), v VIP (mavi ışık)
 import '../styles/sistem.css';
 import { RIGS } from '../data/home';
@@ -18,7 +18,7 @@ const P: [string, string, number, string, [string, string], [string, string], st
 ];
 const g = (f: string) => `/assets/anasayfa/pat-${f}.webp`;
 ---
-<section id="sis" class="bekle" data-t="gold"><h1 class="okur">Sistem: Gold ve VIP bilgisayarlar</h1>
+<div id="sisyol"><section id="sis" class="bekle kapali ucuyor" data-t="gold"><h1 class="okur">Sistem: Gold ve VIP bilgisayarlar</h1>
   <div class="arka" aria-hidden="true"><img class="g" src={g('zemin-g')} alt="" loading="lazy" /><img class="v" src={g('zemin-v')} alt="" loading="lazy" /></div>
   <div class="sac uz" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7].map((n) => <i class={`c c${n}`} data-d={(.12 + n * .03).toFixed(2)}><img src={g(`cam-${n}`)} alt="" loading="lazy" /></i>)}</div>
   <div class="kasa" data-d=".3"><div class="ks g"><img class="kp" src={g('kasa-g')} alt="" loading="lazy" /><img class="bs" src={g('bos-g')} alt="Kapağı açılmış siyah Gold kasa" loading="lazy" /></div><div class="ks v"><img class="kp" src={g('kasa-v')} alt="" loading="lazy" /><img class="bs" src={g('bos-v')} alt="Kapağı açılmış beyaz VIP kasa" loading="lazy" /></div></div>
@@ -29,7 +29,7 @@ const g = (f: string) => `/assets/anasayfa/pat-${f}.webp`;
   <canvas aria-hidden="true"></canvas><div class="flas" aria-hidden="true"></div>
   <div class="tur" role="group" aria-label="Hangi masa">{[['gold', 'Gold', gold.price], ['vip', 'VIP', vip.price]].map(([t, ad, f], i) => <button type="button" data-t={t} aria-pressed={i ? 'false' : 'true'}><b>{ad}</b><span>{f} TL</span><small>saati</small></button>)}</div>
   <div class="dt" role="dialog" aria-label="Parça" hidden><small></small><h2></h2><p></p><div class="kr"><button type="button" data-t="gold"><span>Gold</span><b></b></button><button type="button" data-t="vip"><span>VIP</span><b></b></button></div><div class="gz"><button type="button" class="onc" aria-label="Önceki parça">‹</button><button type="button" class="sn" aria-label="Sonraki parça">›</button><button type="button" class="kpt">Kapat</button></div></div>
-</section>
+</section></div>
 <slot />
 <section class="hesap" data-gold={gold.price} data-vip={vip.price} data-wa={whatsappLink('X').replace(/X$/, '')}>
   <div class="hs"><h2>Kaç para tutar?</h2>

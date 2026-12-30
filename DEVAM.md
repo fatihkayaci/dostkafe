@@ -36,6 +36,7 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - `src/components/Sistem.astro` (parça listesi `P`), `src/scripts/sistem.js` (`patlat`, `tur` Gold/VIP geçişi, `detay`, altta kişi-saat hesabı), `src/styles/sistem.css` (parça yerleri `--x --y --w`, telefonda ayrı). Sayılar `src/data/home.ts` `RIGS`ten gelir.
 - İlk sürüm (parçalar vitrin gibi yan yana) "zayıf" bulundu; Fatih üç taslaktan 1'i, donmuş patlamayı seçti: arkada ateş ve duman (`pat-zemin-*`), eğik kasa, farklı uzaklıkta parçalar, bulanık yakın camlar. Fareyle derinlik kayması `data-d` ile.
 - Görseller `pat-*.webp`: ChatGPT ile kafenin gerçek kasa fotoğrafları örnek verilerek üretildi, `araclar/sistem/parca.py` ayırır ve ortak parçaların mavi ışıklı VIP halini yapar. Kapalı (`kasa-`) ve boş (`bos-`) kasa patlama anında yer değiştirir. Resimler tembel yüklenir, ana sayfayı ağırlaştırmaz.
+- Patlama kaydırmayla ilerler (Fatih istedi, 30 Aralık): sayfa kapalı kasayla açılır, aşağı indikçe patlar, yukarı çıkınca toplanır. `#sisyol` yapışık sahne, `sistem.js` `ciz()`: `g` kaydırma, `m` Gold/VIP geçişi.
 - Kıvılcım tuvali 1,7 saniye çizilir, sonra durur.
 - Eksik: ping sayıları (Fatih kafeden bakıp verecek), PlayStation ücreti, internet bölümünün yeni tasarımı.
 
