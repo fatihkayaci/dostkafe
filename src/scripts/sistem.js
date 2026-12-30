@@ -1,27 +1,27 @@
 // Sistem sayfası: giriş (kasanın ışıkları yanar, patlar, parçalar havada kalır), Gold/VIP geçişi, parça detayı ve altta kişi-saat hesabı
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),bekle=ms=>new Promise(r=>setTimeout(r,ms));
 export function sistemKur(sayfa){
-  const s=sayfa.querySelector('#sis'),$=q=>s.querySelector(q),P=[...s.querySelectorAll('.spr')],kasa=$('.kasa'),flas=$('.flas'),cv=$('canvas'),dt=$('.dt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const s=sayfa.querySelector('#sis'),$=q=>s.querySelector(q),P=[...s.querySelectorAll('.spr')],CAM=[...s.querySelectorAll('.sac i')],kasa=$('.kasa'),flas=$('.flas'),cv=$('canvas'),dt=$('.dt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let sira=0,hazir=null,sec=null,geri=null;
   const res=t=>[...s.querySelectorAll('img')].filter(i=>!i.closest(t==='gold'?'.v':'.g'));
   // görseller açılmadan patlatma; ama 3 saniyeden fazla da bekletme
-  const yukle=t=>Promise.race([Promise.all(res(t).map(i=>i.decode().catch(()=>{}))),bekle(3000)]);
-  // ---- kıvılcım ve cam kırıkları: bir kez çizilir, sonra durur ----
+  const yukle=t=>Promise.race([Promise.all(res(t).map(i=>{i.loading='eager';return i.decode().catch(()=>{})})),bekle(3000)]);
+  // ---- kıvılcım: bir kez çizilir, sonra durur ----
   let kivNo=0;
   function kivilcim(vip,g=1){
     const no=++kivNo,W=cv.width=s.clientWidth,H=cv.height=s.clientHeight,x=cv.getContext('2d'),k=kasa.getBoundingClientRect(),b=s.getBoundingClientRect(),X=k.left-b.left+k.width/2,Y=k.top-b.top+k.height/2,o=Math.min(W,H*1.7),L=[];
     for(let i=0;i<110*g;i++){const a=Math.random()*6.283,h=(.35+Math.random()**2*1.9)*o;L.push({a,x:X,y:Y,vx:Math.cos(a)*h,vy:Math.sin(a)*h*.8,o:.35+Math.random()*.75,k:1+Math.random()*2.2})}
-    const C=[];for(let i=0;i<46*g;i++){const a=Math.random()*6.283,h=(.3+Math.random()*1.3)*o,r=(.004+Math.random()**2*.02)*o;C.push({x:X+Math.cos(a)*k.width*.2,y:Y+Math.sin(a)*k.height*.2,vx:Math.cos(a)*h,vy:Math.sin(a)*h*.75,r,d:Math.random()*6,w:(Math.random()-.5)*14,n:[0,1,2].map(q=>[q*2.1+Math.random()*1.2,.5+Math.random()*.5]),o:1+Math.random()*.6})}
     const t0=performance.now();let son=t0;(function kare(n){if(no!==kivNo)return;const t=(n-t0)/1000,d=Math.min(.04,Math.max(0,(n-son)/1000));son=n;x.clearRect(0,0,W,H);if(t>1.7)return;const f=Math.exp(-3.2*d);
       x.globalCompositeOperation='lighter';x.lineCap='round';for(const p of L){if(t>p.o)continue;p.vx*=f;p.vy=p.vy*f+o*.5*d;const q=1-t/p.o;x.strokeStyle=vip?`rgba(${150+90*q|0},${200+40*q|0},255,${q})`:`rgba(255,${150+90*q|0},${50+130*q|0},${q})`;x.lineWidth=p.k*(.4+q);x.beginPath();x.moveTo(p.x,p.y);p.x+=p.vx*d;p.y+=p.vy*d;x.lineTo(p.x-p.vx*.018,p.y-p.vy*.018);x.stroke()}
-      x.globalCompositeOperation='source-over';for(const c of C){if(t>c.o)continue;c.vx*=f;c.vy=c.vy*f+o*.55*d;c.x+=c.vx*d;c.y+=c.vy*d;c.d+=c.w*d;const q=Math.min(1,(c.o-t)*2.2),e=Math.abs(Math.cos(c.d*.9));x.fillStyle=`rgba(${vip?'190,225,255':'255,236,200'},${(.1+.5*e)*q})`;x.strokeStyle=`rgba(255,255,255,${.55*q})`;x.lineWidth=.8;x.beginPath();c.n.forEach(([a,r],i)=>{const X=c.x+Math.cos(a+c.d)*r*c.r,Y=c.y+Math.sin(a+c.d)*r*c.r*(.35+.65*e);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fill();x.stroke()}
       requestAnimationFrame(kare)})(t0)}
   // parçanın kasaya olan uzaklığı
-  const uzak=()=>{const k=kasa.getBoundingClientRect(),kx=k.left+k.width/2,ky=k.top+k.height/2;return P.map(p=>{const r=p.getBoundingClientRect();return[kx-r.left-r.width/2,ky-r.top-p.firstElementChild.offsetHeight/2]})};
+  const uzak=(L=P)=>{const k=kasa.getBoundingClientRect(),kx=k.left+k.width/2,ky=k.top+k.height/2;return L.map(p=>{const r=p.getBoundingClientRect();return[kx-r.left-r.width/2,ky-r.top-(p.firstElementChild.offsetHeight||r.height)/2]})};
   const an=(e,k,o)=>e.animate(k,{fill:'backwards',...o});
   function dagil(vip,sure){
     s.classList.remove('bekle');s.classList.add('ucuyor');const U=uzak();
     P.forEach((p,i)=>{const[x,y]=U[i],r=(i%2?1:-1)*(35+i*9);an(p.firstElementChild,[{transform:`translate(${x}px,${y}px) scale(.16) rotate(${r}deg)`,opacity:0,easing:'cubic-bezier(.08,.75,.2,1)'},{opacity:1,offset:.05},{transform:`translate(${-x*.13}px,${-y*.13}px) scale(1.1) rotate(${-r*.12}deg)`,offset:.36,easing:'cubic-bezier(.45,0,.2,1)'},{transform:'none',opacity:1}],{duration:sure})});
+    const V=uzak(CAM);CAM.forEach((c,i)=>{const[x,y]=V[i],r=(i%2?1:-1)*(90+i*23);an(c.firstElementChild,[{transform:`translate(${x}px,${y}px) scale(.05) rotate(${r}deg)`,opacity:0,easing:'cubic-bezier(.06,.8,.2,1)'},{opacity:1,offset:.06},{transform:'none',opacity:1}],{duration:sure*(.8+i%4*.12)})});
+    an($('.arka'),[{transform:'scale(.35)',opacity:0},{opacity:1,offset:.18},{transform:'none',opacity:1}],{duration:sure*.85,easing:'cubic-bezier(.1,.8,.2,1)'});
     an(flas,[{opacity:1,transform:'scale(.5)'},{opacity:.95,transform:'scale(1)',offset:.12},{opacity:0,transform:'scale(1.5)'}],{duration:620,easing:'ease-out'});
     an(kasa,[{transform:'scale(1.16)'},{transform:'scale(.95)',offset:.3},{transform:'none'}],{duration:760,easing:'cubic-bezier(.2,.8,.2,1)'});
     const S=[[0,0],[-9,6],[8,-5],[-5,-4],[3,2],[0,0]].map(([x,y])=>({transform:`translate(${x}px,${y}px)`}));an(s,S,{duration:340});kivilcim(vip)}
@@ -31,7 +31,12 @@ export function sistemKur(sayfa){
     // ışıklar titreyerek yanar, kasa sarsılır
     const f=ilk?1150:0;if(f){kasa.animate([[0,.04],[.14,.04],[.15,.5],[.2,.5],[.21,.08],[.34,.08],[.35,.9],[.4,.9],[.41,.3],[.5,.3],[.6,1],[.88,1],[1,2.1]].map(([o,v])=>({offset:o,filter:`brightness(${v})`})),{duration:f,fill:'backwards'});
       const T=[];for(let i=0;i<=16;i++)T.push({transform:`translate(${(i%2?1:-1)*i*.32}px,${(i%3-1)*i*.22}px) scale(${1-.05*i/16})`});kasa.animate(T,{duration:480,delay:f-480});await bekle(f);if(no!==sira)return}
-    dagil(vip,ilk?1500:1150);await bekle(ilk?620:480);if(no===sira)s.classList.remove('ucuyor')}
+    dagil(vip,ilk?1500:1150);await bekle(ilk?620:480);if(no===sira)s.classList.remove('ucuyor');if(no===sira&&ilk)setTimeout(()=>res(vip?'gold':'vip').forEach(i=>i.loading='eager'),1500)}
+  // ---- derinlik: fare gezince yakındaki parçalar uzaktakilerden çok kayar ----
+  if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const K=[...s.querySelectorAll('.der,.sac i,.kasa .ks,.arka')].map(e=>[e,+(e.closest('[data-d]')?.dataset.d||0)]);let hx=0,hy=0,x=0,y=0,calis=false,son=0;
+    const kare=n=>{const f=1-Math.exp(-Math.min(.05,(n-son)/1000)/.12);son=n;x+=(hx-x)*f;y+=(hy-y)*f;const bit=Math.abs(hx-x)+Math.abs(hy-y)<.002;for(const[e,d]of K)e.style.transform=`translate3d(${(-x*d*26).toFixed(2)}px,${(-y*d*17).toFixed(2)}px,0)`;if(bit)calis=false;else requestAnimationFrame(kare)},basla=()=>{if(!calis){calis=true;son=performance.now();requestAnimationFrame(kare)}};
+    s.addEventListener('pointermove',e=>{hx=e.clientX/innerWidth*2-1;hy=e.clientY/innerHeight*2-1;basla()},{passive:true});s.addEventListener('pointerleave',()=>{hx=hy=0;basla()})}
   // ---- Gold / VIP ----
   function yazTur(t){s.dataset.t=t;s.querySelectorAll('.tur button,.kr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
   async function tur(t){if(t===s.dataset.t)return;hesapla({masa:t==='vip'?'VIP':'Gold'});

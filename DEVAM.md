@@ -34,8 +34,9 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 ## Sistem (30 Aralık; eski adı Bilgisayarlar/Fiyatlar, `#fiyatlar` hâlâ `#sistem`e gider)
 - Fatih'in isteği: giriş "patlamayla" açılsın, ortada kasa, parçalar etrafında, hepsi tek ekranda (kaydırmadan) görünsün, tıklayınca parçanın detayı açılsın, fiyat yazsın. Altına internet hızı, ping gelecek.
 - `src/components/Sistem.astro` (parça listesi `P`), `src/scripts/sistem.js` (`patlat`, `tur` Gold/VIP geçişi, `detay`, altta kişi-saat hesabı), `src/styles/sistem.css` (parça yerleri `--x --y --w`, telefonda ayrı). Sayılar `src/data/home.ts` `RIGS`ten gelir.
-- Görseller `sis-*.webp`: ChatGPT ile kafenin gerçek kasa fotoğrafları örnek verilerek üretildi, `araclar/sistem/parca.py` ayırır. Kapalı (`kasa-`) ve boş (`bos-`) kasa aynı açıda, patlama anında yer değiştirir. Arka plan kafenin bulanık fotoğrafı.
-- Kıvılcım ve cam kırığı tuvali 1,7 saniye çizilir, sonra durur.
+- İlk sürüm (parçalar vitrin gibi yan yana) "zayıf" bulundu; Fatih üç taslaktan 1'i, donmuş patlamayı seçti: arkada ateş ve duman (`pat-zemin-*`), eğik kasa, farklı uzaklıkta parçalar, bulanık yakın camlar. Fareyle derinlik kayması `data-d` ile.
+- Görseller `pat-*.webp`: ChatGPT ile kafenin gerçek kasa fotoğrafları örnek verilerek üretildi, `araclar/sistem/parca.py` ayırır ve ortak parçaların mavi ışıklı VIP halini yapar. Kapalı (`kasa-`) ve boş (`bos-`) kasa patlama anında yer değiştirir. Resimler tembel yüklenir, ana sayfayı ağırlaştırmaz.
+- Kıvılcım tuvali 1,7 saniye çizilir, sonra durur.
 - Eksik: ping sayıları (Fatih kafeden bakıp verecek), PlayStation ücreti, internet bölümünün yeni tasarımı.
 
 ## Yemek
