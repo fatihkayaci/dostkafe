@@ -9,6 +9,7 @@ import{nisanKur}from'./nisan.js';
 import{geceKur}from'./oyunlar.js';
 import{yemekKur}from'./yemek.js';
 import{pcKur}from'./bilgisayar.js';
+import{altGecis}from'./gecis.js';
 // Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
 // ---- Değiştirmesi kolay bilgiler ----
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
@@ -458,10 +459,12 @@ addEventListener('resize',()=>{const h=$('#v-ana').offsetHeight;if(sayfa==='ana'
 addEventListener('hashchange',yol);
 $$('a[href^="#"]:not([data-pick]):not([data-ye])').forEach(a=>a.addEventListener('click',()=>{OK.don=0;if(a.getAttribute('href').slice(1)===sayfa){menu(false);scrollTo({top:0,behavior:calm?'auto':'smooth'})}}));
 
+const altg=altGecis(altb,su);
 function tick(n=0){
   dt_=cl((n-son)/1000,.001,.05);son=n;
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
   if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();mutfakTick(n);kapiTick()}else{vv.pause();gv.pause();altBirak()}
+  altg.tik(dt_,sayfa!=='ana');
   const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>EH*-.12||I.film&&I.p<.36):sayfa==='fiyatlar'?(r=>r.top<44&&r.bottom>44)($('.hesap').getBoundingClientRect()):sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=EH;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);

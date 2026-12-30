@@ -23,7 +23,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
  c+=c*pow(tane,12.)*(1.-su)*.6;c+=vec3(.75,.66,.5)*hal*.1*(.35+su);c+=vec3(.010,.012,.018)*(1.+tane);
  c*=smoothstep(0.,.012,d)*.35+.65;gl_FragColor=vec4(c,1.);}`;
 export function islakZemin(f,arkaSrc,logoSrc,yaziSrc){
-  const kol={dur:false,yazi:false,yak(){}},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=f.querySelector('canvas'),lg=f.querySelector('.lg img'),al=f.querySelector('.al'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return kol;
+  const kol={dur:false,yazi:false,elle:false,yak(){},titre(){},sondur(){}},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=f.querySelector('canvas'),lg=f.querySelector('.lg img'),al=f.querySelector('.al'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return kol;
   const pr=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));return kol}gl.attachShader(pr,o)}
   gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
@@ -43,15 +43,18 @@ export function islakZemin(f,arkaSrc,logoSrc,yaziSrc){
   const isik=m=>m<130?.8*m/130:m<220?.2:m<380?.95:m<470?.4:Math.min(1,.4+(m-470)/220);
   const damla=(X,y,t,g=1)=>{const d=Math.max(.02,(y-Y)/(Hh-Y)),z=1/(d+.16);D.set([(X-W/2)/(Hh-Y)*z,z*2.4,t,g],k++%14*4)};
   const ciz=t=>{gl.uniform2f(u.R,cv.width,cv.height);gl.uniform1f(u.H,Y*q);gl.uniform1f(u.t,t);gl.uniform1f(u.px,q*Math.max(.7,Math.min(1.2,W/1440)));gl.uniform1f(u.K,K);gl.uniform4fv(u.D,D);gl.drawArrays(gl.TRIANGLES,0,3)};
-  let T0=0,bitti=false;kol.yak=()=>{if(!bitti){yan=0;bitti=true;lg.style.opacity=1;if(W)sahne(1)}};const don=n=>{if(!gor)return;requestAnimationFrame(don);if(kol.dur||n-son<15){if(kol.dur)son=n;return}const dt=n-son;son=n;const t=(n-T0)/1000;
+  let T0=0,bitti=false;kol.yak=()=>{if(!bitti){yan=0;bitti=true;lg.style.opacity=1;if(W)sahne(1)}};
+  // elle: ışığı gecis.js yönetir. titre: şimdi titreyerek yan, sondur: sön
+  kol.titre=()=>{if(!bitti)yan=performance.now()};kol.sondur=()=>{bitti=false;yan=-1;if(W)sahne(0)};
+  const don=n=>{if(!gor)return;requestAnimationFrame(don);if(kol.dur||n-son<15){if(kol.dur)son=n;return}const dt=n-son;son=n;const t=(n-T0)/1000;
     // yavaş cihazda çözünürlüğü bir kez düşür
     if(dt<200){ort+=(dt-ort)*.05;if(ort>34&&t>3&&olc===1){olc=.7;ort=16;boy()}}
-    if(yan>=0&&!bitti){const m=n-yan;sahne(isik(m));lg.style.opacity=isik(m);if(m>800){bitti=true;setTimeout(()=>kol.yazi=true,900)}}
+    if(yan>=0&&!bitti){const m=n-yan;sahne(isik(m));lg.style.opacity=kol.elle?.6+.4*isik(m):isik(m);if(m>800){bitti=true;if(!kol.elle)setTimeout(()=>kol.yazi=true,900)}}
     K+=((kol.yazi?1:0)-K>0?1:-1)*Math.min(Math.abs((kol.yazi?1:0)-K),dt/(kol.yazi?1700:700));
     if(Math.random()<dt/210)damla(Math.random()*W,Y+(Hh-Y)*(.06+.94*Math.random()),t,.7+.5*Math.random());ciz(t)};
   Promise.all([arka,logo,yazi].map((i,n)=>new Promise(o=>{i.onload=o;i.src=[arkaSrc,logoSrc,yaziSrc][n]}))).then(()=>{
     f.classList.add('canli');boy();new ResizeObserver(()=>{boy();ciz(son&&T0?(son-T0)/1000:4)}).observe(f);if(calm){bitti=true;K=1;lg.style.opacity=1;return ciz(4)}
-    if(!bitti)lg.style.opacity=0;let sx=0,sy=0;f.addEventListener('pointermove',e=>{const b=f.getBoundingClientRect(),X=e.clientX-b.left,y=e.clientY-b.top;if(y>Y&&Math.hypot(X-sx,y-sy)>46){sx=X;sy=y;damla(X,y,(performance.now()-T0)/1000,.9)}});
-    new IntersectionObserver(l=>{const e=l.at(-1);if(e.intersectionRatio>.3&&yan<0&&!kol.dur)yan=performance.now();const o=gor;gor=e.isIntersecting;if(gor&&!o){T0=T0||performance.now();son=performance.now();requestAnimationFrame(don)}},{threshold:[0,.31]}).observe(f)});
+    if(!bitti&&!kol.elle)lg.style.opacity=0;let sx=0,sy=0;f.addEventListener('pointermove',e=>{const b=f.getBoundingClientRect(),X=e.clientX-b.left,y=e.clientY-b.top;if(y>Y&&Math.hypot(X-sx,y-sy)>46){sx=X;sy=y;damla(X,y,(performance.now()-T0)/1000,.9)}});
+    new IntersectionObserver(l=>{const e=l.at(-1);if(e.intersectionRatio>.3&&yan<0&&!kol.dur&&!kol.elle)yan=performance.now();const o=gor;gor=e.isIntersecting;if(gor&&!o){T0=T0||performance.now();son=performance.now();requestAnimationFrame(don)}},{threshold:[0,.31]}).observe(f)});
   return kol
 }

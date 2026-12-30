@@ -13,7 +13,9 @@ export function suTel(f,DOSYA){
   function geri(){sira++;v1.pause();v2.pause();for(const e of[k1,v1,v2])ac(e,0)}
   async function yukle(){if(basla)return;basla=true;k0.src=DOSYA+'su-tel-0.webp';k1.src=DOSYA+'su-tel-1.webp';if(calm)return;
     try{await Promise.all([[v1,1],[v2,2]].map(async([v,n])=>{const y=await fetch(`${DOSYA}su-tel-${n}.mp4`);if(!y.ok)throw 0;v.src=URL.createObjectURL(new Blob([await y.arrayBuffer()],{type:'video/mp4'}));v.onerror=()=>{v.onerror=null;v.src=`${DOSYA}su-tel-${n}.mp4`;v.load()};v.load()}));hazir=true}catch(e){}}
-  const kol={dur:false,yak(){},get yazi(){return yazi},set yazi(d){d=!!d;if(d===yazi)return;yazi=d;clearTimeout(zaman);d?donus():geri()}};
+  // sondur: ışıklar kısılır; titre: logo ve ışıklar titreyerek yanar (gecis.js kullanır)
+  const lg=f.querySelector('.lg img'),AN={duration:800},dur_=()=>{for(const e of[lg,kutu])e.getAnimations().forEach(a=>a.cancel())},titret=(e,d)=>e.animate([[0,0],[.16,.8],[.17,.2],[.27,.2],[.28,.95],[.47,.95],[.48,.4],[.58,.4],[.85,1],[1,1]].map(([o,v])=>({offset:o,opacity:d+(1-d)*v})),AN);
+  const kol={dur:false,yak(){dur_();lg.style.opacity=kutu.style.opacity=1},titre(){lg.style.opacity=kutu.style.opacity=1;titret(lg,.6);titret(kutu,.3)},oturdu(){kutu.style.opacity=.3},sondur(){dur_();kutu.style.opacity=0},get yazi(){return yazi},set yazi(d){d=!!d;if(d===yazi)return;yazi=d;clearTimeout(zaman);d?donus():geri()}};
   new IntersectionObserver(([e])=>{if(e.isIntersecting)yukle()},{rootMargin:'250% 0px'}).observe(f);
   // öbür sayfalarda görünür görünmez önce DOST, bir an sonra YAZILIM; görünmüyorken film durur
   new IntersectionObserver(l=>{const e=l.at(-1),g=e.intersectionRatio>.3;if(g===gor)return;gor=g;clearTimeout(zaman);

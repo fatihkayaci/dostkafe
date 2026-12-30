@@ -1,6 +1,6 @@
 // Bilgisayarlar sayfası: kaydırdıkça ya da alttaki adlara basınca Gold ile VIP'in farkları sırayla gelir; fareyle gidilen taraf açılır. Altta kişi ve saat hesabı.
 export function pcKur(yol){
-  const s=yol.querySelector('#pcs'),B=[...s.querySelectorAll('.pcsec button')],U=[...s.querySelectorAll('.yz ul')].map(u=>[...u.children]),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let a=0;
+  const s=yol.querySelector('#pcs'),B=[...s.querySelectorAll('.pcsec button')],U=[...s.querySelectorAll('.pcy ul')].map(u=>[...u.children]),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let a=0;
   const ADIM=.5,git=()=>{if(!yol.offsetHeight)return;const k=Math.max(0,Math.min(B.length-1,Math.floor((-yol.getBoundingClientRect().top/innerHeight+.12)/ADIM)));if(k===a)return;a=k;s.dataset.a=k;for(const u of U)u.forEach((l,i)=>{l.classList.toggle('on',i===k);l.classList.toggle('once',i<k)});B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
   addEventListener('scroll',git,{passive:true});B.forEach((b,i)=>b.onclick=()=>scrollTo({top:yol.getBoundingClientRect().top+scrollY+innerHeight*ADIM*(i+.1),behavior:'instant'}));
   const taraf=t=>{s.classList.toggle('g',t==='g');s.classList.toggle('v',t==='v')};

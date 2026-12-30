@@ -69,3 +69,6 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Yazılar `src/content/blog`, işler `src/content/projeler`. "Yaz turnuvası" yazısı taslak: gerçek sonuç ve fotoğraf yok.
 - Fatih'e sorulacak: logo ve menü işinde eski "12 şablon, 3 hafta, 5 dakika" rakamları doğrulanmadığı için gösterilmiyor.
 
+## Footer geçişi (30 Aralık)
+- Ana sayfada sokaktaki tabela footer'ın logosu olur. Öbür bütün sayfalarda aynı işi köşedeki DOST logosu yapar: `src/scripts/gecis.js` (`#uclogo`), biçimi `anasayfa.css` içinde `body.gec`. Sayfanın son ekranı yerinde durur, sayfa uzamaz.
+- Bölüm içi sınıflarda footer'ın adlarını kullanma (`.yz .ik .kf .dg .al .lg .sat`): Bilgisayarlar'daki `.yz` footer menüsünü üst üste bindirmişti, adı `.pcy` oldu.

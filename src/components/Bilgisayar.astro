@@ -16,7 +16,7 @@ const R = [
 <div id="pcyol" style={`--n:${ADIM.length}`}>
   <section id="pcs" data-a="0"><h1 class="okur">Bilgisayarlar</h1>
     {R.map((r) => <div class={`yn ${r.id}`}><div class="fo">{r.foto.map(([f, c, alt], i) => <img class={c} src={`/assets/anasayfa/${f}.webp`} alt={alt} width="1600" height="900" loading={i ? 'lazy' : 'eager'} />)}</div>
-      <div class="yz"><h2>{r.ad}</h2><ul>{r.d.map(([k, v, a], i) => <li class:list={[!i && 'on']}><small>{k}</small><b style={`--h:${v.length}`}>{v}</b><p>{a}</p>{i === ADIM.length - 1 && <a class="btn" href="#ana" data-pick={r.sec}>{r.ad} masa seç</a>}</li>)}</ul></div></div>)}
+      <div class="pcy"><h2>{r.ad}</h2><ul>{r.d.map(([k, v, a], i) => <li class:list={[!i && 'on']}><small>{k}</small><b style={`--h:${v.length}`}>{v}</b><p>{a}</p>{i === ADIM.length - 1 && <a class="btn" href="#ana" data-pick={r.sec}>{r.ad} masa seç</a>}</li>)}</ul></div></div>)}
     <div class="pcsec" role="group" aria-label="Neyi karşılaştıralım">{ADIM.map((a, i) => <button type="button" aria-pressed={i ? 'false' : 'true'}>{a}</button>)}</div>
   </section>
 </div>
