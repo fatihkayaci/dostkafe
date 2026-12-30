@@ -1,0 +1,24 @@
+---
+// Yemek sayfasının altı: içecek ve atıştırmalık. Üç deneme tasarımı; seçme düğmeleri yalnız PUBLIC_SECENEK=1 ile yapılan önizlemede çıkar.
+import '../styles/yanina.css';
+import U from '../data/yanina.json';
+const secenek = !!import.meta.env.PUBLIC_SECENEK;
+const R = (k: string) => ({ src: `/assets/anasayfa/u-${k}.webp`, width: (U as any)[k].w, height: (U as any)[k].h, alt: '', loading: 'lazy' as const, draggable: 'false' as const });
+const ICECEK = Object.keys(U).filter((k) => (U as any)[k].g === 'icecek'), ATIS = Object.keys(U).filter((k) => (U as any)[k].g !== 'icecek');
+const SERIT1 = [['Kola', 'kola'], ['Gazoz', 'portakal'], ['Enerji içeceği', 'mavi'], ['Soğuk çay', 'cay'], ['Soda', 'soda'], ['Meyve suyu', 'limon']];
+const SERIT2 = [['Cips', 'cips'], ['Çikolata', 'cikolata'], ['Gofret', 'isirik'], ['Bisküvi', 'kremali'], ['Kurabiye', 'kurabiye']];
+const kat = (k: string) => ({ style: `--b:${((U as any)[k].h / 585).toFixed(3)}` });
+---
+<section id="yanina" data-t="1" aria-label="İçecek ve atıştırmalık">
+  <div class="yt yt1"><h2><span>Soğuk içecek,</span> <span>çikolata, cips</span></h2><div class="yig" aria-hidden="true"></div></div>
+  {secenek && <Fragment>
+  <div class="yt yt2" hidden>
+    <article class="buz"><h2>Soğuk içecek</h2><div aria-hidden="true">{ICECEK.map((k, i) => <img {...R(k)} style={`--b:${((U as any)[k].h / 585).toFixed(3)};--i:${i}`} />)}</div></article>
+    <article class="sic"><h2>Atıştırmalık</h2><div aria-hidden="true">{ATIS.map((k, i) => <img {...R(k)} style={`--i:${i}`} class={`a-${k}`} />)}</div></article>
+  </div>
+  <div class="yt yt3" hidden>
+    {[SERIT1, SERIT2].map((S, n) => <div class={`serit s${n + 1}`}><div class="akan">{[0, 1, 2, 3].map((t) => <ul aria-hidden={t ? 'true' : null}>{S.map(([ad, k]) => <li><b>{ad}</b><img {...R(k)} {...kat(k)} /></li>)}</ul>)}</div></div>)}
+  </div>
+  <div class="ysecim" role="group" aria-label="Tasarım seç">{[1, 2, 3].map((n) => <button type="button" aria-pressed={n === 1 ? 'true' : 'false'}>{n}</button>)}</div>
+  </Fragment>}
+</section>
