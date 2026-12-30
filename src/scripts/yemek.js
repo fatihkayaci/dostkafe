@@ -9,9 +9,12 @@ export function yemekKur(yol){
   let C={};
   const cizgi=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],u=Math.hypot(dx,dy);let n=[-dy/u,dx/u];if(n[0]+n[1]*.35<0)n=[-n[0],-n[1]];return{a,b,u,n,t:[dx/u,dy/u]}};
   const yarim=(c,yon)=>{const K=[[-60,-60],[W+60,-60],[W+60,H+60],[-60,H+60]],f=q=>((q[0]-c.a[0])*c.n[0]+(q[1]-c.a[1])*c.n[1])*yon,o=[];K.forEach((q,i)=>{const r=K[(i+1)%4],A=f(q),D=f(r);if(A>=0)o.push(q);if(A>0!==D>0){const t=A/(A-D);o.push([q[0]+(r[0]-q[0])*t,q[1]+(r[1]-q[1])*t])}});return`polygon(${o.map(q=>q.map(v=>v.toFixed(1)+'px').join(' ')).join(',')})`};
-  // ---- kaşar: önce küçük tuvale kalınlık haritası çizilir (alan), sonra WebGL bunu ışık alan eriyik yüzeye çevirir ----
-  const alan=document.createElement('canvas'),f=alan.getContext('2d'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});let U=null;
-  if(gl){const sh=(t,k)=>{const x=gl.createShader(t);gl.shaderSource(x,k);gl.compileShader(x);return x},pr=gl.createProgram();
+  // ---- kaşar: önce küçük bir dokuya kalınlık haritası çizilir (alan), sonra bu ışık alan eriyik yüzeye çevrilir; ikisi de ekran kartında (2B tuvalden okumak kare başına 50 ms tutuyordu) ----
+  const alan={width:1,height:1},gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false});let U=null;
+  if(gl){const sh=(t,k)=>{const x=gl.createShader(t);gl.shaderSource(x,k);gl.compileShader(x);return x},pr=gl.createProgram(),pk=gl.createProgram();
+    // parça: iki ucu ayrı kalınlıkta yuvarlak ip; üst üste gelenlerin en kalını kalır (gl.MAX)
+    gl.attachShader(pk,sh(gl.VERTEX_SHADER,'attribute vec3 m,n;attribute vec2 k;uniform vec2 b;varying vec2 q;varying vec3 M,Z;void main(){vec2 d=n.xy-m.xy;float l=length(d);d=l>.01?d/l:vec2(1,0);float r=max(m.z,n.z)*1.12+2.;q=(k.x<0.?m.xy:n.xy)+d*k.x*r+vec2(-d.y,d.x)*k.y*r;M=m;Z=n;gl_Position=vec4(q/b*2.-1.,0,1);}'));
+    gl.attachShader(pk,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 q;varying vec3 M,Z;uniform float e;void main(){vec2 d=Z.xy-M.xy;float t=clamp(dot(q-M.xy,d)/max(dot(d,d),.001),0.,1.),r=max(mix(M.z,Z.z,t),.45/e),c=length(q-M.xy-d*t),h=(1.-.57*pow(min(c/r,1.2),1.6))*clamp((r*1.12-c)*e+.5,0.,1.)*mix(.68,1.,clamp(r*e/1.3,0.,1.));gl_FragColor=vec4(h);}'));
     gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}'));
     gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D A;uniform vec2 p;uniform float al;
 float R(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*4375.5);}float N(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(R(i),R(i+vec2(1,0)),f.x),mix(R(i+vec2(0,1)),R(i+1.),f.x),f.y);}
@@ -23,13 +26,16 @@ vec3 n=normalize(vec3(-x*2.6,-y*2.6,.55)),l=normalize(vec3(-.45,-.75,.62));float
 vec3 c=mix(vec3(.58,.33,.12),vec3(.92,.76,.44),smoothstep(.22,.62,d));c=mix(c,vec3(1.,.93,.74),smoothstep(.56,.95,d));c*=.90+.18*b;
 float ince=1.-smoothstep(.10,.42,k);c=mix(c,vec3(.97,.82,.56)*(.5+.55*d),ince*.6);c+=sp*vec3(1.,.95,.82);
 float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`));
-    gl.linkProgram(pr);if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[n,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,n,v);U={p:gl.getUniformLocation(pr,'p'),al:gl.getUniformLocation(pr,'al')}}}
+    gl.linkProgram(pr);gl.linkProgram(pk);if([pr,pk].every(x=>gl.getProgramParameter(x,gl.LINK_STATUS))){
+      const u=(x,n)=>gl.getUniformLocation(x,n),y=(x,n)=>gl.getAttribLocation(x,n),tam=gl.createBuffer(),doku=gl.createTexture();gl.bindBuffer(gl.ARRAY_BUFFER,tam);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      gl.bindTexture(gl.TEXTURE_2D,doku);for(const[n,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,n,v);
+      U={pr,pk,tam,doku,ip:gl.createBuffer(),fb:gl.createFramebuffer(),p:u(pr,'p'),al:u(pr,'al'),b:u(pk,'b'),e:u(pk,'e'),a:y(pr,'a'),m:y(pk,'m'),n:y(pk,'n'),k:y(pk,'k')}}}
+  const KOSE=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];
   const R=(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647})();
   // ipler öbek öbek çıkar: aynı öbektekiler bir uçta birleşir, öbür uçta yelpaze gibi açılır
   const IP=[];for(const[m,n,g]of[[.17,3,.05],[.29,5,.09],[.43,6,.11],[.56,4,.08],[.68,5,.10],[.81,3,.06]]){const yon=R()<.5;for(let i=0;i<n;i++){const y=(n<2?0:i/(n-1)-.5)*g,dar=y*(.12+R()*.2),ac=y*(1.1+R()*.9)+(R()-.5)*.03;IP.push({a:m+(yon?dar:ac),b:m+(yon?ac:dar)+(R()-.5)*.05,w:.28+Math.pow(R(),2.2)*1.35,kop:.2+R()*.6,ko:.25+R()*.5,sark:.03+R()*.13,dal:(R()-.5)*.05})}}
   // kesiğin ağzından taşan ince kaşar dudağı ve sarkan birkaç damla
   const DUD=[0,1].map(y=>Array.from({length:90},(_,i)=>{const t=i/89,z=t*(y?37:43)+y*9,n=Math.sin(z)*.5+Math.sin(z*2.3+1.7)*.32+Math.sin(z*4.9+.6)*.18,v=IP.reduce((a,s)=>Math.max(a,1-Math.abs((y?s.b:s.a)-t)*16),0);return{t:.08+.84*t,w:Math.sin(Math.PI*cl(t*1.06-.03))**.5*(.75+n*.5+v*.35)}})),DAM=[0,1].flatMap(y=>Array.from({length:5},(_,i)=>({y,t:.16+.15*i+(R()-.5)*.09,l:.5+R()*1.1,w:.3+R()*.35})));
-  const TON=['#4a4a4a','#808080','#b4b4b4','#dedede','#ffffff'];
   // d: yarıların çizgiden uzaklığı (px), dn: yarıların dönüşü (derece), q: ne kadar ayrıldıkları (0-1), sol: söndürme. Tuval yarıların altındadır; kökler onların arkasında başlar
   function peynir(c,d,dn,q,sol=1){
     if(!U)return;const b=Math.min(W,H)*.017,P=[],kat=cl(q*7),A_=dn*Math.PI/180;
@@ -41,9 +47,11 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
       if(q<s.kop){let o_=null;for(let j=0;j<=26;j++){const v=j/26,n=[...nk(v),ince+kok(Math.min(v,1-v))];if(o_)P.push([o_,n]);o_=n}}
       else{const t=(q-s.kop)*6,gr=Math.exp(-t*1.5);for(const y of[0,1]){const L_=Math.max(.05,(y?1-s.ko:s.ko)*gr);let o_=null;for(let j=0;j<=12;j++){const v=L_*j/12,n0=nk(y?1-v:v),dus=v*uz*Math.min(1,t*.8)*.7,r=ince*(1-.25*j/12)+kok(v)+(j===12?ince*.7+w*.1:0),n=[n0[0],n0[1]+dus,r];if(o_)P.push([o_,n]);o_=n}}}
     }
-    const e=alan.width/W;f.setTransform(1,0,0,1,0,0);f.globalCompositeOperation='source-over';f.fillStyle='#000';f.fillRect(0,0,alan.width,alan.height);f.setTransform(e,0,0,e,0,0);f.globalCompositeOperation='lighten';f.lineCap='round';
-    TON.forEach((r,k)=>{f.strokeStyle=f.fillStyle=r;const o_=[1.12,.88,.64,.42,.2][k];for(const[m,n]of P){f.lineWidth=Math.max(k?.4:1.1/e*.8,(m[2]+n[2])*o_);if(k>2&&m[2]+n[2]<2.4/e)continue;f.beginPath();f.moveTo(m[0],m[1]);f.lineTo(n[0],n[1]);f.stroke()}});
-    gl.viewport(0,0,cv.width,cv.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,alan);gl.uniform2f(U.p,1/alan.width,1/alan.height);gl.uniform1f(U.al,sol);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
+    const V=new Float32Array(P.length*48);let i=0;for(const[m,n]of P)for(const k of KOSE){V[i++]=m[0];V[i++]=m[1];V[i++]=m[2];V[i++]=n[0];V[i++]=n[1];V[i++]=n[2];V[i++]=k[0];V[i++]=k[1]}
+    const nit=(y,n,d,o)=>{gl.enableVertexAttribArray(y);gl.vertexAttribPointer(y,n,gl.FLOAT,false,d,o)};
+    gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,U.fb);gl.viewport(0,0,alan.width,alan.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(U.pk);gl.uniform2f(U.b,W,H);gl.uniform1f(U.e,alan.width/W);
+    gl.bindBuffer(gl.ARRAY_BUFFER,U.ip);gl.bufferData(gl.ARRAY_BUFFER,V,gl.DYNAMIC_DRAW);nit(U.m,3,32,0);nit(U.n,3,32,12);nit(U.k,2,32,24);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);gl.drawArrays(gl.TRIANGLES,0,P.length*6);gl.disable(gl.BLEND);for(const y of[U.m,U.n,U.k])gl.disableVertexAttribArray(y);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,U.doku);gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(U.pr);gl.bindBuffer(gl.ARRAY_BUFFER,U.tam);nit(U.a,2,0,0);gl.uniform2f(U.p,1/alan.width,1/alan.height);gl.uniform1f(U.al,sol);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   const sil=()=>{if(gl){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}};
   // ---- kaydırınca açılış kesiği ----
@@ -59,7 +67,7 @@ float a=smoothstep(.055,.13,k)*mix(1.,.74,ince)*al;gl_FragColor=vec4(c*a,a);}`))
   const adim=()=>{const h=hedef();ps+=(h-ps)*.2;if(Math.abs(h-ps)<.0015){ps=h;is=0}else is=requestAnimationFrame(adim);koy(ps)};
   const git=hemen=>{if(!yol.offsetHeight)return;if(hemen||calm||dokun){cancelAnimationFrame(is);is=0;ps=hedef();koy(ps)}else is||=requestAnimationFrame(adim)};
   function boy(){
-    if(!yol.offsetHeight)return;W=kes.clientWidth;H=kes.clientHeight;o=Math.min(devicePixelRatio||1,1.5);cv.width=W*o;cv.height=H*o;alan.width=Math.round(W*(dokun?.8:.6));alan.height=Math.round(H*(dokun?.8:.6));
+    if(!yol.offsetHeight)return;W=kes.clientWidth;H=kes.clientHeight;o=Math.min(devicePixelRatio||1,1.5);cv.width=W*o;cv.height=H*o;alan.width=Math.round(W*(dokun?.8:.6));alan.height=Math.round(H*(dokun?.8:.6));if(U){gl.bindTexture(gl.TEXTURE_2D,U.doku);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,alan.width,alan.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,U.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,U.doku,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
     yol.style.height=darMi.matches?menu.offsetHeight+H*.7+'px':''; // telefonda liste ne kadar uzunsa o kadar, artı kesik payı
     S=Math.max(1,yol.offsetHeight-menu.offsetHeight);const dik=W<H;C={c:dik?cizgi([-20,H*.63],[W+20,H*.37]):cizgi([W*.5,H+20],[W*.86,-20]),d:dik?H*.72:W*.82,dn:dik?5:9};C.aci=Math.atan2(C.c.t[1],C.c.t[0]);bic.style.width=C.c.u+'px';
     Y[0].style.clipPath=yarim(C.c,-1);Y[1].style.clipPath=yarim(C.c,1);
