@@ -466,7 +466,7 @@ function tick(n=0){
   if(sayfa==='ana')katTick();perdeTick(n,sayfa==='ana');
   if(sayfa==='ana'){vipTick(n);goldTick(n);ucusTick();inisTick();salonTick();oyunTick();mutfakTick(n);kapiTick()}else{vv.pause();gv.pause();altBirak()}
   altg.tik(dt_,sayfa!=='ana');
-  const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>EH*-.12||I.film&&I.p<.36):sayfa==='sistem'?(r=>r.top<44&&r.bottom>44)($('.hesap').getBoundingClientRect()):sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
+  const sari=sayfa==='ana'?U.p>.43&&(ust[OY]>EH*-.12||I.film&&I.p<.36):sayfa==='hakkimizda'&&(r=>r.top<-60&&r.bottom>150)($('.plan').getBoundingClientRect());if(document.body._sari!==sari){document.body._sari=sari;document.body.classList.toggle('sarida',sari)}
   const H=EH;if(!calm)px.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.height&&r.top<H&&r.bottom>0)m.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*-5}%)`});
   requestAnimationFrame(tick);
 }

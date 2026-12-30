@@ -1,4 +1,5 @@
-// Sistem sayfası: giriş (kasanın ışıkları yanar; aşağı kaydırdıkça patlar, yukarı çıkınca toplanır), Gold/VIP geçişi, parça detayı ve altta kişi-saat hesabı
+// Sistem sayfası: giriş (kasanın ışıkları yanar; aşağı kaydırdıkça patlar, yukarı çıkınca toplanır), Gold/VIP geçişi, parça detayı. Alttaki bölümler sistem-alt.js
+import{sistemAltKur}from'./sistem-alt.js';
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),bekle=ms=>new Promise(r=>setTimeout(r,ms));
 export function sistemKur(sayfa){
   const s=sayfa.querySelector('#sis'),$=q=>s.querySelector(q),P=[...s.querySelectorAll('.spr')],CAM=[...s.querySelectorAll('.sac i')],kasa=$('.kasa'),flas=$('.flas'),cv=$('canvas'),dt=$('.dt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -61,12 +62,7 @@ export function sistemKur(sayfa){
   P.forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();if(!s.classList.contains('kapali')&&p!==sec)detay(p)}));
   dt.addEventListener('click',e=>e.stopPropagation());dt.querySelector('.kpt').onclick=kapat;dt.querySelector('.onc').onclick=()=>kay(-1);dt.querySelector('.sn').onclick=()=>kay(1);s.addEventListener('click',e=>{if(sec&&!e.target.closest('.dt'))kapat()});
   addEventListener('keydown',e=>{if(!sec||sayfa.hidden)return;if(e.key==='Escape')kapat();else if(e.key==='ArrowRight')kay(1);else if(e.key==='ArrowLeft')kay(-1)});addEventListener('resize',yerles);
-  // ---- hesap ----
-  const h=sayfa.querySelector('.hesap'),H=q=>h.querySelector(q),d={masa:'Gold',kisi:2,saat:3},EN={kisi:()=>d.masa==='VIP'?6:18,saat:()=>15};let once=0;
-  function hesapla(y){Object.assign(d,y);for(const k of['kisi','saat']){d[k]=cl(d[k],1,EN[k]());const e=H(`[data-k=${k}]`),[x,,y]=e.children;e.children[1].textContent=d[k];x.disabled=d[k]<=1;y.disabled=d[k]>=EN[k]()}
-    h.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===d.masa));const f=+h.dataset[d.masa.toLowerCase()],t=f*d.kisi*d.saat,b=H('.tut b');H('.tut').style.setProperty('--h',String(t).length);b.textContent=t;H('.kb').hidden=d.kisi<2;H('.kb span').textContent=f*d.saat;
-    H('.ht .btn').href=h.dataset.wa+encodeURIComponent(`Merhaba, ${d.kisi} kişi ${d.saat} saat ${d.masa} masa ayırtmak istiyorum.`);if(once&&t!==once&&!calm)b.animate([{transform:`translateY(${t>once?70:-70}%)`,opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.16,.9,.25,1)'});once=t}
-  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)hesapla({masa:b.dataset.m});else{const e=b.parentNode,k=e.dataset.k;hesapla({[k]:d[k]+(b===e.firstElementChild?-1:1)})}});hesapla({});
+  const{hesapla}=sistemAltKur(sayfa);
   return{async gir(){const no=++sira;kapat();m=1;acikMi=true;s.classList.add('bekle');await yukle(s.dataset.t);if(no!==sira)return;olc();g=hedef();e=-1;ciz();s.classList.remove('bekle');
       // ışıklar titreyerek yanar
       if(!calm&&g<ESIK)kasa.firstElementChild.parentNode.animate([[0,.04],[.14,.04],[.15,.5],[.2,.5],[.21,.08],[.34,.08],[.35,.9],[.4,.9],[.41,.3],[.5,.3],[.6,1],[1,1]].map(([o,v])=>({offset:o,filter:`brightness(${v})`})),{duration:1100});

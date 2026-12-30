@@ -1,9 +1,8 @@
 ---
-// Sistem sayfasının girişi: aşağı kaydırdıkça kasa patlar, parçalar etrafında havada kalır, parçaya basınca detayı açılır (sistem.js, sistem.css). Altında kişi ve saat hesabı.
+// Sistem sayfasının girişi: aşağı kaydırdıkça kasa patlar, parçalar etrafında havada kalır, parçaya basınca detayı açılır (sistem.js, sistem.css).
 // Görseller: public/assets/anasayfa/pat-<parça>-<g|v>.webp (araclar/sistem/parca.py); g Gold (turuncu ışık), v VIP (mavi ışık)
 import '../styles/sistem.css';
 import { RIGS } from '../data/home';
-import { whatsappLink } from '../data/site';
 const gold = RIGS.find((r) => !r.vip)!, vip = RIGS.find((r) => r.vip)!;
 const al = (r: typeof gold, k: string) => r.specs.find(([a]) => a === k)![1].replace('NVIDIA ', '');
 // id, ad, derinlik (büyükse yakında), görsel oranı, kısa yazı [Gold, VIP], detaydaki tam yazı [Gold, VIP], ne işe yarar
@@ -30,11 +29,3 @@ const g = (f: string) => `/assets/anasayfa/pat-${f}.webp`;
   <div class="tur" role="group" aria-label="Hangi masa">{[['gold', 'Gold', gold.price], ['vip', 'VIP', vip.price]].map(([t, ad, f], i) => <button type="button" data-t={t} aria-pressed={i ? 'false' : 'true'}><b>{ad}</b><span>{f} TL</span><small>saati</small></button>)}</div>
   <div class="dt" role="dialog" aria-label="Parça" hidden><small></small><h2></h2><p></p><div class="kr"><button type="button" data-t="gold"><span>Gold</span><b></b></button><button type="button" data-t="vip"><span>VIP</span><b></b></button></div><div class="gz"><button type="button" class="onc" aria-label="Önceki parça">‹</button><button type="button" class="sn" aria-label="Sonraki parça">›</button><button type="button" class="kpt">Kapat</button></div></div>
 </section></div>
-<slot />
-<section class="hesap" data-gold={gold.price} data-vip={vip.price} data-wa={whatsappLink('X').replace(/X$/, '')}>
-  <div class="hs"><h2>Kaç para tutar?</h2>
-    <div class="hr" role="group" aria-label="Masa"><span>Masa</span><div class="ik"><button type="button" data-m="Gold" aria-pressed="true">Gold</button><button type="button" data-m="VIP" aria-pressed="false">VIP</button></div></div>
-    {[['kisi', 'Kişi', 2], ['saat', 'Saat', 3]].map(([k, ad, v]) => <div class="hr" role="group" aria-label={ad as string}><span>{ad}</span><div class="sy" data-k={k}><button type="button" aria-label={`${ad} azalt`}>−</button><output>{v}</output><button type="button" aria-label={`${ad} artır`}>+</button></div></div>)}
-  </div>
-  <div class="ht" aria-live="polite"><p class="tut"><b>{2 * 3 * +gold.price}</b><small>TL</small></p><p class="kb">Kişi başı <span>{3 * +gold.price}</span> TL</p><a class="btn" href={whatsappLink(`Merhaba, 2 kişi 3 saat Gold masa ayırtmak istiyorum.`)} target="_blank" rel="noopener">WhatsApp’tan yer ayırt</a></div>
-</section>

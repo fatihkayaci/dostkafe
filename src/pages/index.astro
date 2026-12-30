@@ -12,6 +12,7 @@ import { SITE, whatsappLink } from '../data/site';
 import KirikCam from '../components/KirikCam.astro';
 import { HOME_DESCRIPTION, RIGS } from '../data/home';
 import Sistem from '../components/Sistem.astro';
+import SistemAlt from '../components/SistemAlt.astro';
 import Yanina from '../components/Yanina.astro';
 import { YEMEKLER, KATMAN } from '../data/yemek';
 
@@ -104,8 +105,8 @@ const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)
     
     </main>
     <main id="v-sistem" class="sayfa" hidden>
-    <Sistem><section class="hiz"><div><h2>Her bilgisayarda iki internet</h2><ul><li>Oyunlar için<b>1000<small>Mbps</small></b><i style="--g:100%"></i></li><li>İnternet için<b>200<small>Mbps</small></b><i style="--g:20%"></i></li></ul><p>Oyunun ile internetin ayrı hatlardan akar.</p></div></section></Sistem>
-    <section class="ps"><div><h2>PlayStation</h2><p>İki geniş koltuk, bir televizyon, dört tabure.</p></div><a class="btn" href={whatsappLink('Merhaba, PlayStation köşesinin saatlik ücretini öğrenmek istiyorum.')} target="_blank" rel="noopener">Ücretini sor</a></section>
+    <Sistem />
+    <SistemAlt />
     </main>
 
     <main id="v-iletisim" class="sayfa" hidden><section class="ile"><div><h1>Bize gel</h1><dl><div><dt>Adres</dt><dd><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.full}</a></dd></div><div><dt>Telefon</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd></div><div><dt>Çalışma saatleri</dt><dd>{SITE.hours.label}</dd></div><div><dt>E-posta</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>{SITE.social.instagram && <div><dt>Instagram</dt><dd><a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram’a git</a></dd></div>}</dl><div class="dug"><a class="btn" href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a><a class="btn cer" href={SITE.mapsUrl} target="_blank" rel="noopener">Yol tarifi</a></div></div><div class="gir"><img loading="lazy" src="/assets/anasayfa/kapi.webp" alt="Dost internet kafenin girişi: sarı kapı, siyah afişler ve kırmızı halı"><p>Bu kapıyı ve kırmızı halıyı görünce geldin demektir.</p></div></section></main>

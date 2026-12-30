@@ -61,3 +61,8 @@ export const GECE = [
   { ad: 'yaris', tur: 'Yarış', alt: 'Kaskının camına ışıklar vuran yarışçı', oyun: ['Forza Horizon 5', 'GTA V', 'Euro Truck Simulator 2'] },
   { ad: 'spor', tur: 'Futbol', alt: 'Yağmurda çamurlu topa vuran krampon', oyun: ['FIFA 23', 'eFootball 2024'] },
 ];
+
+// Kafedeki bilgisayardan ölçülen ping: ['Valorant', 8] gibi yaz. Boşken ping bölümü görünmez.
+export const PING: [string, number][] = [];
+// PlayStation köşesinin saatlik ücreti (TL). Boşken "Ücretini sor" düğmesi durur.
+export const PS_UCRET = '';
