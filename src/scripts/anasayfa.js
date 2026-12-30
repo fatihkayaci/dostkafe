@@ -7,6 +7,7 @@ import{suTel}from'./su-tel.js';
 import{acilisTel}from'./acilis-tel.js';
 import{nisanKur}from'./nisan.js';
 import{geceKur}from'./oyunlar.js';
+import{yemekKur}from'./yemek.js';
 // Ana sayfanın bütün hareketi: açılış filmi, salon turu, maket, okçu, kapı ve sayfa içi sayfalar (#oyunlar, #fiyatlar...).
 // ---- Değiştirmesi kolay bilgiler ----
 // ücretler src/data/home.ts, telefon src/data/site.ts dosyasından gelir (index.astro #go düğmesine yazar)
@@ -266,7 +267,7 @@ function mutfakTick(n){
   });tg.globalAlpha=1;
 }
 // yemeğe basınca Yemek sayfasında o yemeğin yanına iner; geri tuşu mutfağa döndürür
-$$('[data-ye]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();OK.don=scrollY;history.pushState(null,'','#yemek');goster('yemek');boyOlc();const y=a.dataset.ye&&$('#y-'+a.dataset.ye);scrollTo(0,y?y.getBoundingClientRect().top+scrollY-Math.max(0,(EH-y.offsetHeight)/2):0)}));
+const yemekSec=yemekKur($('#tabak'));$$('[data-ye]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();OK.don=scrollY;history.pushState(null,'','#yemek');goster('yemek');boyOlc();scrollTo(0,yemekSec(a.dataset.ye))}));
 
 // ---- Açılış filmi: sürekli döner, patlamanın ışığı yazıya da vurur ----
 const perde=$('#perde'),ana=$('#ana'),vid=perde.querySelector('video'),isik=$('#isik'),yazi=$('#ad'),parla=$('#ad h1 span');

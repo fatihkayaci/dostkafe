@@ -10,7 +10,7 @@ const k = ana ? '' : '/', bu = (t: string) => (yer === t ? 'page' : undefined);
   <a class="lg" href={ana ? '#ana' : '/'}><img src="/assets/anasayfa/logo-isik.svg" alt="Dost, başa dön" width="560" height="124"></a>
   <a class="suya" href="/yazilim" aria-label="Yazılım tarafına geç"></a>
   <div class="al">
-    <nav class="kf" aria-label="İnternet kafe"><a href={`${k}#oyunlar`}>Oyunlar</a><a href={`${k}#yemek`}>Yemek</a><a href={`${k}#fiyatlar`}>Fiyatlar</a><a href="/kafe" aria-current={bu('Kafe')}>Kafe</a><a href={`${k}#hakkimizda`}>Hakkımızda</a><a href={`${k}#iletisim`}>İletişim</a></nav>
+    <nav class="kf" aria-label="İnternet kafe"><a href={`${k}#oyunlar`}>Oyunlar</a><a href={`${k}#yemek`}>Yemek</a><a href={`${k}#fiyatlar`}>Bilgisayarlar</a><a href="/kafe" aria-current={bu('Kafe')}>Kafe</a><a href={`${k}#hakkimizda`}>Hakkımızda</a><a href={`${k}#iletisim`}>İletişim</a></nav>
     <div class="ik"><nav class="yz" aria-label="Yazılım"><a href="/yazilim" aria-current={bu('Yazılım')}>Yazılım</a><a href="/projeler" aria-current={bu('Projeler')}>Projeler</a><a href="/blog" aria-current={bu('Blog')}>Blog</a></nav><div class="dg"><a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp’tan yaz</a><a href={SITE.mapsUrl} target="_blank" rel="noopener">Yol tarifi</a></div></div>
     <div class="sat"><a href={SITE.mapsUrl} target="_blank" rel="noopener">{SITE.address.street}, Tarabya</a><a href={SITE.phoneHref}>{SITE.phone}</a><span>{SITE.hours.label}</span><small>© {new Date().getFullYear()} {SITE.name}</small></div>
   </div></footer></div>

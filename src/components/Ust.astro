@@ -3,7 +3,7 @@
 interface Props { ana?: boolean; yer?: string }
 const { ana = false, yer = '' } = Astro.props;
 const k = ana ? '' : '/';
-const L = [['Oyunlar', `${k}#oyunlar`], ['Yemek', `${k}#yemek`], ['Fiyatlar', `${k}#fiyatlar`], ['Hakkımızda', `${k}#hakkimizda`], ['Yazılım', '/yazilim'], ['İletişim', `${k}#iletisim`]];
+const L = [['Oyunlar', `${k}#oyunlar`], ['Yemek', `${k}#yemek`], ['Bilgisayarlar', `${k}#fiyatlar`], ['Hakkımızda', `${k}#hakkimizda`], ['Yazılım', '/yazilim'], ['İletişim', `${k}#iletisim`]];
 ---
 
 <header><a class="logo" href={ana ? '#ana' : '/'}><img src="/assets/anasayfa/logo.svg" alt="Dost internet kafe" width="126" height="28"><img class="koyu" src="/assets/anasayfa/logo-koyu.svg" alt="" width="126" height="28"></a><button id="menu" aria-expanded="false">Menü</button><nav aria-label="Sayfalar"><a class="dar" href={ana ? '#ana' : '/'}>Ana sayfa</a>{L.map(([t, h]) => <a href={h} aria-current={yer === t ? 'page' : undefined}>{t}</a>)}</nav><a class="cta" href={ana ? '#ana' : '/#masa'} data-pick={ana ? '' : undefined}>Masa seç</a></header>

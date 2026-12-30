@@ -32,10 +32,11 @@ Kapı açılışı, masa filmi, ekrandan salon maketi (ışıklar bölüm bölü
 - Canvas `filter` kullanma: iPhone'da çalışmaz (gölge `shadowBlur` ile, footer ışığı hazır `gold-isik.webp`).
 
 ## Yemek
-- Ana sayfada `#mutfak` sahnesi (`mutfakTick`): tost katman katman açılır, alttaki düğmeler katmanları değiştirir. Katman görselleri `tost-*.webp` (ChatGPT ile üretildi, gerçek fotoğraf değil). Detay `#yemek` sayfası gerçek fotoğraflarla. Bilgiler `src/data/yemek.ts`; `fiyat` boşken görünmez.
+- Ana sayfada `#mutfak` sahnesi (`mutfakTick`): tost katman katman açılır, alttaki düğmeler katmanları değiştirir. Katman görselleri `tost-*.webp` (ChatGPT ile üretildi, gerçek fotoğraf değil). `#yemek` sayfası (30 Aralık): bilgisayarda tek ekran, solda beş ad, üstüne gelince sağdaki tabak değişir (`#tabak`, `src/scripts/yemek.js`); telefonda alt alta kısa liste; altta "Yanına" (içecek, atıştırmalık). Resimler Fatih'in gerçek fotoğrafları, beyaz duvardan ayrılıp karanlığa alındı (`araclar/tost/tabak.py`). Gramlar yalnız ana sayfada. Bilgiler `src/data/yemek.ts`; `fiyat` boşken görünmez.
 - Teknik destek kaldırıldı (`/teknik` ana sayfaya yönlenir).
 
 ## Fatih'in tercihleri
+- Sıra: önce her sayfanın içi (tasarım), sonra detay sayfaları, en son içerikler (fiyat, oyun adları, yazılar). "Fiyatlar" menüde "Bilgisayarlar" oldu; o sayfa Kafe'yi içine alacak (Gold ile VIP farkı yan yana).
 - Türkçe, kısa, sade anlat. Büyük değişiklikte önce öner, adım adım git.
 - Küçük düzeltme isteyince yalnız onu değiştir, bütün resmi yeniden üretme.
 - Kaydırırken boş bekleme olmasın. Yapay duran, çöl gibi sarı resim olmasın.

@@ -14,6 +14,8 @@ import { HOME_DESCRIPTION, RIGS } from '../data/home';
 import { YEMEKLER, KATMAN } from '../data/yemek';
 
 const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r) => r.vip)?.price);
+// Yemek sayfasında gramsız malzeme satırı: '30 g kaşar' → 'kaşar'
+const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)?( g)? /, '')).join(', ').toLocaleLowerCase('tr'); return t[0].toLocaleUpperCase('tr') + t.slice(1) + '.'; };
 ---
 
 <!doctype html>
@@ -89,12 +91,12 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     <section id="hesap"><h2>Hesabın yok mu? <b>Biz veriyoruz.</b></h2><p>Masaya otur, kafenin hesabıyla gir, oyna.</p></section>
     </main>
     <main id="v-yemek" class="sayfa" hidden>
-    <section class="ykap"><img loading="lazy" data-px src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost"><div><h1>Yemek</h1><p>Oyunu bırakmadan doy. Tost da patates de kendi mutfağımızda yapılır.</p></div></section>
-    {YEMEKLER.map((y) => <section class="yem" id={`y-${y.id}`}><img loading="lazy" src={`/assets/anasayfa/yemek-${y.id}.webp`} alt={y.alt} width="1000" height="800"><div><h2>{y.ad}</h2>{y.fiyat && <p class="yf">{y.fiyat} TL</p>}<p>{y.yazi}</p><h3>İçinde ne var?</h3><ul>{y.malzeme.map((m) => <li>{m}</li>)}</ul></div></section>)}
-    <section class="yan2"><div class="bas"><h2>Yanına</h2><a class="btn" href="#ana" data-pick="">Masanı seç</a></div><div><figure><img loading="lazy" src="/assets/anasayfa/yemek-icecek.webp" alt="Kutu ve şişe içeceklerle dolu cam kapılı buzdolabı" width="645" height="740"><figcaption>Soğuk içecek</figcaption></figure><figure><img loading="lazy" src="/assets/anasayfa/yemek-raf.webp" alt="Çikolata, bisküvi ve cips rafları" width="690" height="393"><figcaption>Çikolata, bisküvi, cips</figcaption></figure></div></section>
+    <section id="tabak"><h1 class="okur">Yemek</h1>
+      <ul>{YEMEKLER.map((y, i) => <li id={`y-${y.id}`} class:list={[!i && 'on']}><img src={`/assets/anasayfa/tabak-${y.id}.webp`} alt={y.alt} width="1000" height="800" loading="lazy" /><button type="button"><h2>{y.ad}</h2>{y.fiyat && <b>{y.fiyat} TL</b>}</button><div class="ne"><p>{y.yazi}</p><p>{icinde(y.malzeme)}</p></div></li>)}</ul></section>
+    <section class="yan2"><h2>Yanına</h2><figure><img loading="lazy" src="/assets/anasayfa/yemek-icecek.webp" alt="Kutu ve şişe içeceklerle dolu cam kapılı buzdolabı" width="645" height="740" /><figcaption>Soğuk içecek</figcaption></figure><figure><img loading="lazy" src="/assets/anasayfa/yemek-raf.webp" alt="Çikolata, bisküvi ve cips rafları" width="679" height="393" /><figcaption>Çikolata, bisküvi, cips</figcaption></figure></section>
     </main>
     <main id="v-fiyatlar" class="sayfa" hidden>
-    <section class="fust"><h1>Fiyatlar</h1><p>Oturduğun saat kadar ödersin.</p></section>
+    <section class="fust"><h1>Bilgisayarlar</h1><p>Oturduğun saat kadar ödersin.</p></section>
     <section class="iki"><article><h2>Gold</h2><div class="big">{gold}<small>TL / saat</small></div><p>Ön salonda 7, arka salonda 11 bilgisayar.</p><ol>{[2, 3, 5].map((s) => <li>{s} saat <b>{s * gold} TL</b></li>)}</ol><a class="btn" href="#ana" data-pick="arka">Gold masa seç</a></article><article><h2>VIP</h2><div class="big">{vip}<small>TL / saat</small></div><p>Ayrı ve perdeli odada 6 bilgisayar.</p><ol>{[2, 3, 5].map((s) => <li>{s} saat <b>{s * vip} TL</b></li>)}</ol><a class="btn" href="#ana" data-pick="vip">VIP masa seç</a></article></section>
     <section class="hiz"><div><h2>Her bilgisayarda iki internet</h2><ul><li>Oyunlar için<b>1000<small>Mbps</small></b><i style="--g:100%"></i></li><li>İnternet için<b>200<small>Mbps</small></b><i style="--g:20%"></i></li></ul><p>Oyunun ile internetin ayrı hatlardan akar.</p></div></section>
     <section class="ps"><div><h2>PlayStation</h2><p>İki geniş koltuk, bir televizyon, dört tabure.</p></div><a class="btn" href={whatsappLink('Merhaba, PlayStation köşesinin saatlik ücretini öğrenmek istiyorum.')} target="_blank" rel="noopener">Ücretini sor</a></section>
