@@ -54,7 +54,7 @@ export const FAQ = [
   { q: 'Yazılım projem için nasıl teklif alırım?', a: 'Fikrini WhatsApp’tan kısaca yaz. Önce ihtiyacını dinleyip hedefi birlikte netleştiriyoruz, sonra kapsam ve süre üzerine konuşuyoruz.' },
 ];
 
-// Oyunlar sayfasında yan yana duran dört tür, resmi ve bilindik oyunları (resimler: araclar/oyunlar/paket.py)
+// Oyunlar sayfasındaki dört cam parçası (KirikCam.astro): tür, resim (cam-<ad>.webp) ve bilindik oyunları
 export const GECE = [
   { ad: 'fps', tur: 'FPS', alt: 'Yağmurda kasklı asker, arkasında helikopterler', oyun: ['Counter-Strike 2', 'Valorant', 'PUBG', 'Rainbow Six Siege'] },
   { ad: 'moba', tur: 'Strateji', alt: 'Miğferi karla kaplı şövalyenin gözü', oyun: ['Dota 2', 'Mount & Blade: Warband', 'Age of Empires 2'] },

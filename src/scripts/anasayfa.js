@@ -400,7 +400,7 @@ function goster(h){
 }
 // oyunlardan geri tuşuyla dönünce okçunun yanına döner, menüden gelince sayfanın başına
 // öbür sayfalardan /#masa, /#masa-vip ya da /#masa-arka ile gelen doğrudan maketin başına iner
-function yol(){const h=location.hash.slice(1),m=h.match(/^masa(?:-(vip|arka))?$/);if(m){history.replaceState(null,'','#ana');goster('ana');yerlestir();boyOlc();const git=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>masaya(m[1])));return void(document.readyState==='complete'?git():addEventListener('load',()=>setTimeout(git,60),{once:true}))}const k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar')oyBoy();boyOlc()}
+function yol(){const h=location.hash.slice(1),m=h.match(/^masa(?:-(vip|arka))?$/);if(m){history.replaceState(null,'','#ana');goster('ana');yerlestir();boyOlc();const git=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>masaya(m[1])));return void(document.readyState==='complete'?git():addEventListener('load',()=>setTimeout(git,60),{once:true}))}const k=SAYFA.includes(h)?h:'ana';goster(k);yerlestir();scrollTo(0,k==='ana'?OK.don:0);if(k==='ana')OK.don=0;if(k==='oyunlar'){oyBoy();gece.cam()}boyOlc()}
 // ---- Oyunlar sayfası: aim çalışma alanı (nisan.js), ilk açılışta kurulur ----
 let nisan=null,gece=null;function oyBoy(){$$('#v-oyunlar img[loading]').forEach(e=>e.loading='eager');nisan??=nisanKur($('#aim'),{DOSYA,paylas:t=>'https://wa.me/?text='+encodeURIComponent(t)});nisan.boy();gece??=geceKur($('#oys'))}
 // pencere boyu değişince aynı bölümde kal

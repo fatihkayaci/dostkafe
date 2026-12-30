@@ -9,7 +9,8 @@ import SeoHead from '../components/SeoHead.astro';
 import Ust from '../components/Ust.astro';
 import Alt from '../components/Alt.astro';
 import { SITE, whatsappLink } from '../data/site';
-import { GECE, HOME_DESCRIPTION, RIGS } from '../data/home';
+import KirikCam from '../components/KirikCam.astro';
+import { HOME_DESCRIPTION, RIGS } from '../data/home';
 import { YEMEKLER, KATMAN } from '../data/yemek';
 
 const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r) => r.vip)?.price);
@@ -68,8 +69,8 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
     </main>
 
     <main id="v-oyunlar" class="sayfa" hidden>
-    <section id="oys"><h1 class="gizli">Oyunlar</h1>
-      <ul class="tur4">{GECE.map((g) => <li class={g.ad} tabindex="0"><img src={`/assets/anasayfa/gece-${g.ad}-b.webp`} alt={g.alt} loading="lazy" /><img class="sim" src={`/assets/anasayfa/simsek-${g.ad}-b.webp`} alt="" loading="lazy" /><div><h2>{g.tur}</h2><p>{g.oyun.map((o) => <span>{o}</span>)}</p></div></li>)}</ul>
+    <section id="oys"><h1 class="okur">Oyunlar</h1>
+      <KirikCam />
       <div class="oyb"><p>ve 500+ oyun daha</p><button type="button" class="aimin">Elini ısıt</button></div>
     </section>
     <section id="aim" data-hal="bekle" aria-label="Aim çalışma alanı">
@@ -80,7 +81,7 @@ const gold = Number(RIGS.find((r) => !r.vip)?.price), vip = Number(RIGS.find((r)
           <div class="turlar" role="group" aria-label="Çalışma seç"><button type="button" data-tur="vur"><b>Vur</b><span>30 saniyede kaç hedef?</span><i></i></button><button type="button" data-tur="takip"><b>Takip</b><span>Nişanı hedefte tut</span><i></i></button><button type="button" data-tur="refleks"><b>Refleks</b><span>Çıkar çıkmaz vur</span><i></i></button></div>
           <button type="button" class="btn basla">Başla</button>
           <div class="ayar"><label class="hk" for="hoyun">Hassasiyet</label><select id="hoyun" class="hk" aria-label="Hangi oyunun hassasiyeti"><option value="cs2">CS2</option><option value="valorant">Valorant</option></select><input id="hass" class="hk" type="text" inputmode="decimal" aria-label="Hassasiyet değeri" autocomplete="off"><button type="button" class="ses"></button></div><p class="sor_">Aradığın oyun var mı? <a href={whatsappLink('Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">WhatsApp’tan sor</a></p></div>
-        <div class="sonuc_"><p class="puan gizli" role="status"></p><h2 class="soz_"></h2><p class="ayr"></p><button type="button" class="btn tekrar">Bir daha</button><a class="btn cer meydan" href="https://wa.me/" target="_blank" rel="noopener">Arkadaşına meydan oku</a><button type="button" class="cik">Başka çalışma seç</button></div>
+        <div class="sonuc_"><p class="puan okur" role="status"></p><h2 class="soz_"></h2><p class="ayr"></p><button type="button" class="btn tekrar">Bir daha</button><a class="btn cer meydan" href="https://wa.me/" target="_blank" rel="noopener">Arkadaşına meydan oku</a><button type="button" class="cik">Başka çalışma seç</button></div>
       </div>
     </section>
     </main>

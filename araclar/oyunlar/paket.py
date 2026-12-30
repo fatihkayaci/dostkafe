@@ -1,13 +1,12 @@
-# Dört oyun resmi: her birinin gece hâli ve şimşekle aydınlanmış hâli,.
+# Dört oyun resminin şimşekle aydınlanmış hâli: cam-<ad>.webp ve küçüğü cam-<ad>-k.webp (kırık cam, components/KirikCam.astro)
 # python3 araclar/oyunlar/paket.py <netlestir.py çıktısının klasörü>
 import sys,numpy as np
 from PIL import Image,ImageFilter
 K=sys.argv[1]+'/';A='public/assets/anasayfa/'
-# (ad, kaynak, telefonda görünecek yerin ortası, şimşeğin gücü)
-for ad,k,mx,g in(('fps',K+'fps.png',.725,1.),('moba',K+'moba.png',.755,.9),('yaris',K+'yaris.png',.765,1.25),('spor',K+'spor.png',.66,1.15)):
-    a=Image.open(k).convert('RGB');W,H=a.size;e=H*.66;x=min(max(0,W*mx-e/2),W-e);t=a.crop((round(x),0,round(x+e),H))
-    for q,n,en,ei in((a,'b',min(W,1800),1200),):
-        q=q.resize((en,round(q.height*en/q.width)),3);q.save(A+f'gece-{ad}-{n}.webp',quality=80,method=6)
-        s=q.resize((ei,round(q.height*ei/q.width)),3);v=np.asarray(s,np.float32)/255;h=np.asarray(s.filter(ImageFilter.GaussianBlur(ei/24)),np.float32)/255
-        y=np.linspace(1,0,v.shape[0],dtype=np.float32)[:,None,None];ton=np.array([.80,.95,1.16],np.float32)
-        v=1-(1-np.clip(v**.70*(1.25+.55*g)*ton,0,1))*(1-np.clip(h**.8*.35*g*ton,0,1))*(1-y**2*.30*g*ton*.8).clip(0,1);Image.fromarray((v.clip(0,1)*255).astype('uint8')).save(A+f'simsek-{ad}-{n}.webp',quality=62,method=6)
+# (ad, kaynak, şimşeğin gücü)
+for ad,k,g in(('fps',K+'fps.png',1.),('moba',K+'moba.png',.9),('yaris',K+'yaris.png',1.25),('spor',K+'spor.png',1.15)):
+    q=Image.open(k).convert('RGB');en=min(q.width,1800);q=q.resize((en,round(q.height*en/q.width)),3)
+    v=np.asarray(q,np.float32)/255;h=np.asarray(q.filter(ImageFilter.GaussianBlur(en/24)),np.float32)/255
+    y=np.linspace(1,0,v.shape[0],dtype=np.float32)[:,None,None];ton=np.array([.80,.95,1.16],np.float32)
+    v=1-(1-np.clip(v**.70*(1.25+.55*g)*ton,0,1))*(1-np.clip(h**.8*.35*g*ton,0,1))*(1-y**2*.30*g*ton*.8).clip(0,1);o=Image.fromarray((v.clip(0,1)*255).astype('uint8'))
+    o.save(A+f'cam-{ad}.webp',quality=72,method=6);o.resize((1000,round(o.height*1000/en)),3).save(A+f'cam-{ad}-k.webp',quality=70,method=6)
