@@ -98,8 +98,9 @@ const icinde = (m: string[]) => { const t = m.map((x) => x.replace(/^\d+(–\d+)
       <div class="ysec" role="group" aria-label="Yemek seç">{YEMEKLER.map((y, i) => <button type="button" aria-pressed={!i ? 'true' : 'false'}><img src={`/assets/anasayfa/sofra-${y.id}.webp`} alt="" width={y.olcu[0]} height={y.olcu[1]} loading="lazy" />{y.ad}</button>)}</div></section>
     <section id="kesim"><div class="yari"><img src="/assets/anasayfa/yemek-masa.webp" alt="Klavyenin yanında tepside, kaşarı uzayan sıcak tost" width="1664" height="936" loading="lazy" /><p>Oyunu bırakmadan doy</p></div><div class="yari" aria-hidden="true"><img src="/assets/anasayfa/yemek-masa.webp" alt="" width="1664" height="936" loading="lazy" /><p>Oyunu bırakmadan doy</p></div></section>
     <canvas id="peynir" aria-hidden="true"></canvas><div id="bkat" aria-hidden="true"><i id="bicak"></i></div>
-    </div>
     <Yanina />
+    </div>
+    
     </main>
     <main id="v-fiyatlar" class="sayfa" hidden>
     <section class="fust"><h1>Bilgisayarlar</h1><p>Oturduğun saat kadar ödersin.</p></section>

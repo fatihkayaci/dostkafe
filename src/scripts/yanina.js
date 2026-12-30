@@ -1,4 +1,4 @@
-// Yemek sayfasının altı. Masada tepsi durur; içecekler iki yanına dik iner, atıştırmalıklar önüne düşüp yatar. Hepsi tek tuvalde: gölge, masadaki yansıma, ürün.
+// Yemek sahnesinin sonu. Bilgisayarda yemeklerden sonra aynı yerde açılır (yemek.js: ac, kapa), telefonda listenin altındadır. Masaya tepsi kayarak gelir; içecekler iki yanına dik iner, atıştırmalıklar önüne düşüp yatar. Hepsi tek tuvalde: gölge, masadaki yansıma, ürün.
 // Fareyle tutup kaldırılır, bırakınca düşer; telefonda dokununca masaya vurulmuş gibi hafifçe zıplarlar.
 import U from'../data/yanina.json';
 const CIZGI=.629; // masanın arka kenarı, masa resminin boyuna oranı
@@ -6,8 +6,8 @@ const CIZGI=.629; // masanın arka kenarı, masa resminin boyuna oranı
 const AT=[['cips',-1.72,.42,-12,.62,2],['kurabiye',-1.2,.2,20,.56,13],['cikolata',-.98,.86,-9,.56,13],['isirik',-1.62,1,-5,1,0],['kivrik',-.42,.62,6,.9,0],['biskuvi',-.2,.98,10,.52,8],['bitter',.42,.7,0,.86,0],['kremali',.98,.92,97,.92,0],['cips',1.36,.34,16,.6,2],['gofret',1.72,.95,-7,.95,0],['kurabiye',.86,.3,-30,.55,13]];
 const ATD=[['cips',-.98,.4,-12,.62,2],['kurabiye',-.5,.2,20,.56,10],['cikolata',-.72,1,-9,.56,10],['kivrik',.06,.6,6,.9,0],['kremali',.24,1.05,97,.92,0],['isirik',.92,.95,-5,1,0],['kurabiye',.72,.3,-30,.55,10]];
 export function yaninaKur(kok){
-  if(!kok)return;const cv=kok.querySelector('canvas'),x=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,dokun=matchMedia('(pointer:coarse)').matches;
-  let P=null,T=null,R={},gor=false,cal=false,son=0,W=0,H=0,o=1,F0=0,F1=0,bas=0,tut=null;
+  const cv=kok.querySelector('canvas'),x=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,dokun=matchMedia('(pointer:coarse)').matches;
+  let P=null,T=null,R={},gor=false,cal=false,son=0,W=0,H=0,o=1,F0=0,F1=0,bas=0,tut=null,yk=null,no=0;const dar_=matchMedia('(max-width:860px),(max-aspect-ratio:1/1)'),h2=kok.querySelector('h2'),yazi=kok.querySelector('p');
   const yukle=()=>Promise.all(Object.keys(U).map(k=>new Promise(r=>{const i=new Image;i.onload=i.onerror=()=>{R[k]=i;r()};i.src=`/assets/anasayfa/u-${k}.webp`})));
   const tuval=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c};
   // ürünü bir kez ekrandaki boyunda hazırlar: açısı, yatıklığı, kalınlığı ve alttaki kararma içinde
@@ -21,12 +21,12 @@ export function yaninaKur(kok){
     W=kok.clientWidth;H=kok.clientHeight;o=Math.min(devicePixelRatio||1,2);cv.width=W*o;cv.height=H*o;const rb=Math.max(H,W/1.5),L=(H-rb)*.6+CIZGI*rb,dar=W<H;F0=L+(H-L)*(dar?.27:.36);F1=L+(H-L)*(dar?.7:.84);
     const kt=(dar?W*.51:Math.min(W*.34,H*.64))/U.tepsi.w,k=(dar?Math.min(H*.36,W*.62):Math.min(H*.385,W*.24))/585,ks=k*(dar?.66:.74);P=[];
     const ekle=(a,s,X,Y,aci,yas,kal,koyu,t,tur)=>{const r=hazir(a,s,aci,yas,kal,koyu),b={a,r,w:r.width/o,h:r.height/o,x:X,y:Y,t,tur,yk:H*(.8+Math.random()*.25),v:0,e:0,ev:0,don:tur===2?(Math.random()<.5?-1:1)*(1.6+Math.random()*2):0,ind:false};P.push(b);return b};
-    T=ekle('tepsi',kt,W/2,F0,0,1,0,.3,0,0);T.yk=0;T.ind=true;
+    T=ekle('tepsi',kt,W/2,F0,0,1,0,.3,0,0);T.yk=0;T.ind=true;T.gel=dar_.matches?1:0;
     // yakınlar kısa, uzaklar uzun: şişeler başlığın önüne geçmez
     const ara=dar?7:Math.max(12,W*.0095),yan=[W/2-T.w/2-ara,W/2+T.w/2+ara];let n=0;
-    for(const[a,y]of dar?[['kola',0],['cay',1],['kirmizi',0],['mavi',1],['portakal',0],['limon',1]]:[['kirmizi',0],['cay',1],['soda',0],['mavi',1],['kola',0],['limon',1],['portakal',0]]){const w=U[a].w*k,X=yan[y]+(y?w/2:-w/2);if(X-w/2<6||X+w/2>W-6)continue;yan[y]+=(y?1:-1)*(w+ara);ekle(a,k,X,F0+(n%3-1)*H*.008,0,1,0,.36,250+n*190,1);n++}
+    for(const[a,y]of dar?[['kola',0],['cay',1],['kirmizi',0],['mavi',1],['portakal',0],['limon',1]]:[['kirmizi',0],['cay',1],['soda',0],['mavi',1],['kola',0],['limon',1],['portakal',0]]){const w=U[a].w*k,X=yan[y]+(y?w/2:-w/2);if(X-w/2<6||X+w/2>W-6)continue;yan[y]+=(y?1:-1)*(w+ara);ekle(a,k,X,F0+(n%3-1)*H*.008,0,1,0,.36,520+n*170,1);n++}
     const yari=dar?W*.46:Math.min(T.w/2,W*.21);
-    (dar?ATD:AT).forEach(([a,p,z,aci,yas,kal],i)=>ekle(a,ks*(.92+.16*z),W/2+p*yari,F0+(F1-F0)*(.34+.66*z),aci,yas,kal,.2,250+n*190+120+i*90,2));
+    (dar?ATD:AT).forEach(([a,p,z,aci,yas,kal],i)=>ekle(a,ks*(.92+.16*z),W/2+p*yari,F0+(F1-F0)*(.34+.66*z),aci,yas,kal,.2,520+n*170+100+i*80,2));
     P.sort((a,b)=>a.y-b.y);bas=performance.now()}
   // düşme: yk masadan yükseklik, e yaylanma eğikliği (içecekler konunca hafifçe sallanır)
   const adim=(dt,t)=>{const g=H*3.4;for(const b of P){if(b.t>t||b===T)continue;
@@ -37,12 +37,14 @@ export function yaninaKur(kok){
     const I=P.filter(b=>b.tur!==2&&b.t<=t).sort((a,b)=>a.x-b.x);for(let i=1;i<I.length;i++){const a=I[i-1],b=I[i];if(a.yk>a.h*.6||b.yk>b.h*.6)continue;const d=(a.w+b.w)/2*.99-(b.x-a.x);if(d>0){const A=a===T||tut?.b===a?0:1,B=b===T||tut?.b===b?0:1,s=A+B||1;a.x-=d*A/s;b.x+=d*B/s}}
     for(const b of P)b.x=Math.max(b.w/2,Math.min(W-b.w/2,b.x))};
   function ciz(dt,t){
+    // tepsi yandan kayarak gelir (yemek.js'teki geçişle aynı süre ve yavaşlama)
+    if(T.gel<1){const u=Math.max(0,Math.min(1,(t-90)/640));T.gel=1-(1-u)**4;if(u>=1)T.gel=1}
     x.setTransform(o,0,0,o,0,0);x.clearRect(0,0,W,H);const L=P.filter(b=>b.t<=t);
-    for(const b of L){const u=Math.max(0,1-b.yk/(H*.32)),w=b.w,d=b.tur===2?b.h*.28:0;if(!u)continue;
+    for(const b of L){const u=Math.max(0,1-b.yk/(H*.32))*(b===T?T.gel**3:1),w=b.w,d=b.tur===2?b.h*.28:0;if(!u)continue;
       if(b.tur!==2){x.globalAlpha=.15*u*u;x.save();x.translate(b.x,b.y);x.scale(1,-1);x.drawImage(b.r,-w/2,-b.h-b.yk*2,w,b.h);x.restore()}
       const g=b.tur===2?Math.max(b.h*.72,w*.24):w*(b===T?.16:.34);x.globalAlpha=.6*u;x.drawImage(golge,b.x-w*(.56-.1),b.y-d-g*.5,w*(b.tur===1?1.7:1.3),g*1.15);x.globalAlpha=.9*u*u;x.drawImage(golge,b.x-w*.57,b.y-d*.55-g*.36,w*1.14,g*.72)}
     x.globalAlpha=1;for(const b of L){
-      x.save();x.translate(b.x,b.y-b.yk);if(b.tur===2){const s=b.yk/(H*.8);if(s>.002){x.translate(0,-b.h/2);x.rotate(b.don*s);x.scale(1,1-.25*Math.sin(s*9)**2);x.translate(0,b.h/2)}}else if(b.e)x.rotate(b.e);x.drawImage(b.r,-b.w/2,-b.h,b.w,b.h);x.restore();
+      x.save();x.translate(b.x,b.y-b.yk);if(b.tur===2){const s=b.yk/(H*.8);if(s>.002){x.translate(0,-b.h/2);x.rotate(b.don*s);x.scale(1,1-.25*Math.sin(s*9)**2);x.translate(0,b.h/2)}}else if(b===T&&T.gel<1){x.translate((1-T.gel)*W*.3,-b.h/2);x.rotate((1-T.gel)*.157);x.translate(0,b.h/2);x.globalAlpha=Math.min(1,T.gel*1.6)}else if(b.e)x.rotate(b.e);x.drawImage(b.r,-b.w/2,-b.h,b.w,b.h);x.restore();
       if(b===T&&!calm){for(const z of BU){z.t+=dt*.13;if(z.t>1){z.t=0;z.x=Math.random()}const r=T.w*(.1+.2*z.t);x.globalAlpha=Math.sin(z.t*Math.PI)*.3;x.drawImage(buhar,T.x-T.w*.25+T.w*.5*z.x+Math.sin(z.t*5+z.f)*T.w*.05-r,T.y-T.h+T.h*(.35-.8*z.t)-r,r*2,r*2)}x.globalAlpha=1}}
   }
   const kare=n=>{if(!gor||!P){cal=false;return}const dt=Math.min(.05,(n-son)/1000),t=n-bas;son=n;for(let i=0;i<4;i++)adim(dt/4,t);ciz(dt,t);requestAnimationFrame(kare)};
@@ -52,7 +54,12 @@ export function yaninaKur(kok){
     cv.addEventListener('pointermove',e=>{if(!P)return;const q=nerede(e);if(tut){tut.x=q.x+tut.dx;tut.y=tut.b.y-q.y-tut.dy}else cv.classList.toggle('tutulur',!calm&&!!bul(q))});
     for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>{tut=null;cv.classList.remove('tut')})}
   else cv.addEventListener('click',e=>{if(!P||calm)return;const q=nerede(e);for(const b of P){if(b===T||b.yk>2)continue;const u=1-Math.abs(b.x-q.x)/(W*.7);if(u>0){b.v=H*(b.tur===1?.32:.62)*u*(.8+Math.random()*.4);b.yk=.1;if(b.tur===1)b.ev+=(b.x<q.x?-1:1)*.7*u}}uyan()});
-  new IntersectionObserver(([e])=>{gor=e.isIntersecting;uyan()}).observe(kok);let yk=null;
-  new IntersectionObserver(async E=>{const e=E.at(-1);if(e.isIntersecting)await(yk||=yukle());if(e.intersectionRatio>=.4&&!P){kur();if(calm){dur();ciz(0,1)}else uyan()}},{threshold:[0,.4,.6]}).observe(kok);
-  let bz;addEventListener('resize',()=>{clearTimeout(bz);bz=setTimeout(()=>{if(P&&kok.clientWidth&&(W!==kok.clientWidth||Math.abs(H-kok.clientHeight)>130)){kur();dur();if(calm)ciz(0,1);else uyan()}},250)});
+  const hazirla=()=>yk||=yukle();
+  const ac=async anim=>{const n=++no;await hazirla();if(n!==no||!kok.clientWidth)return;kur();if(calm){T.gel=1;dur();ciz(0,1);return}uyan();
+    if(!dar_.matches){[...h2.children].forEach((s,i)=>s.animate([{clipPath:'inset(-30% -5% 100% -5%)',transform:'translateY(34%)'},{clipPath:'inset(-30% -5% -30% -5%)',transform:'none'}],{duration:520,easing:'cubic-bezier(.16,.9,.25,1)',delay:140+i*90,fill:'backwards'}));yazi.animate([{opacity:0},{opacity:1}],{duration:400,delay:700,fill:'backwards'})}};
+  const kapa=()=>{const n=++no;tut=null;setTimeout(()=>{if(n===no){P=null;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height)}},380)};
+  new IntersectionObserver(([e])=>{gor=e.isIntersecting;uyan()}).observe(kok);
+  new IntersectionObserver(E=>{const e=E.at(-1);if(!dar_.matches)return;if(e.isIntersecting)hazirla();if(e.intersectionRatio>=.4&&!P)ac()},{threshold:[0,.4,.6]}).observe(kok);
+  let bz;addEventListener('resize',()=>{clearTimeout(bz);bz=setTimeout(()=>{if(P&&kok.clientWidth&&(W!==kok.clientWidth||Math.abs(H-kok.clientHeight)>130)){kur();T.gel=1;dur();if(calm)ciz(0,1);else uyan()}},250)});
+  return{ac,kapa,hazirla}
 }
