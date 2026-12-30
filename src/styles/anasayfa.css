@@ -186,6 +186,8 @@ body:has(#v-oyunlar:not([hidden])):not(.acik):not(.asagi) header::before{opacity
 @media(pointer:coarse){#aim,button.aimin{display:none}.sorb{display:flex}#oyperde{display:block;height:auto!important}#oys{position:relative}}
 @media(prefers-reduced-motion:reduce){.yolda .cam4 li,.yolda .kirik i{transform:none;opacity:calc(1 - var(--p)*1.4)}#oyperde:not(.acildi) #aim .kam{scale:1}}
 
+/* Oyunlar'ın son sözü */
+#hesap{position:relative;z-index:1;background:#050607;padding:clamp(72px,14vh,150px) max(20px,5vw)}#hesap h2{font-size:clamp(46px,min(14.4vw,40px + 5.9vw),164px);line-height:.9}#hesap b{display:block;color:var(--y);font-weight:900}#hesap p{max-width:none;margin-top:clamp(16px,2.6vh,28px);font-size:clamp(18px,1.7vw,30px)}
 /* Aim çalışma alanı (nisan.js). data-hal: bekle, say, oyna, sonuc. Masa fotoğrafının içindeki ekranda oyun durur, .kam ekrana girip çıkar */
 #aim{position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#050607;-webkit-user-select:none;user-select:none}.kam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 .kam .foto{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);max-width:none}.kam .mik{position:absolute;left:calc(var(--fx) + var(--fw)*.4682);top:calc(var(--fy) + var(--fh)*.442);width:calc(var(--fw)*.0588);transition:opacity .15s}.icinde .mik{opacity:0}
